@@ -1,11 +1,11 @@
 {
-  "name": "done",
-  "short_name": "done",
-  "description": "משרות סטודנט, התמחויות וג׳וניור מכל החברות בישראל, מתעדכן אוטומטית.",
+  "name": "Wall",
+  "short_name": "Wall",
+  "description": "Student, intern and junior jobs in Israel, straight from companies' own careers pages.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F6F7F9",
+  "background_color": "#FBF6EE",
   "theme_color": "#FFFFFF",
   "icons": [
     {
@@ -20,6 +20,6 @@
       "purpose": "any maskable"
     }
   ],
-  "lang": "he",
-  "dir": "rtl"
+  "lang": "en",
+  "dir": "ltr"
 }

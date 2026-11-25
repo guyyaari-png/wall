@@ -1,0 +1,13 @@
+[
+  { "id": "tech", "name_en": "Tech & Software", "name_he": "הייטק ותוכנה", "icon": "💻" },
+  { "id": "cyber", "name_en": "Cybersecurity", "name_he": "סייבר", "icon": "🛡️" },
+  { "id": "chips", "name_en": "Chips & Hardware", "name_he": "שבבים וחומרה", "icon": "🔌" },
+  { "id": "defense", "name_en": "Defense & Aerospace", "name_he": "ביטחון ותעופה", "icon": "✈️" },
+  { "id": "food", "name_en": "Food & Consumer", "name_he": "מזון וצריכה", "icon": "🛒" },
+  { "id": "pharma", "name_en": "Pharma & Health", "name_he": "פארמה ובריאות", "icon": "💊" },
+  { "id": "finance", "name_en": "Banking & Finance", "name_he": "בנקאות ופיננסים", "icon": "🏦" },
+  { "id": "telecom", "name_en": "Telecom", "name_he": "תקשורת", "icon": "📡" },
+  { "id": "energy", "name_en": "Energy & Infrastructure", "name_he": "אנרגיה ותשתיות", "icon": "⚡" },
+  { "id": "startups", "name_en": "Startups", "name_he": "סטארטאפים", "icon": "🚀" },
+  { "id": "government", "name_en": "Government & Public Service", "name_he": "משרדי ממשלה ושירות המדינה", "icon": "🏛️" }
+]

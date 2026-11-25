@@ -1,8 +1,15 @@
 // ===== Shared helpers: storage, toast, scrolling, installing the app =====
 
+const STORE_PREFIX = 'wall.';
+const OLD_PREFIX = 'done.'; // the site's earlier name; data is carried over once
+
 function store(key, fallback) {
   try {
-    const raw = localStorage.getItem('done.' + key);
+    let raw = localStorage.getItem(STORE_PREFIX + key);
+    if (raw == null) {
+      raw = localStorage.getItem(OLD_PREFIX + key);
+      if (raw != null) localStorage.setItem(STORE_PREFIX + key, raw);
+    }
     return raw ? JSON.parse(raw) : fallback;
   } catch (err) {
     return fallback;
@@ -11,9 +18,9 @@ function store(key, fallback) {
 
 function persist(key, value) {
   try {
-    localStorage.setItem('done.' + key, JSON.stringify(value));
+    localStorage.setItem(STORE_PREFIX + key, JSON.stringify(value));
   } catch (err) {
-    // Storage unavailable, keep state in memory only
+    // Storage unavailable: keep state in memory only
   }
 }
 
@@ -55,7 +62,7 @@ window.addEventListener('beforeinstallprompt', e => {
 
 window.addEventListener('appinstalled', () => {
   document.getElementById('installBtn').classList.add('hidden');
-  showToast('done נוסף למסך הבית');
+  showToast('Wall was added to your home screen');
 });
 
 async function installApp() {

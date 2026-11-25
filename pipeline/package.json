@@ -1,0 +1,17 @@
+{
+  "name": "wall-jobs-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fetches student, intern and junior jobs from Israeli companies' careers feeds into ../data/",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node run.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "cheerio": "1.0.0"
+  }
+}

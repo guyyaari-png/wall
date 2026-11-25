@@ -1,0 +1,167 @@
+[
+ {
+  "uid": "1A.372",
+  "name": "Account Executive",
+  "department": "Sales",
+  "location": {
+   "name": "Singapore",
+   "country": "SG",
+   "city": "Singapore",
+   "state": "Singapore",
+   "postal_code": null,
+   "street_name": null,
+   "arrival_instructions": null,
+   "street_number": null,
+   "timezone": "Asia/Singapore",
+   "location_uid": "20.301",
+   "is_remote": true
+  },
+  "employment_type": "Full-time",
+  "experience_level": null,
+  "url_active_page": "https://pentera.io/careers/co/singapore/1A.372/account-executive/all/",
+  "url_comeet_hosted_page": "https://www.comeet.com/jobs/pentera/C5.00D/account-executive/1A.372",
+  "time_updated": "2026-11-16T03:56:55Z",
+  "details": [
+   {
+    "name": "Description",
+    "value": "<p><strong>Based in Singapore, Hybrid position</strong></p><p><strong>*Please submit your resume in English*</strong></p><p><strong>﻿</strong></p><p><strong>Accelerate Your Career in Cybersecurity</strong></p><p>Pentera is the market leader in AI-native Security Validation, equipping enterprises with the platform to proactively test their defenses against the latest cyber attacks. Pentera proves w"
+   },
+   {
+    "name": "Requirements",
+    "value": "<ul><li>3+ years of quota carrying, technology field sales experience, within the Cyber Security industry</li><li>Proven experience driving results (sales targets, forecasting disciplines, pipeline management, etc.)</li><li>Consultative sales approach</li><li>Skilled influencer, able to identify the right partners (Partners and distributors), establish relationships and provide leadership and supp"
+   }
+  ]
+ },
+ {
+  "uid": "20.376",
+  "name": "AI Security Researcher",
+  "department": "Customer Excellence",
+  "location": {
+   "name": "Israel",
+   "country": "IL",
+   "city": "Tel Aviv",
+   "state": "Israel",
+   "postal_code": "",
+   "street_name": "132  Menakhem Begin Road",
+   "arrival_instructions": "<p><span><span>Triangle building,</span> 25th Floor.</span><br/></p>",
+   "street_number": "132",
+   "timezone": "Asia/Jerusalem",
+   "location_uid": "BD.10D",
+   "is_remote": true
+  },
+  "employment_type": null,
+  "experience_level": null,
+  "url_active_page": "https://pentera.io/careers/co/israel/20.376/ai-security-researcher/all/",
+  "url_comeet_hosted_page": "https://www.comeet.com/jobs/pentera/C5.00D/ai-security-researcher/20.376",
+  "time_updated": "2026-11-23T15:52:05Z",
+  "details": [
+   {
+    "name": "Description",
+    "value": "<p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Accelerate Your Career in Cybersecurity</strong></b></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Pentera is the market leader in AI-native Security Validation, equipping enterprises with the platform to proactively test their defenses against the latest cyber attacks. Pentera prov"
+   },
+   {
+    "name": "Requirements",
+    "value": "<ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Deep, hands-on application security experience at an engineering level: someone who sits with dev teams, understands development processes from the inside, and reviews code and architectures as a peer (Must)</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">At l"
+   }
+  ]
+ },
+ {
+  "uid": "3C.179",
+  "name": "Cloud Product Manager",
+  "department": "Product",
+  "location": {
+   "name": "Israel",
+   "country": "IL",
+   "city": "Tel Aviv",
+   "state": "Israel",
+   "postal_code": "",
+   "street_name": "132  Menakhem Begin Road",
+   "arrival_instructions": "<p><span><span>Triangle building,</span> 25th Floor.</span><br/></p>",
+   "street_number": "132",
+   "timezone": "Asia/Jerusalem",
+   "location_uid": "BD.10D",
+   "is_remote": true
+  },
+  "employment_type": null,
+  "experience_level": null,
+  "url_active_page": "https://pentera.io/careers/co/israel/3C.179/cloud-product-manager/all/",
+  "url_comeet_hosted_page": "https://www.comeet.com/jobs/pentera/C5.00D/cloud-product-manager/3C.179",
+  "time_updated": "2026-11-23T13:37:26Z",
+  "details": [
+   {
+    "name": "Description",
+    "value": "<p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Accelerate Your Career in Cybersecurity!</strong></b></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Join Pentera and take your career to the next level in cybersecurity. As a leader in Automated Security Validation, we help businesses around the world safely emulate real-world attac"
+   },
+   {
+    "name": "Requirements",
+    "value": "<ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">6+ years of Product Management experience (Inbound &amp; Outbound), preferably in a fast-paced startup or Enterprise SaaS environment.</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Deep hands-on experience with cloud platforms (AWS, Azure, or GCP), including"
+   }
+  ]
+ },
+ {
+  "uid": "BB.473",
+  "name": "Director of Channel US",
+  "department": "Marketing",
+  "location": {
+   "name": "America",
+   "country": "US",
+   "city": "Burlington",
+   "state": "MA",
+   "postal_code": "01803",
+   "street_name": "200 Summit Drive",
+   "arrival_instructions": "<p><span style=\"font-size: 14px;\">We are located on the 3rd Floor of the building</span></p><p></p><p><span style=\"font-size: 14px;\">Free parking available in front of the building, park anywhere marked visitor parking</span></p>",
+   "street_number": "200",
+   "timezone": "America/New_York",
+   "location_uid": "15.600",
+   "is_remote": true
+  },
+  "employment_type": "FTE",
+  "experience_level": null,
+  "url_active_page": "https://pentera.io/careers/co/america/BB.473/director-of-channel-us/all/",
+  "url_comeet_hosted_page": "https://www.comeet.com/jobs/pentera/C5.00D/director-of-channel-us/BB.473",
+  "time_updated": "2026-11-16T11:13:26Z",
+  "details": [
+   {
+    "name": "Description",
+    "value": "<p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Must be based in the USA</strong></b></p><p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">﻿Accelerate Your Career in Cybersecurity</strong></b></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Pentera is the market leader in AI-native Secur"
+   },
+   {
+    "name": "Requirements",
+    "value": null
+   }
+  ]
+ },
+ {
+  "uid": "F8.470",
+  "name": "Enterprise Account Executive - Colorado",
+  "department": "Sales",
+  "location": {
+   "name": "America",
+   "country": "US",
+   "city": "Burlington",
+   "state": "MA",
+   "postal_code": "01803",
+   "street_name": "200 Summit Drive",
+   "arrival_instructions": "<p><span style=\"font-size: 14px;\">We are located on the 3rd Floor of the building</span></p><p></p><p><span style=\"font-size: 14px;\">Free parking available in front of the building, park anywhere marked visitor parking</span></p>",
+   "street_number": "200",
+   "timezone": "America/New_York",
+   "location_uid": "15.600",
+   "is_remote": true
+  },
+  "employment_type": null,
+  "experience_level": null,
+  "url_active_page": "https://pentera.io/careers/co/america/F8.470/enterprise-account-executive-colorado/all/",
+  "url_comeet_hosted_page": "https://www.comeet.com/jobs/pentera/C5.00D/enterprise-account-executive---colorado/F8.470",
+  "time_updated": "2026-11-22T12:28:17Z",
+  "details": [
+   {
+    "name": "Description",
+    "value": "<p><strong>Must be based in Colorado</strong></p><p><strong>﻿Accelerate Your Career in Cybersecurity</strong></p><p>Pentera is the market leader in AI-native Security Validation, equipping enterprises with the platform to proactively test their defenses against the latest cyber attacks. Pentera proves which exposures are truly exploitable across the entire attack surface and drives remediation wor"
+   },
+   {
+    "name": "Requirements",
+    "value": "<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5+ years of enterprise B2B sales - cybersecurity or security buyers strongly preferred.</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Proven quota attainment on full-cycle enterprise deals, first touch to close.</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A self-sourced pipeline track record: you open your own doors and build demand.</p><p>·&nbsp;&nbsp;&nbsp;&nb"
+   }
+  ]
+ }
+]

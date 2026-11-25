@@ -1,118 +1,254 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="done: משרות סטודנט, התמחויות ומשרות ג׳וניור מכל החברות בישראל, מתעדכן אוטומטית.">
+  <meta name="description" content="Wall: student, intern and junior jobs in Israel, straight from companies' own careers pages. No sign-up, no agencies, updated every few hours.">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="done">
-  <title>done | משרות סטודנט וג׳וניור בישראל</title>
+  <meta name="apple-mobile-web-app-title" content="Wall">
+  <title>Wall | Student and junior jobs in Israel</title>
   <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body class="min-h-screen pb-20 md:pb-0">
 
-  <!-- Header: brand and main tabs -->
+  <!-- Header -->
   <header class="site-header">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-6">
-      <a href="#jobs" onclick="showView('jobs'); return false;" class="flex items-center gap-2.5 py-3.5" aria-label="done, דף הבית">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="17" height="17"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="text-[22px] font-bold tracking-tight" dir="ltr">done.</span>
+      <a href="#home" onclick="showView('home'); return false;" class="brand" aria-label="Wall, home">
+        <svg class="brand-mark" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true">
+          <rect width="100" height="100" rx="22" fill="#111111"/>
+          <g fill="#FBF6EE"><rect x="16" y="64" width="21" height="13" rx="3"/><rect x="40" y="64" width="21" height="13" rx="3"/><rect x="64" y="64" width="21" height="13" rx="3"/><rect x="40" y="47" width="21" height="13" rx="3"/><rect x="64" y="47" width="21" height="13" rx="3"/></g>
+          <rect class="brand-brick" x="64" y="26" width="21" height="17" rx="3" fill="#EA580C"/>
+        </svg>
+        <span class="brand-word">wall<span class="brand-dot">.</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 flex-1" aria-label="ניווט ראשי">
-        <button data-tab="jobs" onclick="showView('jobs')" class="main-tab">משרות</button>
-        <button data-tab="companies" onclick="showView('companies')" class="main-tab">חברות</button>
-        <button data-tab="mine" onclick="showView('mine')" class="main-tab">המשרות שלי<i class="tab-badge" data-badge hidden></i></button>
+      <nav class="hidden md:flex items-center gap-7 flex-1" aria-label="Main">
+        <button data-tab="jobs" onclick="showView('jobs')" class="main-tab">Jobs</button>
+        <button data-tab="companies" onclick="showView('companies')" class="main-tab">Companies</button>
+        <button data-tab="mine" onclick="showView('mine')" class="main-tab">My jobs<i class="tab-badge" data-badge hidden></i></button>
       </nav>
 
-      <button onclick="scrollToSection('app')" class="btn btn-secondary text-[13px] py-2">להתקנת האפליקציה</button>
+      <button onclick="scrollToSection('app')" class="btn btn-secondary text-[13px] py-2">Get the app</button>
     </div>
   </header>
 
   <!-- Mobile bottom tab bar -->
-  <nav class="bottom-tabs md:hidden" aria-label="ניווט ראשי">
+  <nav class="bottom-tabs md:hidden" aria-label="Main">
+    <button data-tab="home" onclick="showView('home')">
+      <svg viewBox="0 0 100 100" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="10" y="64" width="24" height="15" rx="3"/><rect x="38" y="64" width="24" height="15" rx="3"/><rect x="66" y="64" width="24" height="15" rx="3"/><rect x="38" y="45" width="24" height="15" rx="3"/><rect x="66" y="45" width="24" height="15" rx="3"/><rect x="66" y="22" width="24" height="19" rx="3"/></svg>
+      Home
+    </button>
     <button data-tab="jobs" onclick="showView('jobs')">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>
-      משרות
+      Jobs
     </button>
     <button data-tab="companies" onclick="showView('companies')">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4"/></svg>
-      חברות
+      Companies
     </button>
     <button data-tab="mine" onclick="showView('mine')">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.7 5 7 5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.3 0 5.4 3.3 4 6.4-2 4.2-9 8.6-9 8.6z"/></svg>
-      המשרות שלי<i class="tab-badge" data-badge hidden></i>
+      My jobs<i class="tab-badge" data-badge hidden></i>
     </button>
   </nav>
 
   <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 inset-x-4 md:inset-x-auto md:end-6 z-50 bg-[#16181D] text-white px-4 py-3 rounded-lg shadow-lg text-sm flex items-center justify-between gap-4" role="status">
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 inset-x-4 md:inset-x-auto md:end-6 z-50 bg-[#111111] text-white px-4 py-3 rounded-lg shadow-lg text-sm flex items-center justify-between gap-4" role="status">
     <span id="toastText"></span>
-    <button onclick="hideToast()" class="text-[#B8BDC7] hover:text-white font-bold">סגירה</button>
+    <button onclick="hideToast()" class="text-[#D8CCB8] hover:text-white font-bold">Close</button>
   </div>
 
-  <!-- ===================== VIEW: JOBS ===================== -->
-  <main id="view-jobs" data-view="jobs">
 
-    <section class="border-b border-[#E3E5EA] bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 sm:pt-14 sm:pb-10">
-        <p class="eyebrow mb-3">משרות סטודנט, התמחויות וג׳וניור</p>
-        <h1 class="text-[30px] sm:text-[44px] font-bold leading-[1.15] tracking-tight mb-3 max-w-3xl">העבודה הראשונה שלך, מכל החברות בישראל.</h1>
-        <p class="text-base sm:text-lg muted leading-relaxed mb-7 max-w-2xl">done אוסף כל כמה שעות משרות ישירות מאתרי הקריירה של חברות הייטק, סטארטאפים ותעשייה, מרפאל ואלביט ועד שטראוס ואסם.</p>
+  <!-- ===================== VIEW: HOME (landing) ===================== -->
+  <main id="view-home" data-view="home" class="home">
 
-        <label class="search-box max-w-2xl" for="jobSearch">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="jobSearch" type="search" placeholder="תפקיד או חברה, למשל QA או רפאל" oninput="onJobSearch(this.value)" autocomplete="off">
-        </label>
-
-        <div id="jobStats" class="flex flex-wrap gap-x-6 gap-y-1 text-sm muted mt-5"></div>
+    <!-- 1. Hero: one big promise, one search, live tiles floating around it -->
+    <section class="hero">
+      <div id="heroTiles" class="hero-tiles" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p id="welcomeBack" class="welcome-back" hidden></p>
+        <h1 class="display">Your first job,<br><span class="display-accent">straight from the source.</span></h1>
+        <p class="hero-sub">Student, intern and junior jobs from <b id="heroCompanies">dozens of</b> Israeli companies, read live from their own careers pages. No sign-up. No agencies. No sponsored posts.</p>
+        <form class="hero-search" onsubmit="heroSearch(event)">
+          <label class="sr-only" for="heroInput">Search jobs</label>
+          <input id="heroInput" type="search" placeholder="Try: software student, QA, marketing, Elbit" autocomplete="off" enterkeyhint="search">
+          <button type="submit" class="btn btn-primary hero-go">Find jobs <span aria-hidden="true">→</span></button>
+        </form>
+        <div id="heroRoles" class="hero-roles" aria-label="Popular roles"></div>
       </div>
     </section>
 
-    <section id="board" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 scroll-mt-16">
-      <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6 items-start">
+    <!-- 2. Numbers band -->
+    <section class="band" aria-label="Wall in numbers">
+      <div id="bandStats" class="band-inner"></div>
+    </section>
 
-        <!-- Filters -->
+    <!-- 3. Pick your path: role tiles -->
+    <section class="home-section">
+      <div class="section-head">
+        <p class="kicker">Pick your path</p>
+        <h2 class="display-2">What do you want to do?</h2>
+      </div>
+      <div id="roleGrid" class="role-grid"></div>
+    </section>
+
+    <!-- 4. Why Wall: alternating split rows -->
+    <section class="home-section why">
+      <div class="split">
+        <div class="split-text">
+          <p class="kicker">Straight from the source</p>
+          <h2 class="display-2">No middlemen.<br>No ghost jobs.</h2>
+          <p class="lead">Every job is read from the company's own careers site every few hours. When a company takes a job down, Wall shows it as closed. You always apply on the company's site.</p>
+        </div>
+        <div class="split-art">
+          <div class="mock-card">
+            <p class="mock-title">Junior QA Automation Engineer</p>
+            <p class="mock-meta">SuperCom · Tel Aviv · Posted 2 days ago</p>
+            <span class="mock-source">✓ Direct from comeet.com</span>
+          </div>
+          <div class="mock-card ghost">
+            <p class="mock-title">QA Engineer — "great opportunity!!"</p>
+            <p class="mock-meta">Confidential company · Reposted 31 times</p>
+            <span class="mock-stamp">Not on Wall</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="split reverse">
+        <div class="split-text">
+          <p class="kicker">Real entry level</p>
+          <h2 class="display-2">"Junior" that<br>actually means junior.</h2>
+          <p class="lead">Ads that ask a junior for three years of experience are filtered out. You see what matters to a student: no experience needed, part-time, flexible during exams, reservist-friendly.</p>
+        </div>
+        <div class="split-art">
+          <div class="mock-card">
+            <p class="mock-title">סטודנט/ית להנדסת תוכנה</p>
+            <div class="mock-chips"><span class="tag student">Student job</span><span class="tag good">No experience needed</span><span class="tag info">Flexible during exams</span><span class="tag info">Reservist-friendly</span></div>
+          </div>
+          <div class="mock-card ghost">
+            <p class="mock-title">Junior Developer</p>
+            <p class="mock-meta"><s>Requires 3+ years of experience</s></p>
+            <span class="mock-stamp">Filtered out</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="split-text">
+          <p class="kicker">Your search, organised</p>
+          <h2 class="display-2">Never lose track<br>of an application.</h2>
+          <p class="lead">Save jobs, mark what you applied to, and follow each one from "Applied" to "Got an offer". Wall reminds you to follow up after two weeks of silence. All in your browser, no account.</p>
+        </div>
+        <div class="split-art">
+          <div class="mock-tracker">
+            <div class="mock-row"><span>Student, Algorithms · Rafael</span><b class="st st-int">Interviewing</b></div>
+            <div class="mock-row"><span>Junior Data Analyst · DRS RADA</span><b class="st">Applied</b></div>
+            <div class="mock-row nudge"><span>No reply after 15 days? Send a short follow-up.</span></div>
+            <div class="mock-row"><span>Graduate QA Engineer · VAST Data</span><b class="st st-offer">Got an offer</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Fresh on the wall: newest jobs strip -->
+    <section class="home-section fresh">
+      <div class="section-head row">
+        <div>
+          <p class="kicker">Fresh on the wall</p>
+          <h2 class="display-2">Just added</h2>
+        </div>
+        <button onclick="goJobs({ quick: ['fresh'] })" class="btn btn-secondary">See all new jobs</button>
+      </div>
+      <div id="freshStrip" class="fresh-strip"></div>
+    </section>
+
+    <!-- 6. Industries mosaic -->
+    <section class="home-section">
+      <div class="section-head">
+        <p class="kicker">Every industry</p>
+        <h2 class="display-2">From startups to Rafael.</h2>
+      </div>
+      <div id="sectorMosaic" class="mosaic"></div>
+    </section>
+
+    <!-- 7. Final call to action -->
+    <section class="cta">
+      <div class="cta-inner">
+        <h2 class="display">So, where do<br>you start?</h2>
+        <form class="hero-search" onsubmit="heroSearch(event, 'ctaInput')">
+          <label class="sr-only" for="ctaInput">Search jobs</label>
+          <input id="ctaInput" type="search" placeholder="A role, a company, or just 'student'" autocomplete="off" enterkeyhint="search">
+          <button type="submit" class="btn btn-dark hero-go">Show me jobs <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== VIEW: JOBS ===================== -->
+  <main id="view-jobs" data-view="jobs" hidden>
+
+    <section class="border-b border-[#ECE3D4] bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-5 sm:pt-9 sm:pb-7">
+        <h1 class="display-3 mb-4">Jobs</h1>
+
+        <label class="search-box max-w-2xl mt-3 sm:mt-0" for="jobSearch">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="jobSearch" type="search" placeholder="Role or company, e.g. QA, Elbit, סטודנט" oninput="onJobSearch(this.value)" autocomplete="off" enterkeyhint="search">
+        </label>
+
+        <ul id="trustStrip" class="trust-strip mt-4" aria-label="How Wall works">
+          <li>No sign-up</li>
+          <li>No agencies or sponsored posts</li>
+          <li>Every job links to the company's own site</li>
+          <li id="checkedAt" hidden></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="board" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 scroll-mt-16">
+      <!-- Quick filters: always visible, also on phones -->
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <div id="levelFilter" class="seg" role="group" aria-label="Job type"></div>
+        <div id="quickFilters" class="flex flex-wrap gap-2" role="group" aria-label="Quick filters"></div>
+      </div>
+      <div id="roleChips" class="role-chips mb-4" role="group" aria-label="Role"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[250px_1fr] gap-6 items-start">
+
+        <!-- More filters -->
         <aside>
-          <button id="filtersToggle" onclick="toggleFiltersPanel()" class="btn btn-secondary w-full lg:hidden mb-3" aria-expanded="false" aria-controls="filtersPanel">סינון</button>
+          <button id="filtersToggle" onclick="toggleFiltersPanel()" class="btn btn-secondary w-full lg:hidden mb-3" aria-expanded="false" aria-controls="filtersPanel">More filters</button>
           <div id="filtersPanel" class="panel p-5 hidden lg:block">
             <div class="filter-group">
-              <span class="label">תחום</span>
+              <label class="label" for="regionFilter">Area</label>
+              <select id="regionFilter" onchange="setRegion(this.value)" class="field">
+                <option value="">All of Israel</option>
+                <option value="center">Center (Tel Aviv area)</option>
+                <option value="north">North (Haifa area)</option>
+                <option value="south">South (Be'er Sheva area)</option>
+                <option value="jerusalem">Jerusalem area</option>
+                <option value="remote">Remote</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <span class="label">Industry</span>
               <div id="sectorList" class="space-y-0.5"></div>
             </div>
 
             <div class="filter-group">
-              <span class="label">סוג משרה</span>
-              <div id="levelFilter" class="seg" role="group" aria-label="סוג משרה"></div>
-            </div>
-
-            <div class="filter-group">
-              <label class="label" for="regionFilter">אזור</label>
-              <select id="regionFilter" onchange="setRegion(this.value)" class="field">
-                <option value="">כל הארץ</option>
-                <option value="center">מרכז</option>
-                <option value="north">צפון</option>
-                <option value="south">דרום</option>
-                <option value="jerusalem">ירושלים</option>
-                <option value="remote">מהבית</option>
-              </select>
-            </div>
-
-            <div class="filter-group space-y-3">
-              <label class="check-row"><input type="checkbox" id="newOnly" onchange="toggleNewOnly()"> רק משרות מהשבוע האחרון</label>
-              <label class="check-row"><input type="checkbox" id="savedOnly" onchange="toggleSavedOnly()"> רק משרות ששמרתי</label>
-            </div>
-
-            <div class="filter-group">
-              <button onclick="saveAlert()" class="btn btn-secondary w-full">שמירת החיפוש כהתראה</button>
-              <p class="text-xs muted mt-2 leading-relaxed">בכל ביקור תראו כמה משרות חדשות נוספו לחיפוש הזה.</p>
+              <button onclick="saveAlert()" class="btn btn-secondary w-full">Save this search</button>
+              <button onclick="copySearchLink()" class="btn-ghost text-sm font-bold w-full mt-2">Copy link to this search</button>
+              <p class="text-xs muted mt-2 leading-relaxed">Saved searches live in this browser. Each visit shows how many new jobs match.</p>
             </div>
           </div>
         </aside>
@@ -121,12 +257,12 @@
         <div class="min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <p id="resultCount" class="text-[15px] font-bold" aria-live="polite"></p>
-            <button id="clearAllBtn" onclick="clearAllFilters()" class="btn-ghost text-sm font-bold hidden">ניקוי סינונים</button>
+            <button id="clearAllBtn" onclick="clearAllFilters()" class="btn-ghost text-sm font-bold hidden">Clear filters</button>
           </div>
           <div id="activeFilters" class="flex flex-wrap gap-2 mb-3"></div>
           <div id="jobList" class="panel"></div>
           <div class="text-center mt-5">
-            <button id="moreJobsBtn" onclick="showMoreJobs()" class="btn btn-secondary hidden">הצגת עוד משרות</button>
+            <button id="moreJobsBtn" onclick="showMoreJobs()" class="btn btn-secondary hidden">Show more jobs</button>
           </div>
         </div>
 
@@ -136,28 +272,27 @@
     <!-- Install as an app -->
     <section id="app" class="max-w-6xl mx-auto px-4 sm:px-6 pb-12 scroll-mt-16">
       <div class="panel p-6 sm:p-8">
-        <p class="eyebrow mb-2">האפליקציה</p>
-        <h2 class="text-2xl font-bold mb-2">done בטלפון</h2>
-        <p class="muted leading-relaxed mb-5 max-w-2xl">מתקינים בעשר שניות, בלי חנות אפליקציות ובלי תשלום. המשרות, השמורות וההתראות נפתחות בלחיצה אחת ממסך הבית.</p>
+        <h2 class="text-2xl font-bold mb-2">Wall on your phone</h2>
+        <p class="muted leading-relaxed mb-5 max-w-2xl">Install it in ten seconds, free and without an app store. Your jobs, saved searches and applications open from the home screen.</p>
 
-        <p id="installedNote" class="hidden font-bold text-[#067647] mb-5">את/ה כבר משתמש/ת באפליקציה של done.</p>
-        <button id="installBtn" onclick="installApp()" class="hidden btn btn-primary mb-5">התקנת done</button>
+        <p id="installedNote" class="hidden font-bold text-[#C2410C] mb-5">You're already using the Wall app.</p>
+        <button id="installBtn" onclick="installApp()" class="hidden btn btn-primary mb-5">Install Wall</button>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl">
           <div id="iosCard" class="install-card">
-            <p class="font-bold mb-2">אייפון, בדפדפן Safari</p>
+            <p class="font-bold mb-2">iPhone, in Safari</p>
             <ol class="text-sm muted space-y-1 list-decimal ps-5 leading-relaxed">
-              <li>פותחים את done ב־Safari</li>
-              <li>לוחצים על כפתור השיתוף בתחתית המסך</li>
-              <li>בוחרים ״הוסף למסך הבית״, ואז ״הוסף״</li>
+              <li>Open Wall in Safari</li>
+              <li>Tap the Share button</li>
+              <li>Choose "Add to Home Screen", then "Add"</li>
             </ol>
           </div>
           <div id="androidCard" class="install-card">
-            <p class="font-bold mb-2">אנדרואיד, בדפדפן Chrome</p>
+            <p class="font-bold mb-2">Android, in Chrome</p>
             <ol class="text-sm muted space-y-1 list-decimal ps-5 leading-relaxed">
-              <li>פותחים את done ב־Chrome</li>
-              <li>לוחצים על התפריט בפינה העליונה</li>
-              <li>בוחרים ״התקנת אפליקציה״ או ״הוספה למסך הבית״</li>
+              <li>Open Wall in Chrome</li>
+              <li>Tap the menu in the top corner</li>
+              <li>Choose "Install app" or "Add to Home screen"</li>
             </ol>
           </div>
         </div>
@@ -167,14 +302,13 @@
 
   <!-- ===================== VIEW: COMPANIES ===================== -->
   <main id="view-companies" data-view="companies" hidden>
-    <section class="border-b border-[#E3E5EA] bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8">
-        <p class="eyebrow mb-3">חברות</p>
-        <h1 class="text-[28px] sm:text-4xl font-bold tracking-tight mb-2">כל החברות, לפי תחום</h1>
-        <p class="muted leading-relaxed mb-6 max-w-2xl">לחצו על חברה כדי לראות את המשרות שלה. חברות שמסומנות ״מתעדכן אוטומטית״ נמשכות ישירות מאתר הקריירה שלהן.</p>
+    <section class="border-b border-[#ECE3D4] bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-7">
+        <h1 class="text-[28px] sm:text-4xl font-bold tracking-tight mb-2">Companies</h1>
+        <p class="muted leading-relaxed mb-6 max-w-2xl">Tap a company to see its open jobs. "Auto-updated" companies are read straight from their careers site every few hours; the rest link to their careers page.</p>
         <label class="search-box max-w-md" for="companySearch">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="companySearch" type="search" placeholder="חיפוש חברה" oninput="renderCompanies()" autocomplete="off">
+          <input id="companySearch" type="search" placeholder="Search companies" oninput="renderCompanies()" autocomplete="off">
         </label>
       </div>
     </section>
@@ -185,39 +319,47 @@
 
   <!-- ===================== VIEW: MY JOBS ===================== -->
   <main id="view-mine" data-view="mine" hidden>
-    <section class="border-b border-[#E3E5EA] bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8">
-        <p class="eyebrow mb-3">המשרות שלי</p>
-        <h1 class="text-[28px] sm:text-4xl font-bold tracking-tight mb-2">כל החיפוש שלך, במקום אחד</h1>
-        <p class="muted leading-relaxed max-w-2xl">משרות ששמרת, משרות שהגשת אליהן, והתראות על חיפושים. הכל נשמר בדפדפן שלך, בלי הרשמה.</p>
+    <section class="border-b border-[#ECE3D4] bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-7">
+        <h1 class="text-[28px] sm:text-4xl font-bold tracking-tight mb-2">My jobs</h1>
+        <p class="muted leading-relaxed max-w-2xl">Saved jobs, applications and saved searches. Everything stays in this browser: no account, no emails.</p>
         <div id="mineStats" class="grid grid-cols-3 gap-3 mt-6 max-w-lg"></div>
       </div>
     </section>
 
     <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       <div class="panel p-5 sm:p-6">
-        <h2 class="text-lg font-bold mb-1">התראות על חיפושים</h2>
-        <p class="text-sm muted mb-4">בוחרים סינונים בלשונית משרות ולוחצים ״שמירת החיפוש כהתראה״.</p>
-        <div id="alertList" class="space-y-2"></div>
+        <h2 class="text-lg font-bold mb-1">Applications</h2>
+        <p class="text-sm muted mb-4">Mark a job "Applied" and track where each application stands.</p>
+        <div id="appliedList" class="space-y-2"></div>
       </div>
 
       <div>
-        <h2 class="text-lg font-bold mb-3">משרות ששמרתי</h2>
+        <h2 class="text-lg font-bold mb-3">Saved jobs</h2>
         <div id="savedList" class="panel"></div>
       </div>
 
       <div class="panel p-5 sm:p-6">
-        <h2 class="text-lg font-bold mb-1">משרות שהגשתי</h2>
-        <p class="text-sm muted mb-4">סמנו ״הגשתי״ על משרה, ועקבו כאן אחרי הסטטוס של כל הגשה.</p>
-        <div id="appliedList" class="space-y-2"></div>
+        <h2 class="text-lg font-bold mb-1">Saved searches</h2>
+        <p class="text-sm muted mb-4">Pick filters on the Jobs tab and tap "Save this search".</p>
+        <div id="alertList" class="space-y-2"></div>
+      </div>
+
+      <div class="panel p-5 sm:p-6">
+        <h2 class="text-lg font-bold mb-1">Move to another device</h2>
+        <p class="text-sm muted mb-4">Download your saved jobs, applications and searches as a file, then load it in another browser.</p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportMyData()" class="btn btn-secondary">Download my data</button>
+          <label class="btn btn-secondary cursor-pointer">Load a file<input type="file" accept="application/json" class="sr-only" onchange="importMyData(this.files[0]); this.value=''"></label>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="hidden md:block border-t border-[#E3E5EA] bg-white">
-    <div class="max-w-6xl mx-auto px-6 py-6 text-sm muted flex justify-between">
-      <span dir="ltr">done.</span>
-      <span>המשרות נמשכות מאתרי הקריירה הרשמיים של החברות. ההגשה נעשית תמיד באתר החברה.</span>
+  <footer class="hidden md:block border-t border-[#ECE3D4] bg-white">
+    <div class="max-w-6xl mx-auto px-6 py-6 text-sm muted flex justify-between gap-6">
+      <span class="font-bold text-[#111111]">Wall</span>
+      <span>Jobs are read from companies' official careers sites. You always apply on the company's own site.</span>
     </div>
   </footer>
 

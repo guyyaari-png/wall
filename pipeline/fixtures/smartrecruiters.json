@@ -1,0 +1,142 @@
+{
+ "offset": 0,
+ "limit": 100,
+ "totalFound": 5,
+ "content": [
+  {
+   "id": "744000163091929",
+   "name": "Travel Coordinator (Student)  ",
+   "uuid": "a5a92189-9624-47b7-b439-07c2e1ef483c",
+   "jobAdId": "190c90a0-7346-4ed0-8e4e-957b1400754e",
+   "defaultJobAd": true,
+   "refNumber": "oracle-47a69c62-0416-5276-89ca-72f04f83b23d-T1795088628",
+   "company": {
+    "identifier": "Wix2",
+    "name": "Wix"
+   },
+   "releasedDate": "2026-11-22T10:12:13.481Z",
+   "location": {
+    "city": "Tel Aviv",
+    "country": "il",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Tel Aviv, , Israel"
+   },
+   "industry": {
+    "id": "internet",
+    "label": "Internet"
+   },
+   "department": {},
+   "function": {
+    "id": "other",
+    "label": "Other"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Wix2/postings/744000163091929",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000163632152",
+   "name": "xEngineer - DevEx",
+   "uuid": "dbb5c8b4-6e49-48b2-a031-e57dac1bf836",
+   "jobAdId": "aae2d781-8422-458c-837c-cfb5221e5a48",
+   "defaultJobAd": false,
+   "refNumber": "REF3097W",
+   "company": {
+    "identifier": "Wix2",
+    "name": "Wix"
+   },
+   "releasedDate": "2026-11-25T08:59:28.423Z",
+   "location": {
+    "city": "Tel Aviv-Yafo",
+    "region": "Tel Aviv District",
+    "country": "il",
+    "remote": false,
+    "hybrid": false,
+    "latitude": "32.0852999",
+    "longitude": "34.78176759999999",
+    "fullLocation": "Tel Aviv-Yafo, Tel Aviv District, Israel"
+   },
+   "industry": {
+    "id": "internet",
+    "label": "Internet"
+   },
+   "department": {},
+   "function": {
+    "id": "engineering",
+    "label": "Engineering"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Wix2/postings/744000163632152",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000163531530",
+   "name": "Senior Applied Researcher",
+   "uuid": "ad26c760-20fe-4192-8169-09bdb137612b",
+   "jobAdId": "aa89e82b-581c-4635-845f-b505d6e5c1c3",
+   "defaultJobAd": true,
+   "refNumber": "oracle-61c93244-effb-5796-acd6-51a85405e16b-T1781619782",
+   "company": {
+    "identifier": "Wix2",
+    "name": "Wix"
+   },
+   "releasedDate": "2026-11-24T19:20:39.219Z",
+   "location": {
+    "city": "Tel Aviv",
+    "country": "il",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Tel Aviv, , Israel"
+   },
+   "industry": {
+    "id": "internet",
+    "label": "Internet"
+   },
+   "department": {},
+   "function": {
+    "id": "other",
+    "label": "Other"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Wix2/postings/744000163531530",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  }
+ ]
+}

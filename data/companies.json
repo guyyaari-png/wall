@@ -1,0 +1,522 @@
+[
+  {
+    "id": "rafael",
+    "name_he": "רפאל",
+    "name_en": "Rafael",
+    "sector": "defense",
+    "careers_url": "https://career.rafael.co.il/search/",
+    "source_type": "link"
+  },
+  {
+    "id": "elbit",
+    "name_he": "אלביט מערכות",
+    "name_en": "Elbit Systems",
+    "sector": "defense",
+    "careers_url": "https://elbitsystemscareer.com/jobs/",
+    "source_type": "custom"
+  },
+  {
+    "id": "iai",
+    "name_he": "התעשייה האווירית",
+    "name_en": "Israel Aerospace Industries",
+    "sector": "defense",
+    "careers_url": "https://jobs.iai.co.il/jobs/",
+    "source_type": "custom"
+  },
+  {
+    "id": "osem",
+    "name_he": "אסם-נסטלה",
+    "name_en": "Osem-Nestlé",
+    "sector": "food",
+    "careers_url": "https://www.osem-nestle.co.il/career/open-positions",
+    "source_type": "custom"
+  },
+  {
+    "id": "strauss",
+    "name_he": "שטראוס",
+    "name_en": "Strauss Group",
+    "sector": "food",
+    "careers_url": "https://www.strauss-group.co.il/career/jobs/",
+    "source_type": "custom"
+  },
+  {
+    "id": "tnuva",
+    "name_he": "תנובה",
+    "name_en": "Tnuva",
+    "sector": "food",
+    "careers_url": "https://www.tnuva.co.il/jobs/",
+    "source_type": "link"
+  },
+  {
+    "id": "intel",
+    "name_he": "אינטל ישראל",
+    "name_en": "Intel Israel",
+    "sector": "chips",
+    "careers_url": "https://intel.wd1.myworkdayjobs.com/External?q=israel",
+    "source_type": "link"
+  },
+  {
+    "id": "nvidia",
+    "name_he": "אנבידיה ישראל",
+    "name_en": "Nvidia Israel",
+    "sector": "chips",
+    "careers_url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite?q=israel",
+    "source_type": "link"
+  },
+  {
+    "id": "tower",
+    "name_he": "טאואר",
+    "name_en": "Tower Semiconductor",
+    "sector": "chips",
+    "careers_url": "https://careers.towersemi.com/search-result/?q=&category=&location=ISR",
+    "source_type": "custom"
+  },
+  {
+    "id": "wix",
+    "name_he": "וויקס",
+    "name_en": "Wix",
+    "sector": "tech",
+    "careers_url": "https://careers.wix.com/positions",
+    "source_type": "smartrecruiters"
+  },
+  {
+    "id": "monday",
+    "name_he": "מאנדיי",
+    "name_en": "monday.com",
+    "sector": "tech",
+    "careers_url": "https://monday.com/careers",
+    "source_type": "ashby"
+  },
+  {
+    "id": "similarweb",
+    "name_he": "סימילרווב",
+    "name_en": "Similarweb",
+    "sector": "tech",
+    "careers_url": "https://www.similarweb.com/corp/careers/",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "jfrog",
+    "name_he": "ג׳ייפרוג",
+    "name_en": "JFrog",
+    "sector": "tech",
+    "careers_url": "https://join.jfrog.com/",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "appsflyer",
+    "name_he": "אפספלייר",
+    "name_en": "AppsFlyer",
+    "sector": "tech",
+    "careers_url": "https://careers.appsflyer.com/",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "nice",
+    "name_he": "נייס",
+    "name_en": "NICE",
+    "sector": "tech",
+    "careers_url": "https://www.nice.com/careers",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "taboola",
+    "name_he": "טאבולה",
+    "name_en": "Taboola",
+    "sector": "tech",
+    "careers_url": "https://www.taboola.com/careers",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "walkme",
+    "name_he": "ווקמי",
+    "name_en": "WalkMe",
+    "sector": "tech",
+    "careers_url": "https://www.walkme.com/careers/",
+    "source_type": "lever"
+  },
+  {
+    "id": "yotpo",
+    "name_he": "יוטפו",
+    "name_en": "Yotpo",
+    "sector": "tech",
+    "careers_url": "https://www.yotpo.com/careers/",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "checkpoint",
+    "name_he": "צ׳ק פוינט",
+    "name_en": "Check Point",
+    "sector": "cyber",
+    "careers_url": "https://careers.checkpoint.com/",
+    "source_type": "smartrecruiters"
+  },
+  {
+    "id": "cyberark",
+    "name_he": "סייברארק",
+    "name_en": "CyberArk",
+    "sector": "cyber",
+    "careers_url": "https://careers.cyberark.com/",
+    "source_type": "link"
+  },
+  {
+    "id": "wiz",
+    "name_he": "וויז",
+    "name_en": "Wiz",
+    "sector": "cyber",
+    "careers_url": "https://www.wiz.io/careers",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "cato",
+    "name_he": "קאטו נטוורקס",
+    "name_en": "Cato Networks",
+    "sector": "cyber",
+    "careers_url": "https://www.catonetworks.com/careers/",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "sentinelone",
+    "name_he": "סנטינל וואן",
+    "name_en": "SentinelOne",
+    "sector": "cyber",
+    "careers_url": "https://www.sentinelone.com/jobs/",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "axonius",
+    "name_he": "אקסוניוס",
+    "name_en": "Axonius",
+    "sector": "cyber",
+    "careers_url": "https://www.axonius.com/company/careers/open-jobs",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "transmit",
+    "name_he": "טרנסמיט סקיוריטי",
+    "name_en": "Transmit Security",
+    "sector": "cyber",
+    "careers_url": "https://transmitsecurity.com/careers",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "orca",
+    "name_he": "אורקה סקיוריטי",
+    "name_en": "Orca Security",
+    "sector": "cyber",
+    "careers_url": "https://orca.security/about/careers/",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "cyera",
+    "name_he": "סיירה",
+    "name_en": "Cyera",
+    "sector": "cyber",
+    "careers_url": "https://www.cyera.com/careers",
+    "source_type": "comeet"
+  },
+  {
+    "id": "pentera",
+    "name_he": "פנטרה",
+    "name_en": "Pentera",
+    "sector": "cyber",
+    "careers_url": "https://pentera.io/careers/",
+    "source_type": "comeet"
+  },
+  {
+    "id": "teva",
+    "name_he": "טבע",
+    "name_en": "Teva",
+    "sector": "pharma",
+    "careers_url": "https://www.tevapharm.com/your-career/",
+    "source_type": "link"
+  },
+  {
+    "id": "leumi",
+    "name_he": "בנק לאומי",
+    "name_en": "Bank Leumi",
+    "sector": "finance",
+    "careers_url": "https://www.leumi.co.il/he/about-leumi/Career",
+    "source_type": "link"
+  },
+  {
+    "id": "hapoalim",
+    "name_he": "בנק הפועלים",
+    "name_en": "Bank Hapoalim",
+    "sector": "finance",
+    "careers_url": "https://www.bankhapoalim.co.il/forms/he/jobs-site",
+    "source_type": "link"
+  },
+  {
+    "id": "payoneer",
+    "name_he": "פיוניר",
+    "name_en": "Payoneer",
+    "sector": "finance",
+    "careers_url": "https://www.payoneer.com/careers/",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "riskified",
+    "name_he": "ריסקיפייד",
+    "name_en": "Riskified",
+    "sector": "finance",
+    "careers_url": "https://www.riskified.com/careers/",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "lemonade",
+    "name_he": "למונייד",
+    "name_en": "Lemonade",
+    "sector": "finance",
+    "careers_url": "https://makers.lemonade.com/",
+    "source_type": "ashby"
+  },
+  {
+    "id": "bezeq",
+    "name_he": "בזק",
+    "name_en": "Bezeq",
+    "sector": "telecom",
+    "careers_url": "https://www.bezeq.co.il/career/",
+    "source_type": "link"
+  },
+  {
+    "id": "cellcom",
+    "name_he": "סלקום",
+    "name_en": "Cellcom",
+    "sector": "telecom",
+    "careers_url": "https://www.cellcom.co.il/jobs/Careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "iec",
+    "name_he": "חברת החשמל",
+    "name_en": "Israel Electric Corporation",
+    "sector": "energy",
+    "careers_url": "https://www.iec.co.il/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "datarails",
+    "name_he": "דאטה-ריילס",
+    "name_en": "Datarails",
+    "sector": "startups",
+    "careers_url": "https://www.datarails.com/careers/",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "honeybook",
+    "name_he": "האניבוק",
+    "name_en": "HoneyBook",
+    "sector": "startups",
+    "careers_url": "https://www.honeybook.com/careers",
+    "source_type": "ashby"
+  },
+  {
+    "id": "island",
+    "name_he": "איילנד",
+    "name_en": "Island",
+    "sector": "startups",
+    "careers_url": "https://www.island.io/careers",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "via",
+    "name_he": "ויה",
+    "name_en": "Via",
+    "sector": "startups",
+    "careers_url": "https://ridewithvia.com/careers",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "forter",
+    "name_he": "פורטר",
+    "name_en": "Forter",
+    "sector": "startups",
+    "careers_url": "https://www.forter.com/careers/",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "cloudinary",
+    "name_he": "קלאודינרי",
+    "name_en": "Cloudinary",
+    "sector": "startups",
+    "careers_url": "https://cloudinary.com/careers",
+    "source_type": "lever"
+  },
+  {
+    "id": "applied",
+    "name_he": "אפלייד מטיריאלס",
+    "name_en": "Applied Materials",
+    "sector": "chips",
+    "careers_url": "https://www.appliedmaterials.com/us/en/careers.html",
+    "source_type": "link"
+  },
+  {
+    "id": "cisco",
+    "name_he": "סיסקו",
+    "name_en": "Cisco",
+    "sector": "tech",
+    "careers_url": "https://careers.cisco.com/global/en",
+    "source_type": "link"
+  },
+  {
+    "id": "infineon",
+    "name_he": "אינפיניאון",
+    "name_en": "Infineon Technologies",
+    "sector": "chips",
+    "careers_url": "https://jobs.infineon.com/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "ceva",
+    "name_he": "סיווה",
+    "name_en": "Ceva",
+    "sector": "chips",
+    "careers_url": "https://www.ceva-ip.com/career/",
+    "source_type": "link"
+  },
+  {
+    "id": "mentee",
+    "name_he": "מנטי רובוטיקס",
+    "name_en": "Mentee Robotics",
+    "sector": "startups",
+    "careers_url": "https://www.menteebot.com/careers/",
+    "source_type": "comeet"
+  },
+  {
+    "id": "solaredge",
+    "name_he": "סולאראדג׳",
+    "name_en": "SolarEdge",
+    "sector": "energy",
+    "careers_url": "https://www.solaredge.com/en/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "vast",
+    "name_he": "VAST Data",
+    "name_en": "VAST Data",
+    "sector": "tech",
+    "careers_url": "https://www.vastdata.com/careers",
+    "source_type": "comeet"
+  },
+  {
+    "id": "rad",
+    "name_he": "רד",
+    "name_en": "RAD",
+    "sector": "telecom",
+    "careers_url": "https://www.rad.com/career/",
+    "source_type": "link"
+  },
+  {
+    "id": "zoll",
+    "name_he": "זול מדיקל",
+    "name_en": "ZOLL Medical",
+    "sector": "pharma",
+    "careers_url": "https://careers.zoll.com/",
+    "source_type": "link"
+  },
+  {
+    "id": "drsrada",
+    "name_he": "DRS RADA",
+    "name_en": "DRS RADA Technologies",
+    "sector": "defense",
+    "careers_url": "https://www.drsrada.com/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "moonactive",
+    "name_he": "מון אקטיב",
+    "name_en": "Moon Active",
+    "sector": "tech",
+    "careers_url": "https://jobs.ashbyhq.com/moonactive",
+    "source_type": "ashby"
+  },
+  {
+    "id": "parallelwireless",
+    "name_he": "פרלל ווירלס",
+    "name_en": "Parallel Wireless",
+    "sector": "telecom",
+    "careers_url": "https://jobs.lever.co/parallelwireless",
+    "source_type": "lever"
+  },
+  {
+    "id": "supercom",
+    "name_he": "סופרקום",
+    "name_en": "SuperCom",
+    "sector": "tech",
+    "careers_url": "https://www.comeet.com/jobs/supercom/46.00A",
+    "source_type": "comeet"
+  },
+  {
+    "id": "exodigo",
+    "name_he": "אקסודיגו",
+    "name_en": "Exodigo",
+    "sector": "startups",
+    "careers_url": "https://www.exodigo.com/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "tcs",
+    "name_he": "טאטא קונסלטנסי",
+    "name_en": "Tata Consultancy Services",
+    "sector": "cyber",
+    "careers_url": "https://www.tcs.com/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "inmanage",
+    "name_he": "אינמנג׳",
+    "name_en": "inManage",
+    "sector": "tech",
+    "careers_url": "https://www.inmanage.co.il/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "wedev",
+    "name_he": "ווידב",
+    "name_en": "WeDev Technologies",
+    "sector": "tech",
+    "careers_url": "https://job-boards.eu.greenhouse.io/wedev",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "qualityai",
+    "name_he": "QualityAI",
+    "name_en": "QualityAI",
+    "sector": "chips",
+    "careers_url": "https://qualityai.ai/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "ness",
+    "name_he": "נס טכנולוגיות",
+    "name_en": "Ness Technologies",
+    "sector": "tech",
+    "careers_url": "https://www.ness-tech.co.il/careers/",
+    "source_type": "custom"
+  },
+  {
+    "id": "storenext",
+    "name_he": "סטורנקסט",
+    "name_en": "StoreNext",
+    "sector": "tech",
+    "careers_url": "https://www.storenext.co.il/about/career/",
+    "source_type": "comeet"
+  },
+  {
+    "id": "civil-service",
+    "name_he": "שירות המדינה – משרות פטורות ממכרז",
+    "name_en": "Civil Service (tender-exempt jobs)",
+    "sector": "government",
+    "careers_url": "https://www.gov.il/he/collectors/publications?Type=0ec5a7ef-977c-459f-8c0a-dcfbe35c8164&drushimStatusType=1",
+    "source_type": "link"
+  },
+  {
+    "id": "civil-service-tenders",
+    "name_he": "שירות המדינה – מכרזים",
+    "name_en": "Civil Service tenders",
+    "sector": "government",
+    "careers_url": "https://merkava.mrp.gov.il/giusp/index.html",
+    "source_type": "link"
+  }
+]

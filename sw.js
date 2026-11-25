@@ -1,5 +1,5 @@
 // Network first so updates show right away; the cached copy is used when offline
-const CACHE = 'done-v2';
+const CACHE = 'wall-v4';
 const SHELL = ['./', './index.html', './css/app.css', './js/app.js', './js/jobs.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

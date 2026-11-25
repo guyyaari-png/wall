@@ -1,0 +1,87 @@
+[
+  {
+    "id": "software",
+    "name_en": "Software Development",
+    "name_he": "פיתוח תוכנה"
+  },
+  {
+    "id": "qa",
+    "name_en": "QA & Testing",
+    "name_he": "QA ובדיקות"
+  },
+  {
+    "id": "data",
+    "name_en": "Data, AI & Research",
+    "name_he": "דאטה, AI ומחקר"
+  },
+  {
+    "id": "hardware",
+    "name_en": "Hardware, Chips & Embedded",
+    "name_he": "חומרה, שבבים ואמבדד"
+  },
+  {
+    "id": "engineering",
+    "name_en": "Engineering",
+    "name_he": "הנדסה"
+  },
+  {
+    "id": "cyber",
+    "name_en": "Cybersecurity",
+    "name_he": "סייבר ואבטחת מידע"
+  },
+  {
+    "id": "it",
+    "name_en": "IT & Tech Support",
+    "name_he": "IT ותמיכה טכנית"
+  },
+  {
+    "id": "product",
+    "name_en": "Product & Design",
+    "name_he": "מוצר ועיצוב"
+  },
+  {
+    "id": "sales",
+    "name_en": "Sales & Business Development",
+    "name_he": "מכירות ופיתוח עסקי"
+  },
+  {
+    "id": "marketing",
+    "name_en": "Marketing & Content",
+    "name_he": "שיווק ותוכן"
+  },
+  {
+    "id": "customer",
+    "name_en": "Customer Success & Service",
+    "name_he": "שירות והצלחת לקוחות"
+  },
+  {
+    "id": "finance",
+    "name_en": "Finance & Accounting",
+    "name_he": "כספים וחשבונות"
+  },
+  {
+    "id": "hr",
+    "name_en": "HR & Recruiting",
+    "name_he": "משאבי אנוש וגיוס"
+  },
+  {
+    "id": "operations",
+    "name_en": "Operations, Logistics & Production",
+    "name_he": "תפעול, לוגיסטיקה וייצור"
+  },
+  {
+    "id": "admin",
+    "name_en": "Admin & Office",
+    "name_he": "אדמיניסטרציה ומשרד"
+  },
+  {
+    "id": "legal",
+    "name_en": "Legal",
+    "name_he": "משפטים"
+  },
+  {
+    "id": "other",
+    "name_en": "Other",
+    "name_he": "אחר"
+  }
+]

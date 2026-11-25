@@ -1,0 +1,291 @@
+{
+ "jobs": [
+  {
+   "absolute_url": "https://www.payoneer.com/careers/position/8355124/?gh_jid=8355124",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 3611151,
+   "location": {
+    "name": "Herzliya, Tel Aviv District, Israel"
+   },
+   "metadata": null,
+   "id": 8355124,
+   "updated_at": "2026-11-24T04:43:51-05:00",
+   "requisition_id": "261700",
+   "title": "AI Platform Engineer, VibeOps",
+   "company_name": "Payoneer",
+   "first_published": "2026-11-09T07:31:36-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;About Payoneer&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Founded in 2005, Payoneer is the global financial platform that removes friction from doing business across borders, with a mission to connect the world’s underserved businesses to a rising global economy. We’re a community with over 2,500 colleagues all over the world, working to serve customers, and partners in over 190 countries and territories.&lt;/p&gt;\n&lt;p&gt;By taking the complexity out of the financial workflows–including everything from global payments and compliance to",
+   "departments": [
+    {
+     "id": 388589,
+     "name": "Core AI & AI Transformation",
+     "child_ids": [],
+     "parent_id": 39337
+    }
+   ],
+   "offices": [
+    {
+     "id": 22495,
+     "name": "Israel-Glilot",
+     "location": "Ramat HaSharon, Tel Aviv District, Israel",
+     "child_ids": [],
+     "parent_id": 26525
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": null
+  },
+  {
+   "absolute_url": "https://www.payoneer.com/careers/position/8261034/?gh_jid=8261034",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 3574499,
+   "location": {
+    "name": "Herzliya, Tel Aviv District, Israel"
+   },
+   "metadata": null,
+   "id": 8261034,
+   "updated_at": "2026-11-19T09:29:44-05:00",
+   "requisition_id": "261465",
+   "title": "Application Security Engineer",
+   "company_name": "Payoneer",
+   "first_published": "2026-10-26T11:12:04-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;About Payoneer&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Founded in 2005, Payoneer is the global financial platform that removes friction from doing business across borders, with a mission to connect the world’s underserved businesses to a rising global economy. We’re a community with over 2,500 colleagues all over the world, working to serve customers, and partners in over 190 countries and territories.&lt;/p&gt;\n&lt;p&gt;By taking the complexity out of the financial workflows–including everything from global payments and compliance to",
+   "departments": [
+    {
+     "id": 388590,
+     "name": "IT & Security",
+     "child_ids": [],
+     "parent_id": 39337
+    }
+   ],
+   "offices": [
+    {
+     "id": 22495,
+     "name": "Israel-Glilot",
+     "location": "Ramat HaSharon, Tel Aviv District, Israel",
+     "child_ids": [],
+     "parent_id": 26525
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": null
+  },
+  {
+   "absolute_url": "https://www.payoneer.com/careers/position/8364230/?gh_jid=8364230",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 3614500,
+   "location": {
+    "name": "Herzliya, Tel Aviv District, Israel"
+   },
+   "metadata": null,
+   "id": 8364230,
+   "updated_at": "2026-11-24T09:52:46-05:00",
+   "requisition_id": "261708",
+   "title": "Director, AI Governance & Responsible AI",
+   "company_name": "Payoneer",
+   "first_published": "2026-11-17T03:21:10-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;About Payoneer&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Founded in 2005, Payoneer is the global financial platform that removes friction from doing business across borders, with a mission to connect the world’s underserved businesses to a rising global economy. We’re a community with over 2,500 colleagues all over the world, working to serve customers, and partners in over 190 countries and territories.&lt;/p&gt;\n&lt;p&gt;By taking the complexity out of the financial workflows–including everything from global payments and compliance to",
+   "departments": [
+    {
+     "id": 269505,
+     "name": "Platform Management",
+     "child_ids": [],
+     "parent_id": 39337
+    }
+   ],
+   "offices": [
+    {
+     "id": 22495,
+     "name": "Israel-Glilot",
+     "location": "Ramat HaSharon, Tel Aviv District, Israel",
+     "child_ids": [],
+     "parent_id": 26525
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": null
+  },
+  {
+   "absolute_url": "https://www.payoneer.com/careers/position/8165969/?gh_jid=8165969",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "education": "education_required",
+   "internal_job_id": 3533960,
+   "location": {
+    "name": "Guangzhou, China"
+   },
+   "metadata": null,
+   "id": 8165969,
+   "updated_at": "2026-11-19T09:29:44-05:00",
+   "requisition_id": "260989",
+   "title": "AML Manager",
+   "company_name": "Payoneer",
+   "first_published": "2026-08-31T04:29:52-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;About Payoneer&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Founded in 2005, Payoneer is the global financial platform that removes friction from doing business across borders, with a mission to connect the world’s underserved businesses to a rising global economy. We’re a community with over 2,500 colleagues all over the world, working to serve customers, and partners in over 190 countries and territories.&lt;/p&gt;\n&lt;p&gt;By taking the complexity out of the financial workflows–including everything from global payments and compliance to",
+   "departments": [
+    {
+     "id": 287380,
+     "name": "CN License OPR",
+     "child_ids": [],
+     "parent_id": 86152
+    }
+   ],
+   "offices": [
+    {
+     "id": 62710,
+     "name": "China-Guangzhou",
+     "location": "Guangzhou Shi, Guangdong, China",
+     "child_ids": [],
+     "parent_id": 64231
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": null
+  },
+  {
+   "absolute_url": "https://www.payoneer.com/careers/position/7606931/?gh_jid=7606931",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "education": "education_required",
+   "internal_job_id": 3360009,
+   "location": {
+    "name": "Bangalore, India"
+   },
+   "metadata": null,
+   "id": 7606931,
+   "updated_at": "2026-11-19T09:29:44-05:00",
+   "requisition_id": "0000012",
+   "title": "AML Monitoring Analyst",
+   "company_name": "Payoneer",
+   "first_published": "2026-07-08T06:16:03-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;About Payoneer&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Founded in 2005, Payoneer is the global financial platform that removes friction from doing business across borders, with a mission to connect the world’s underserved businesses to a rising global economy. We’re a community with over 2,500 colleagues all over the world, working to serve customers, and partners in over 190 countries and territories.&lt;/p&gt;\n&lt;p&gt;By taking the complexity out of the financial workflows–including everything from global payments and compliance to",
+   "departments": [
+    {
+     "id": 224474,
+     "name": "Financial Crime & Fraud Prevention",
+     "child_ids": [],
+     "parent_id": 290626
+    }
+   ],
+   "offices": [
+    {
+     "id": 64311,
+     "name": "India-Bangalore",
+     "location": null,
+     "child_ids": [],
+     "parent_id": 61904
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": null
+  },
+  {
+   "absolute_url": "https://www.payoneer.com/careers/position/7699189/?gh_jid=7699189",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 3384298,
+   "location": {
+    "name": "Gurugram, India"
+   },
+   "metadata": null,
+   "id": 7699189,
+   "updated_at": "2026-11-19T09:29:44-05:00",
+   "requisition_id": "251443",
+   "title": "Architect - Backend",
+   "company_name": "Payoneer",
+   "first_published": "2026-08-06T04:44:41-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;About Payoneer&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Founded in 2005, Payoneer is the global financial platform that removes friction from doing business across borders, with a mission to connect the world’s underserved businesses to a rising global economy. We’re a community with over 2,500 colleagues all over the world, working to serve customers, and partners in over 190 countries and territories.&lt;/p&gt;\n&lt;p&gt;By taking the complexity out of the financial workflows–including everything from global payments and compliance to",
+   "departments": [
+    {
+     "id": 333093,
+     "name": "Enterprise Marketplaces",
+     "child_ids": [],
+     "parent_id": 39337
+    }
+   ],
+   "offices": [
+    {
+     "id": 270789,
+     "name": "India-Gurgaon",
+     "location": null,
+     "child_ids": [],
+     "parent_id": 61904
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": null
+  }
+ ],
+ "meta": {
+  "total": 8
+ }
+}

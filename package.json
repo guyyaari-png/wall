@@ -2,12 +2,14 @@
   "name": "done",
   "version": "1.0.0",
   "description": "Student and junior job board for Israeli companies",
-  "main": "index.js",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "postinstall": "npm ci --prefix pipeline",
+    "test": "node --test pipeline/test/*.test.js",
+    "jobs": "node pipeline/run.js"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "type": "commonjs"
+  "license": "ISC"
 }
