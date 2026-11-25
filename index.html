@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="done: משרות סטודנט, התמחויות ומשרות ג׳וניור מכל החברות בישראל, מתעדכן אוטומטית.">
-  <meta name="theme-color" content="#5B67EA">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,152 +14,151 @@
   <script src="https://cdn.tailwindcss.com/3.4.16"></script>
   <link rel="stylesheet" href="css/app.css">
 </head>
-<body class="min-h-screen pb-28 md:pb-16 selection:bg-indigo-100 relative">
+<body class="min-h-screen pb-20 md:pb-0">
 
-  <!-- Realistic Sky: rendered by script into the canvas -->
-  <div class="sky" aria-hidden="true">
-    <canvas id="skyCanvas"></canvas>
-  </div>
-
-  <!-- Header: brand, main tabs, account -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-white/80 px-5 sm:px-6 py-3.5 relative shadow-sm">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
-
-      <a href="#jobs" onclick="showView('jobs'); return false;" class="flex items-center gap-2.5" aria-label="done, דף הבית">
+  <!-- Header: brand and main tabs -->
+  <header class="site-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-6">
+      <a href="#jobs" onclick="showView('jobs'); return false;" class="flex items-center gap-2.5 py-3.5" aria-label="done, דף הבית">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24" width="17" height="17"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <span class="text-2xl font-black tracking-tight text-[#181938]" dir="ltr">done<span class="text-[#5B67EA]">.</span></span>
+        <span class="text-[22px] font-bold tracking-tight" dir="ltr">done.</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-1 bg-[#F4F6FE] p-1.5 rounded-full border border-[#E2E6FA]" aria-label="ניווט ראשי">
-        <button data-tab="jobs" onclick="showView('jobs')" class="main-tab">💼 משרות</button>
-        <button data-tab="companies" onclick="showView('companies')" class="main-tab">🏢 חברות</button>
-        <button data-tab="community" onclick="showView('community')" class="main-tab">🤝 קהילה</button>
+      <nav class="hidden md:flex items-center gap-7 flex-1" aria-label="ניווט ראשי">
+        <button data-tab="jobs" onclick="showView('jobs')" class="main-tab">משרות</button>
+        <button data-tab="companies" onclick="showView('companies')" class="main-tab">חברות</button>
+        <button data-tab="mine" onclick="showView('mine')" class="main-tab">המשרות שלי<i class="tab-badge" data-badge hidden></i></button>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <button id="headerAvatar" onclick="scrollToSection('hub')" class="hidden w-9 h-9 rounded-xl bg-[#181938] text-white font-bold text-xs" title="הפרופיל שלי"></button>
-        <button id="headerAction" onclick="openSignup()" class="btn-periwinkle px-5 py-2.5 text-xs tracking-wide shadow-sm">
-          הצטרפות חינם
-        </button>
-      </div>
-
+      <button onclick="scrollToSection('app')" class="btn btn-secondary text-[13px] py-2">להתקנת האפליקציה</button>
     </div>
   </header>
 
-  <!-- Mobile bottom tab bar, app style -->
+  <!-- Mobile bottom tab bar -->
   <nav class="bottom-tabs md:hidden" aria-label="ניווט ראשי">
-    <button data-tab="jobs" onclick="showView('jobs')"><span>💼</span>משרות</button>
-    <button data-tab="companies" onclick="showView('companies')"><span>🏢</span>חברות</button>
-    <button data-tab="community" onclick="showView('community')"><span>🤝</span>קהילה</button>
+    <button data-tab="jobs" onclick="showView('jobs')">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>
+      משרות
+    </button>
+    <button data-tab="companies" onclick="showView('companies')">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4"/></svg>
+      חברות
+    </button>
+    <button data-tab="mine" onclick="showView('mine')">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.7 5 7 5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.3 0 5.4 3.3 4 6.4-2 4.2-9 8.6-9 8.6z"/></svg>
+      המשרות שלי<i class="tab-badge" data-badge hidden></i>
+    </button>
   </nav>
 
-  <!-- Notification Toast -->
-  <div id="toast" class="hidden fixed bottom-24 md:bottom-6 end-6 z-50 bg-[#181938] text-white px-5 py-3.5 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-3">
-    <span id="toastText">הפעולה הושלמה</span>
-    <button onclick="hideToast()" class="text-[#CAD0F6] hover:text-white font-bold ms-2">סגירה</button>
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 inset-x-4 md:inset-x-auto md:end-6 z-50 bg-[#16181D] text-white px-4 py-3 rounded-lg shadow-lg text-sm flex items-center justify-between gap-4" role="status">
+    <span id="toastText"></span>
+    <button onclick="hideToast()" class="text-[#B8BDC7] hover:text-white font-bold">סגירה</button>
   </div>
 
   <!-- ===================== VIEW: JOBS ===================== -->
   <main id="view-jobs" data-view="jobs">
 
-    <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-10 sm:pt-14 pb-6">
-      <div class="clean-card hero-card p-7 sm:p-12 bg-white">
-        <span class="pill-tag mb-5">סטודנטים · התמחויות · ג׳וניורים</span>
-        <h1 class="text-[32px] sm:text-5xl xl:text-[54px] font-black text-[#181938] leading-[1.12] tracking-tight mb-4">
-          העבודה הראשונה שלך.<br>
-          <span class="text-[#5B67EA]">מכל החברות בישראל, במקום אחד.</span>
-        </h1>
-        <p class="text-base sm:text-lg text-[#64688A] leading-relaxed mb-7 max-w-2xl">
-          done אוסף כל כמה שעות משרות סטודנט, התמחויות ומשרות ג׳וניור ישירות מאתרי הקריירה של חברות ההייטק, הסטארטאפים והתעשייה. מרפאל ואלביט ועד שטראוס ואסם, בלי לחפש בעשרים אתרים.
-        </p>
+    <section class="border-b border-[#E3E5EA] bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 sm:pt-14 sm:pb-10">
+        <p class="eyebrow mb-3">משרות סטודנט, התמחויות וג׳וניור</p>
+        <h1 class="text-[30px] sm:text-[44px] font-bold leading-[1.15] tracking-tight mb-3 max-w-3xl">העבודה הראשונה שלך, מכל החברות בישראל.</h1>
+        <p class="text-base sm:text-lg muted leading-relaxed mb-7 max-w-2xl">done אוסף כל כמה שעות משרות ישירות מאתרי הקריירה של חברות הייטק, סטארטאפים ותעשייה, מרפאל ואלביט ועד שטראוס ואסם.</p>
 
-        <label class="search-box" for="jobSearch">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-          <input id="jobSearch" type="search" placeholder="חפשו תפקיד או חברה, למשל QA או רפאל" oninput="onJobSearch(this.value)" autocomplete="off">
+        <label class="search-box max-w-2xl" for="jobSearch">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="jobSearch" type="search" placeholder="תפקיד או חברה, למשל QA או רפאל" oninput="onJobSearch(this.value)" autocomplete="off">
         </label>
 
-        <div id="jobStats" class="flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-[#64688A] mt-5"></div>
+        <div id="jobStats" class="flex flex-wrap gap-x-6 gap-y-1 text-sm muted mt-5"></div>
       </div>
     </section>
 
-    <section id="board" class="max-w-6xl mx-auto px-5 sm:px-6 pb-8 scroll-mt-24">
-      <div class="clean-card hero-card p-5 sm:p-8 bg-white">
-        <p class="text-[11px] font-extrabold text-[#5B67EA] uppercase tracking-wider mb-2">תחומים</p>
-        <div id="sectorChips" class="chip-row mb-5"></div>
+    <section id="board" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 scroll-mt-16">
+      <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6 items-start">
 
-        <div class="flex flex-wrap items-center gap-2.5 mb-4">
-          <div id="levelFilter" class="seg" role="group" aria-label="סוג משרה"></div>
-          <select id="regionFilter" onchange="setRegion(this.value)" class="filter-select" aria-label="אזור">
-            <option value="">📍 כל הארץ</option>
-            <option value="center">מרכז</option>
-            <option value="north">צפון</option>
-            <option value="south">דרום</option>
-            <option value="jerusalem">ירושלים</option>
-            <option value="remote">מהבית</option>
-          </select>
-          <button id="newOnlyBtn" onclick="toggleNewOnly()" class="filter-toggle">✨ חדשות השבוע</button>
-          <button id="savedOnlyBtn" onclick="toggleSavedOnly()" class="filter-toggle">♥ שמורות</button>
-        </div>
+        <!-- Filters -->
+        <aside>
+          <button id="filtersToggle" onclick="toggleFiltersPanel()" class="btn btn-secondary w-full lg:hidden mb-3" aria-expanded="false" aria-controls="filtersPanel">סינון</button>
+          <div id="filtersPanel" class="panel p-5 hidden lg:block">
+            <div class="filter-group">
+              <span class="label">תחום</span>
+              <div id="sectorList" class="space-y-0.5"></div>
+            </div>
 
-        <div id="activeFilters" class="flex flex-wrap gap-2 mb-3"></div>
+            <div class="filter-group">
+              <span class="label">סוג משרה</span>
+              <div id="levelFilter" class="seg" role="group" aria-label="סוג משרה"></div>
+            </div>
 
-        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-          <p id="resultCount" class="text-sm font-black text-[#181938]" aria-live="polite"></p>
-          <p id="updatedAt" class="text-[11px] text-[#64688A]"></p>
-        </div>
+            <div class="filter-group">
+              <label class="label" for="regionFilter">אזור</label>
+              <select id="regionFilter" onchange="setRegion(this.value)" class="field">
+                <option value="">כל הארץ</option>
+                <option value="center">מרכז</option>
+                <option value="north">צפון</option>
+                <option value="south">דרום</option>
+                <option value="jerusalem">ירושלים</option>
+                <option value="remote">מהבית</option>
+              </select>
+            </div>
 
-        <div id="jobList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            <div class="filter-group space-y-3">
+              <label class="check-row"><input type="checkbox" id="newOnly" onchange="toggleNewOnly()"> רק משרות מהשבוע האחרון</label>
+              <label class="check-row"><input type="checkbox" id="savedOnly" onchange="toggleSavedOnly()"> רק משרות ששמרתי</label>
+            </div>
 
-        <div class="text-center mt-6">
-          <button id="moreJobsBtn" onclick="showMoreJobs()" class="hidden btn-outline px-6 py-3 text-xs font-bold">הצגת עוד משרות</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- GET THE APP: installable on iPhone and Android, no store needed -->
-    <section id="app" class="max-w-6xl mx-auto px-5 sm:px-6 py-8 scroll-mt-24">
-      <div class="clean-card hero-card p-8 sm:p-12 bg-white">
-        <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 items-center">
-          <div>
-            <span class="pill-tag mb-3">האפליקציה</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-[#181938] mb-2">done בכיס שלך</h2>
-            <p class="text-sm text-[#64688A] leading-relaxed mb-6 max-w-xl">מתקינים את done בטלפון בעשר שניות. בלי חנות אפליקציות, בלי תשלום, תמיד בגרסה הכי חדשה. המשרות, השמורות והקהילה נפתחות בלחיצה אחת ממסך הבית.</p>
-
-            <p id="installedNote" class="hidden text-sm font-bold text-[#5B67EA] mb-6">✓ את/ה משתמש/ת באפליקציה של done</p>
-            <button id="installBtn" onclick="installApp()" class="hidden btn-periwinkle px-7 py-3.5 text-sm font-extrabold mb-6">התקנת done</button>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div id="iosCard" class="install-card">
-                <p class="text-sm font-black text-[#181938] mb-2">📱 אייפון · Safari</p>
-                <ol class="text-xs text-[#64688A] space-y-1.5 list-decimal ps-4 leading-relaxed">
-                  <li>פותחים את done ב־Safari</li>
-                  <li>לוחצים על כפתור השיתוף <b class="text-[#181938]">⬆︎</b> למטה</li>
-                  <li>בוחרים <b class="text-[#181938]">הוסף למסך הבית</b>, ואז הוסף</li>
-                </ol>
-              </div>
-              <div id="androidCard" class="install-card">
-                <p class="text-sm font-black text-[#181938] mb-2">🤖 אנדרואיד · Chrome</p>
-                <ol class="text-xs text-[#64688A] space-y-1.5 list-decimal ps-4 leading-relaxed">
-                  <li>פותחים את done ב־Chrome</li>
-                  <li>לוחצים על התפריט <b class="text-[#181938]">⋮</b> למעלה</li>
-                  <li>בוחרים <b class="text-[#181938]">התקנת אפליקציה</b> או <b class="text-[#181938]">הוספה למסך הבית</b></li>
-                </ol>
-              </div>
+            <div class="filter-group">
+              <button onclick="saveAlert()" class="btn btn-secondary w-full">שמירת החיפוש כהתראה</button>
+              <p class="text-xs muted mt-2 leading-relaxed">בכל ביקור תראו כמה משרות חדשות נוספו לחיפוש הזה.</p>
             </div>
           </div>
+        </aside>
 
-          <!-- Phone mockup with the app on a home screen -->
-          <div class="phone hidden lg:flex" aria-hidden="true">
-            <div class="grid grid-cols-4 gap-3 w-full">
-              <span class="phone-app"></span><span class="phone-app"></span><span class="phone-app"></span><span class="phone-app"></span>
-              <span class="phone-app"></span><span class="phone-app"></span><span class="phone-app"></span><span class="phone-app"></span>
-              <span class="flex flex-col items-center gap-1">
-                <img src="icon-192.png" alt="" class="w-full rounded-[12px] shadow-md">
-                <span class="text-[8px] font-bold text-white">done</span>
-              </span>
-            </div>
+        <!-- Results -->
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <p id="resultCount" class="text-[15px] font-bold" aria-live="polite"></p>
+            <button id="clearAllBtn" onclick="clearAllFilters()" class="btn-ghost text-sm font-bold hidden">ניקוי סינונים</button>
+          </div>
+          <div id="activeFilters" class="flex flex-wrap gap-2 mb-3"></div>
+          <div id="jobList" class="panel"></div>
+          <div class="text-center mt-5">
+            <button id="moreJobsBtn" onclick="showMoreJobs()" class="btn btn-secondary hidden">הצגת עוד משרות</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Install as an app -->
+    <section id="app" class="max-w-6xl mx-auto px-4 sm:px-6 pb-12 scroll-mt-16">
+      <div class="panel p-6 sm:p-8">
+        <p class="eyebrow mb-2">האפליקציה</p>
+        <h2 class="text-2xl font-bold mb-2">done בטלפון</h2>
+        <p class="muted leading-relaxed mb-5 max-w-2xl">מתקינים בעשר שניות, בלי חנות אפליקציות ובלי תשלום. המשרות, השמורות וההתראות נפתחות בלחיצה אחת ממסך הבית.</p>
+
+        <p id="installedNote" class="hidden font-bold text-[#067647] mb-5">את/ה כבר משתמש/ת באפליקציה של done.</p>
+        <button id="installBtn" onclick="installApp()" class="hidden btn btn-primary mb-5">התקנת done</button>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl">
+          <div id="iosCard" class="install-card">
+            <p class="font-bold mb-2">אייפון, בדפדפן Safari</p>
+            <ol class="text-sm muted space-y-1 list-decimal ps-5 leading-relaxed">
+              <li>פותחים את done ב־Safari</li>
+              <li>לוחצים על כפתור השיתוף בתחתית המסך</li>
+              <li>בוחרים ״הוסף למסך הבית״, ואז ״הוסף״</li>
+            </ol>
+          </div>
+          <div id="androidCard" class="install-card">
+            <p class="font-bold mb-2">אנדרואיד, בדפדפן Chrome</p>
+            <ol class="text-sm muted space-y-1 list-decimal ps-5 leading-relaxed">
+              <li>פותחים את done ב־Chrome</li>
+              <li>לוחצים על התפריט בפינה העליונה</li>
+              <li>בוחרים ״התקנת אפליקציה״ או ״הוספה למסך הבית״</li>
+            </ol>
           </div>
         </div>
       </div>
@@ -168,695 +167,61 @@
 
   <!-- ===================== VIEW: COMPANIES ===================== -->
   <main id="view-companies" data-view="companies" hidden>
-    <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-10 sm:pt-14 pb-10">
-      <div class="clean-card hero-card p-6 sm:p-10 bg-white">
-        <span class="pill-tag mb-3">חברות</span>
-        <h1 class="text-2xl sm:text-4xl font-black text-[#181938] mb-2">כל החברות, לפי תחום</h1>
-        <p class="text-sm text-[#64688A] leading-relaxed mb-6 max-w-2xl">לחצו על חברה כדי לראות את משרות הסטודנט והג׳וניור שלה. חברות עם ✓ מתעדכנות אוטומטית מאתר הקריירה שלהן.</p>
-        <label class="search-box mb-8" for="companySearch">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <section class="border-b border-[#E3E5EA] bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8">
+        <p class="eyebrow mb-3">חברות</p>
+        <h1 class="text-[28px] sm:text-4xl font-bold tracking-tight mb-2">כל החברות, לפי תחום</h1>
+        <p class="muted leading-relaxed mb-6 max-w-2xl">לחצו על חברה כדי לראות את המשרות שלה. חברות שמסומנות ״מתעדכן אוטומטית״ נמשכות ישירות מאתר הקריירה שלהן.</p>
+        <label class="search-box max-w-md" for="companySearch">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <input id="companySearch" type="search" placeholder="חיפוש חברה" oninput="renderCompanies()" autocomplete="off">
         </label>
-        <div id="companyList" class="space-y-9"></div>
+      </div>
+    </section>
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+      <div id="companyList" class="space-y-8"></div>
+    </section>
+  </main>
+
+  <!-- ===================== VIEW: MY JOBS ===================== -->
+  <main id="view-mine" data-view="mine" hidden>
+    <section class="border-b border-[#E3E5EA] bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8">
+        <p class="eyebrow mb-3">המשרות שלי</p>
+        <h1 class="text-[28px] sm:text-4xl font-bold tracking-tight mb-2">כל החיפוש שלך, במקום אחד</h1>
+        <p class="muted leading-relaxed max-w-2xl">משרות ששמרת, משרות שהגשת אליהן, והתראות על חיפושים. הכל נשמר בדפדפן שלך, בלי הרשמה.</p>
+        <div id="mineStats" class="grid grid-cols-3 gap-3 mt-6 max-w-lg"></div>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div class="panel p-5 sm:p-6">
+        <h2 class="text-lg font-bold mb-1">התראות על חיפושים</h2>
+        <p class="text-sm muted mb-4">בוחרים סינונים בלשונית משרות ולוחצים ״שמירת החיפוש כהתראה״.</p>
+        <div id="alertList" class="space-y-2"></div>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold mb-3">משרות ששמרתי</h2>
+        <div id="savedList" class="panel"></div>
+      </div>
+
+      <div class="panel p-5 sm:p-6">
+        <h2 class="text-lg font-bold mb-1">משרות שהגשתי</h2>
+        <p class="text-sm muted mb-4">סמנו ״הגשתי״ על משרה, ועקבו כאן אחרי הסטטוס של כל הגשה.</p>
+        <div id="appliedList" class="space-y-2"></div>
       </div>
     </section>
   </main>
 
-  <!-- ===================== VIEW: COMMUNITY ===================== -->
-  <main id="view-community" data-view="community" hidden>
-
-    <!-- Community sub navigation -->
-    <div class="max-w-6xl mx-auto px-5 sm:px-6 pt-8">
-      <div class="chip-row">
-        <button onclick="scrollToSection('swap')" class="sector-chip">🔄 החלפת עזרה</button>
-        <button onclick="scrollToSection('how')" class="sector-chip">💡 איך זה עובד</button>
-        <button onclick="scrollToSection('hub')" class="sector-chip">💬 קהילות וצ׳אט</button>
-        <button onclick="scrollToSection('sessions')" class="sector-chip">🎥 מפגשים</button>
-        <button onclick="scrollToSection('podcast')" class="sector-chip">📞 ראיונות בשידור חי</button>
-        <button onclick="scrollToSection('community')" class="sector-chip">🙋 בקשות עזרה</button>
-        <button onclick="scrollToSection('plus')" class="sector-chip">⭐ Plus</button>
-      </div>
+  <footer class="hidden md:block border-t border-[#E3E5EA] bg-white">
+    <div class="max-w-6xl mx-auto px-6 py-6 text-sm muted flex justify-between">
+      <span dir="ltr">done.</span>
+      <span>המשרות נמשכות מאתרי הקריירה הרשמיים של החברות. ההגשה נעשית תמיד באתר החברה.</span>
     </div>
+  </footer>
 
-    <!-- COMMUNITY INTRO -->
-    <section id="who" class="max-w-6xl mx-auto px-5 sm:px-6 pt-6 pb-8">
-      <div class="clean-card hero-card p-8 sm:p-12 bg-white border border-[#E2E6FA]">
-        <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
-
-          <div>
-            <span class="pill-tag mb-5">קהילה · 100% חינם · בלי אגו</span>
-
-            <h1 class="text-[32px] sm:text-5xl font-black text-[#181938] leading-[1.12] tracking-tight mb-5">
-              לא רק משרות.<br>
-              <span class="text-[#5B67EA]">גם אנשים שכבר עברו את זה.</span>
-            </h1>
-
-            <p class="text-base sm:text-lg text-[#64688A] leading-relaxed mb-7 max-w-xl">
-              ביקורת על קורות חיים, ראיונות תרגול ועצות כנות ממגייסים ומבכירים שמגייסים ג׳וניורים. וגם אתם נותנים: מלמדים אותם כלי AI, TikTok או מה שחדש, ומחליפים. התארים נשארים בדלת.
-            </p>
-
-            <!-- Brief Expander (Only when user wants to read more) -->
-            <div id="moreDetails" class="hidden text-sm text-[#64688A] leading-relaxed mb-6 p-5 rounded-2xl bg-[#F4F6FE] border border-[#E2E6FA]">
-              השלב הכי קשה הוא העבודה הראשונה: מאות קורות חיים, מעט תשובות, ואין את מי לשאול. בקהילה של done ג׳וניורים נמצאים באותו חדר עם מגייסים, מנהלי גיוס ובכירים שהיו ג׳וניורים לא מזמן. מקבלים ביקורת על קורות החיים, מתרגלים ראיונות בשידור חי, שואלים על שכר באנונימיות, ומחליפים את מה שאתם יודעים במה שאתם צריכים.
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3 mb-8">
-              <button onclick="openApplyModal()" class="btn-periwinkle px-8 py-3.5 text-sm font-extrabold shadow-md">
-                בקשת עזרה
-              </button>
-              <button onclick="scrollToSection('swap')" class="btn-outline px-6 py-3.5 text-xs font-bold">
-                מצאו לי החלפה
-              </button>
-              <button onclick="toggleReadMore()" id="readMoreBtn" class="text-xs font-bold text-[#5B67EA] hover:underline px-2">
-                קראו עוד
-              </button>
-            </div>
-
-            <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-[#64688A]">
-              <span><b class="text-[#181938] text-sm">3</b> קהילות לחיפוש עבודה</span>
-              <span><b class="text-[#181938] text-sm">100%</b> חינם</span>
-              <span><b class="text-[#181938] text-sm me-1">🎭</b>שאלות על שכר באנונימיות</span>
-            </div>
-          </div>
-
-          <!-- Help Exchange: shows that help flows in both directions -->
-          <div class="exchange" aria-live="polite">
-            <div class="exchange-stage" id="exchangeStage">
-              <div class="person-card" id="exGiver">
-                <span class="person-avatar" id="exGiverAvatar"></span>
-                <div class="min-w-0">
-                  <p class="text-[10px] font-extrabold text-[#5B67EA] uppercase tracking-wider">עוזר/ת</p>
-                  <p class="text-sm font-black text-[#181938] truncate" id="exGiverName"></p>
-                  <p class="text-[11px] text-[#64688A] truncate" id="exGiverRole"></p>
-                </div>
-              </div>
-
-              <div class="exchange-flow">
-                <svg viewBox="0 0 40 90" class="w-6 h-16" aria-hidden="true">
-                  <path d="M20 4 V82" class="flow-line" />
-                  <path d="M11 72 L20 84 L29 72" fill="none" stroke="#5B67EA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span class="exchange-topic" id="exTopic"></span>
-              </div>
-
-              <div class="person-card" id="exReceiver">
-                <span class="person-avatar dark" id="exReceiverAvatar"></span>
-                <div class="min-w-0">
-                  <p class="text-[10px] font-extrabold text-[#5B67EA] uppercase tracking-wider">לומד/ת</p>
-                  <p class="text-sm font-black text-[#181938] truncate" id="exReceiverName"></p>
-                  <p class="text-[11px] text-[#64688A] truncate" id="exReceiverRole"></p>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex justify-center gap-1.5 mt-5" id="exchangeDots"></div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- HELP SWAP: everyone teaches something and learns something -->
-    <section id="swap" class="max-w-6xl mx-auto px-5 sm:px-6 py-8 scroll-mt-24">
-      <div class="clean-card hero-card p-7 sm:p-10 bg-white">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
-          <div class="max-w-2xl">
-            <span class="pill-tag mb-2">🔄 החלפת עזרה</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-[#181938]">אתם ג׳וניורים, לא באים בידיים ריקות.</h2>
-            <p class="text-sm text-[#64688A] mt-1">בכירים רוצים ללמוד כלי AI, TikTok ומה שחדש. למדו אותם, וקבלו בחזרה ביקורת על קורות חיים, ראיונות תרגול וליווי. אנחנו מחברים אתכם עם אנשים שמתאימים לשני הכיוונים.</p>
-          </div>
-          <button onclick="openSwapEdit()" id="swapEditBtn" class="btn-outline px-5 py-2.5 text-xs font-bold">עריכת מה אני מלמד/ת ולומד/ת</button>
-        </div>
-        <div id="swapMine" class="mb-6"></div>
-        <div id="swapGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      </div>
-    </section>
-
-    <!-- HOW IT WORKS: every part of the community, what it is and how to use it -->
-    <section id="how" class="max-w-6xl mx-auto px-5 sm:px-6 py-8 scroll-mt-24">
-      <div class="clean-card hero-card p-7 sm:p-10 bg-white">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
-          <div>
-            <span class="pill-tag mb-2">איך זה עובד</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-[#181938]">כל מה שצריך כדי להשיג את העבודה הראשונה</h2>
-            <p class="text-sm text-[#64688A] mt-1">שמונה דרכים להגיע לשם מהר יותר. כולן בחינם.</p>
-          </div>
-          <button onclick="openTour(0)" class="btn-periwinkle px-5 py-2.5 text-xs">▶ סיור של דקה</button>
-        </div>
-        <div id="featureGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-      </div>
-    </section>
-
-    <!-- COMMUNITY HUB: PROFILE / COMMUNITIES / CHAT -->
-    <section id="hub" class="max-w-6xl mx-auto px-5 sm:px-6 py-6 scroll-mt-24">
-      <div class="grid grid-cols-1 lg:grid-cols-[260px_290px_1fr] gap-5 lg:h-[680px]">
-
-        <!-- Column 1: Profile -->
-        <aside class="hub-card p-6">
-          <div class="hub-scroll">
-            <div class="flex items-center justify-between mb-4">
-              <span class="pill-tag">הפרופיל שלי</span>
-              <button onclick="toggleProfileEdit()" id="profileEditBtn" class="text-xs font-bold text-[#5B67EA] hover:underline">עריכה</button>
-            </div>
-
-            <!-- Signed out: invite to create a profile -->
-            <div id="profileJoin" class="hidden text-center py-4">
-              <span class="w-20 h-20 mx-auto rounded-3xl bg-[#F4F6FE] border border-[#E2E6FA] flex items-center justify-center text-3xl mb-4">👋</span>
-              <h3 class="text-lg font-black text-[#181938] mb-1">צרו פרופיל חינמי</h3>
-              <p class="text-xs text-[#64688A] leading-relaxed mb-5">הצטרפו לקהילות, כתבו בצ׳אט, הירשמו למפגשים ובקשו עזרה. כל מה שצריך זה אימייל.</p>
-              <button onclick="openSignup()" class="btn-periwinkle w-full py-3 text-xs">הצטרפות חינם</button>
-              <button onclick="openTour(0)" class="mt-3 text-xs font-bold text-[#5B67EA] hover:underline">איך זה עובד?</button>
-            </div>
-
-            <!-- View mode -->
-            <div id="profileView">
-              <div class="flex flex-col items-center text-center mb-5">
-                <span id="profileAvatar" class="w-20 h-20 rounded-3xl bg-[#5B67EA] text-white flex items-center justify-center font-black text-2xl mb-3 shadow-md"></span>
-                <h3 id="profileName" class="text-lg font-black text-[#181938] leading-tight"></h3>
-                <p id="profileRole" class="text-xs text-[#64688A] mt-0.5"></p>
-                <p id="profileEmail" class="text-[11px] text-[#5B67EA] font-semibold mt-1" dir="ltr"></p>
-              </div>
-
-              <div class="grid grid-cols-3 gap-2 mb-5 text-center">
-                <div class="p-2.5 rounded-xl bg-[#F4F6FE] border border-[#E2E6FA]">
-                  <p id="statHelped" class="text-base font-black text-[#181938]">0</p>
-                  <p class="text-[10px] font-semibold text-[#64688A]">עזרתי</p>
-                </div>
-                <div class="p-2.5 rounded-xl bg-[#F4F6FE] border border-[#E2E6FA]">
-                  <p id="statMessages" class="text-base font-black text-[#181938]">0</p>
-                  <p class="text-[10px] font-semibold text-[#64688A]">הודעות</p>
-                </div>
-                <div class="p-2.5 rounded-xl bg-[#F4F6FE] border border-[#E2E6FA]">
-                  <p id="statJoined" class="text-base font-black text-[#181938]">0</p>
-                  <p class="text-[10px] font-semibold text-[#64688A]">קהילות</p>
-                </div>
-              </div>
-
-              <p id="profileBioLabel" class="text-[11px] font-extrabold text-[#5B67EA] uppercase tracking-wider mb-1.5">עליי</p>
-              <p id="profileBio" class="text-xs text-[#64688A] leading-relaxed mb-5"></p>
-
-              <p class="text-[11px] font-extrabold text-[#5B67EA] uppercase tracking-wider mb-1.5">יכול/ה ללמד</p>
-              <div id="profileSkills" class="flex flex-wrap gap-1.5 mb-5"></div>
-
-              <p class="text-[11px] font-extrabold text-[#5B67EA] uppercase tracking-wider mb-1.5">רוצה ללמוד</p>
-              <div id="profileLearn" class="flex flex-wrap gap-1.5 mb-5"></div>
-
-              <p class="text-[11px] font-extrabold text-[#5B67EA] uppercase tracking-wider mb-1.5">הקהילות שלי</p>
-              <div id="profileCommunities" class="space-y-1"></div>
-
-              <button onclick="signOut()" class="mt-5 text-[11px] font-bold text-[#64688A] hover:text-[#181938]">התנתקות</button>
-            </div>
-
-            <!-- Edit mode -->
-            <form id="profileForm" onsubmit="saveProfile(event)" class="hidden space-y-3">
-              <div>
-                <label class="block text-xs font-bold text-[#181938] mb-1">שם</label>
-                <input id="editName" required class="w-full text-xs p-2.5 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-[#181938] mb-1">תפקיד</label>
-                <input id="editRole" class="w-full text-xs p-2.5 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-[#181938] mb-1">אימייל</label>
-                <input id="editEmail" type="email" dir="ltr" required class="w-full text-xs p-2.5 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-[#181938] mb-1">עליי</label>
-                <textarea id="editBio" rows="3" class="w-full text-xs p-2.5 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]"></textarea>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-[#181938] mb-1">יכול/ה ללמד (מופרד בפסיקים)</label>
-                <input id="editSkills" class="w-full text-xs p-2.5 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-[#181938] mb-1">רוצה ללמוד (מופרד בפסיקים)</label>
-                <input id="editLearn" class="w-full text-xs p-2.5 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
-              </div>
-              <button type="submit" class="btn-periwinkle w-full py-2.5 text-xs">שמירת פרופיל</button>
-            </form>
-          </div>
-        </aside>
-
-        <!-- Column 2: Community Categories -->
-        <nav class="hub-card p-5 max-h-[460px] lg:max-h-none" aria-label="קהילות">
-          <div class="mb-3">
-            <span class="pill-tag mb-2">קהילות</span>
-            <input id="communitySearch" oninput="renderCommunities()" type="search" placeholder="חיפוש קהילות" class="w-full text-xs p-2.5 mt-2 rounded-xl border border-[#E2E6FA] bg-[#F4F6FE] focus:outline-none focus:border-[#5B67EA] font-medium">
-          </div>
-          <div id="communityList" class="hub-scroll -mx-1 px-1 space-y-2"></div>
-        </nav>
-
-        <!-- Column 3: Open Chat -->
-        <div class="hub-card h-[580px] lg:h-auto">
-          <div class="px-6 py-4 border-b border-[#E2E6FA] flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <p id="chatDomain" class="text-[11px] font-extrabold text-[#5B67EA] uppercase tracking-wider truncate"></p>
-              <h3 id="chatTitle" class="text-base font-black text-[#181938] truncate"></h3>
-              <p id="chatMeta" class="text-[11px] text-[#64688A]"></p>
-            </div>
-            <button onclick="toggleJoin()" id="joinBtn" class="btn-periwinkle px-4 py-2 text-xs shrink-0">הצטרפות</button>
-          </div>
-
-          <div id="chatMessages" class="hub-scroll px-6 py-5 space-y-4"></div>
-
-          <form onsubmit="sendChatMessage(event)" class="px-4 py-3 border-t border-[#E2E6FA] flex items-center gap-2">
-            <label class="flex items-center gap-1.5 text-[11px] font-bold text-[#64688A] cursor-pointer shrink-0 px-2" title="פרסום בלי לחשוף את הזהות">
-              <input type="checkbox" id="chatAnon" class="w-3.5 h-3.5 accent-[#5B67EA]">
-              אנונימי
-            </label>
-            <input id="chatInput" autocomplete="off" placeholder="כתבו לקהילה..." class="flex-1 min-w-0 text-sm px-4 py-2.5 rounded-full border border-[#E2E6FA] bg-[#F4F6FE] focus:outline-none focus:border-[#5B67EA]">
-            <button type="submit" class="btn-periwinkle px-5 py-2.5 text-xs shrink-0">שליחה</button>
-          </form>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- LIVE SESSIONS (Zoom for Everyone) -->
-    <section id="sessions" class="max-w-6xl mx-auto px-5 sm:px-6 py-10 scroll-mt-24">
-      <div class="flex items-center justify-between mb-6">
-        <div>
-          <span class="pill-tag mb-1">לוח מפגשים</span>
-          <h2 class="text-2xl font-black text-[#181938]">המפגשים הקרובים</h2>
-        </div>
-        <button onclick="openHostModal()" class="btn-outline px-4 py-2 text-xs font-bold">
-          להעביר מפגש
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        <!-- Session Card 1 -->
-        <div class="clean-card p-7 bg-white">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold text-[#5B67EA] bg-[#F4F6FE] px-3 py-1 rounded-full border border-[#E2E6FA]">מבפנים: גיוס</span>
-            <span class="text-xs font-bold text-[#181938]">100% חינם</span>
-          </div>
-          <h3 class="text-lg font-bold text-[#181938] mb-1">איך אנחנו מגייסים ג׳וניורים, שלב אחרי שלב</h3>
-          <p class="text-xs text-[#64688A] mb-4">מרצה: אורן לוין, מהנדס בכיר</p>
-
-          <div class="bg-[#F4F6FE] p-3.5 rounded-xl text-xs text-[#64688A] mb-4 flex justify-between font-medium">
-            <span>יום שלישי ב־20:00</span>
-            <span id="sessionSeats1" class="font-bold text-[#181938]">נשארו 11 מקומות</span>
-          </div>
-
-          <button onclick="registerSession('אורן לוין', 'איך אנחנו מגייסים ג׳וניורים, שלב אחרי שלב', 'sessionSeats1')" class="btn-periwinkle w-full py-2.5 text-xs">
-            הרשמה וקבלת קישור לזום
-          </button>
-        </div>
-
-        <!-- Session Card 2 -->
-        <div class="clean-card p-7 bg-white">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold text-[#5B67EA] bg-[#F4F6FE] px-3 py-1 rounded-full border border-[#E2E6FA]">סיפור אישי</span>
-            <span class="text-xs font-bold text-[#181938]">מהקהילה</span>
-          </div>
-          <h3 class="text-lg font-bold text-[#181938] mb-1">איך עברתי את הראיון הטכני הראשון שלי</h3>
-          <p class="text-xs text-[#64688A] mb-4">מנחה: איתי שגב, מפתח ג׳וניור</p>
-
-          <div class="bg-[#F4F6FE] p-3.5 rounded-xl text-xs text-[#64688A] mb-4 flex justify-between font-medium">
-            <span>יום ראשון ב־19:30</span>
-            <span id="sessionSeats2" class="font-bold text-[#181938]">נשארו 14 מקומות</span>
-          </div>
-
-          <button onclick="registerSession('איתי שגב', 'איך עברתי את הראיון הטכני הראשון שלי', 'sessionSeats2')" class="btn-periwinkle w-full py-2.5 text-xs">
-            הרשמה וקבלת קישור לזום
-          </button>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- LIVE DUO PHONE PODCAST -->
-    <section id="podcast" class="max-w-6xl mx-auto px-5 sm:px-6 py-10 scroll-mt-24">
-      <div class="clean-card p-8 sm:p-12 bg-white">
-        <div class="max-w-2xl mb-8">
-          <span class="pill-tag mb-2">שידור חי</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-[#181938] mb-2">
-            ראיונות תרגול בטלפון, בשידור חי
-          </h2>
-          <p class="text-xs sm:text-sm text-[#64688A] leading-relaxed">
-            מנהל גיוס מראיין מועמד אמיתי בטלפון ונותן משוב כן, וכולם מקשיבים ולומדים מה מראיינים מחפשים.
-          </p>
-        </div>
-
-        <!-- Live Stream Player Simulation -->
-        <div class="p-6 rounded-2xl bg-[#F4F6FE] border border-[#E2E6FA] mb-6">
-          <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-            <div>
-              <span class="text-[11px] font-extrabold text-[#5B67EA] uppercase tracking-wider">משודר עכשיו</span>
-              <h4 class="text-base font-bold text-[#181938]">ראיון תרגול מלא ומשוב</h4>
-            </div>
-            <span class="text-xs font-bold text-[#5B67EA] bg-white px-3 py-1 rounded-full border border-[#E2E6FA]">
-              164 מאזינים
-            </span>
-          </div>
-
-          <!-- Participants -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div class="p-4 rounded-xl bg-white border border-[#E2E6FA]">
-              <span class="text-[10px] font-bold text-[#5B67EA] block">מראיינת, מהנייד</span>
-              <p class="font-bold text-[#181938] text-sm">דנה קפלן</p>
-              <p class="text-[#64688A]">סמנכ״לית מוצר</p>
-            </div>
-            <div class="p-4 rounded-xl bg-white border border-[#E2E6FA]">
-              <span class="text-[10px] font-bold text-[#5B67EA] block">מועמד, מהנייד</span>
-              <p class="font-bold text-[#181938] text-sm">יונתן רון</p>
-              <p class="text-[#64688A]">מתכונן לראיון טכני ראשון</p>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 mt-5 pt-4 border-t border-[#E2E6FA]">
-            <button onclick="toggleAudio()" id="playBtn" class="btn-periwinkle px-6 py-2.5 text-xs">
-              האזנה בשידור חי
-            </button>
-            <button onclick="raiseHand()" class="btn-outline px-5 py-2.5 text-xs">
-              הרמת יד כדי לשאול
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- COMMUNITY FEED (Recent Help Requests) -->
-    <section id="community" class="max-w-6xl mx-auto px-5 sm:px-6 py-10 scroll-mt-24">
-      <div class="flex items-center justify-between mb-6">
-        <div>
-          <span class="pill-tag mb-1">בקשות מהקהילה</span>
-          <h2 class="text-2xl font-black text-[#181938]">שאלות אחרונות</h2>
-        </div>
-        <button onclick="openApplyModal()" class="btn-periwinkle px-5 py-2 text-xs">
-          בקשת עזרה
-        </button>
-      </div>
-
-      <div class="space-y-4" id="requestFeed">
-
-        <!-- Card 1: Anonymous -->
-        <div class="clean-card p-6 bg-white">
-          <div class="flex items-center justify-between gap-3 mb-2">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-[#5B67EA] text-white flex items-center justify-center font-bold text-xs">🎭</span>
-              <span class="text-xs font-bold text-[#181938]">חבר/ת קהילה אנונימי/ת (841)</span>
-              <span class="text-[10px] text-[#5B67EA] bg-[#F4F6FE] px-2 py-0.5 rounded-full border border-[#E2E6FA]">זהות מוגנת</span>
-            </div>
-            <span class="text-[11px] text-[#64688A]">לפני שעתיים</span>
-          </div>
-          <h3 class="text-base font-bold text-[#181938] mb-1">
-            מותר לנהל משא ומתן על ההצעה הראשונה שלי, או שיחזרו בהם?
-          </h3>
-          <p class="text-xs text-[#64688A] leading-relaxed mb-4">
-            מפתח ג׳וניור, סיימתי בוטקאמפ. קיבלתי הצעה ואין לי מושג אם היא הוגנת. מחפש עשר דקות עם מישהו שמגייס ג׳וניורים.
-          </p>
-          <button onclick="respondOffer('חבר/ת קהילה אנונימי/ת (841)')" class="btn-outline px-4 py-2 text-xs">
-            הצעת עזרה
-          </button>
-        </div>
-
-        <!-- Card 2: Executive Offering Help -->
-        <div class="clean-card p-6 bg-white">
-          <div class="flex items-center justify-between gap-3 mb-2">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-[#181938] text-white flex items-center justify-center font-bold text-xs">ר</span>
-              <span class="text-xs font-bold text-[#181938]">רועי בר לב</span>
-              <span class="text-[10px] text-[#5B67EA] bg-[#F4F6FE] px-2 py-0.5 rounded-full border border-[#E2E6FA]">CTO</span>
-            </div>
-            <span class="text-[11px] text-[#64688A]">לפני 5 שעות</span>
-          </div>
-          <h3 class="text-base font-bold text-[#181938] mb-1">
-            מציע שלוש ביקורות קורות חיים חינם השבוע לג׳וניורים שמגישים למשרת פיתוח ראשונה.
-          </h3>
-          <p class="text-xs text-[#64688A] leading-relaxed mb-4">
-            שלחו קורות חיים בלי פרטים אישיים. אסמן את שלושת הדברים שמגייסים רואים קודם, ומה לתקן. חינם לכל חברי הקהילה.
-          </p>
-          <button onclick="respondOffer('רועי בר לב')" class="btn-periwinkle px-4 py-2 text-xs">
-            בקשת חיבור
-          </button>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- DONE PLUS: optional supporter plan, waitlist only for now -->
-    <section id="plus" class="max-w-6xl mx-auto px-5 sm:px-6 py-10 scroll-mt-24">
-      <div class="clean-card hero-card p-8 sm:p-12 bg-white">
-        <div class="text-center max-w-2xl mx-auto mb-8">
-          <span class="pill-tag mb-3">done Plus · בקרוב</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-[#181938] mb-2">שומרים על done חינם לכולם. מקבלים כמה תוספות.</h2>
-          <p class="text-sm text-[#64688A] leading-relaxed">כל מה שחשוב נשאר בחינם: המשרות, השאלות, התשובות, הצ׳אטים, המפגשים והמצב האנונימי. Plus מיועד למי שרוצה לתמוך בקהילה ולקבל ממנה יותר.</p>
-
-          <div class="inline-flex mt-6 p-1 rounded-full bg-[#F4F6FE] border border-[#E2E6FA]" role="group" aria-label="תקופת חיוב">
-            <button id="billMonthly" onclick="setPlusPlan('monthly')" class="bill-toggle">חודשי</button>
-            <button id="billYearly" onclick="setPlusPlan('yearly')" class="bill-toggle">שנתי <span class="text-[10px] font-extrabold opacity-80">−20%</span></button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
-          <!-- Free plan -->
-          <div class="plan-card">
-            <p class="text-xs font-extrabold text-[#64688A] uppercase tracking-wider mb-2">חינם</p>
-            <p class="mb-1"><span class="text-4xl font-black text-[#181938]" dir="ltr">$0</span> <span class="text-sm text-[#64688A]">לתמיד</span></p>
-            <p class="text-xs text-[#64688A] mb-5">כל המשרות וכל הקהילה, בלי הגבלה.</p>
-            <ul class="plan-list">
-              <li>כל משרות הסטודנט והג׳וניור</li>
-              <li>לבקש עזרה ולענות לאחרים</li>
-              <li>כל הקהילות והצ׳אטים הפתוחים</li>
-              <li>מפגשי זום וראיונות בשידור חי</li>
-              <li>מצב אנונימי, תמיד</li>
-            </ul>
-            <button onclick="showView('jobs')" class="btn-outline w-full py-3 text-xs font-bold mt-6">להשתמש ב־done בחינם</button>
-          </div>
-
-          <!-- Plus plan -->
-          <div class="plan-card plus">
-            <div class="flex items-center justify-between mb-2">
-              <p class="text-xs font-extrabold text-[#5B67EA] uppercase tracking-wider">done Plus</p>
-              <span class="text-[10px] font-extrabold text-white bg-[#5B67EA] px-2.5 py-1 rounded-full">תומכים</span>
-            </div>
-            <p class="mb-1"><span id="plusPrice" class="text-4xl font-black text-[#181938]" dir="ltr">$5</span> <span id="plusPeriod" class="text-sm text-[#64688A]">לחודש</span></p>
-            <p id="plusNote" class="text-xs text-[#64688A] mb-5">אפשר לבטל בכל רגע.</p>
-            <ul class="plan-list">
-              <li><b>כל מה שיש בחינם</b></li>
-              <li>התראות במייל על משרות חדשות שמתאימות לך</li>
-              <li>הקלטות וסיכומים כתובים של כל מפגש</li>
-              <li>כמה ג׳וניורים באמת מרוויחים, לפי תפקיד, באנונימיות מלאה</li>
-              <li>מאגר שאלות ראיון לפי חברה, עם תשובות אמיתיות</li>
-              <li>תג תומך/ת בפרופיל</li>
-            </ul>
-            <button id="plusBtn" onclick="joinPlusWaitlist()" class="btn-periwinkle w-full py-3 text-xs font-extrabold mt-6">הצטרפות לרשימת ההמתנה</button>
-            <p class="text-[11px] text-[#64688A] text-center mt-2.5">בלי תשלום עכשיו. נשלח לך מייל כש־Plus ייפתח.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- MODAL: APPLY FOR HELP -->
-  <div id="applyModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181938]/40 backdrop-blur-sm">
-    <div class="clean-card bg-white max-w-lg w-full p-8 shadow-2xl relative">
-      <button onclick="closeApplyModal()" class="absolute top-5 end-5 text-gray-400 hover:text-black font-bold text-lg">סגירה</button>
-
-      <span class="pill-tag mb-2">בקשת עזרה</span>
-      <h3 class="text-2xl font-black text-[#181938] mb-1">במה אפשר לעזור?</h3>
-      <p class="text-xs text-[#64688A] mb-5">כתבו את השאלה או הבקשה שלכם בצורה ברורה.</p>
-
-      <form onsubmit="handleApplySubmit(event)" class="space-y-4">
-
-        <!-- Anonymous Switch -->
-        <div class="p-3.5 rounded-xl bg-[#F4F6FE] border border-[#E2E6FA] flex items-center justify-between">
-          <div>
-            <p class="text-xs font-bold text-[#181938]">פרסום אנונימי</p>
-            <p class="text-[11px] text-[#64688A]">השם והפרופיל שלך נשארים מוסתרים לגמרי</p>
-          </div>
-          <input type="checkbox" id="anonCheck" checked class="w-4 h-4 accent-[#5B67EA] rounded cursor-pointer">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-[#181938] mb-1">נושא</label>
-          <select id="applyCategory" class="w-full text-xs p-3 rounded-xl border border-[#E2E6FA] bg-white focus:outline-none focus:border-[#5B67EA] text-[#181938] font-medium">
-            <option value="קורות חיים ו־LinkedIn">קורות חיים ו־LinkedIn</option>
-            <option value="הכנה לראיון">הכנה לראיון</option>
-            <option value="עזרה במטלת בית">עזרה במטלת בית</option>
-            <option value="הצעה ראשונה ושכר">הצעה ראשונה ושכר</option>
-            <option value="אסטרטגיית חיפוש עבודה">אסטרטגיית חיפוש עבודה</option>
-            <option value="מעבר להייטק">מעבר להייטק</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-[#181938] mb-1">כותרת קצרה</label>
-          <input type="text" id="applyTitle" required placeholder="לדוגמה: איך מתכוננים לשאלות התנהגותיות בראיון" class="w-full text-xs p-3 rounded-xl border border-[#E2E6FA] bg-white focus:outline-none focus:border-[#5B67EA] text-[#181938] font-medium">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-[#181938] mb-1">פרטים</label>
-          <textarea id="applyDetails" rows="3" required placeholder="ספרו קצת על הרקע ועל השאלה הספציפית" class="w-full text-xs p-3 rounded-xl border border-[#E2E6FA] bg-white focus:outline-none focus:border-[#5B67EA] text-[#181938] font-medium"></textarea>
-        </div>
-
-        <button type="submit" class="btn-periwinkle w-full py-3 text-xs font-extrabold mt-2">
-          שליחת הבקשה
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: HOST A SESSION -->
-  <div id="hostModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181938]/40 backdrop-blur-sm">
-    <div class="clean-card bg-white max-w-lg w-full p-8 shadow-2xl relative">
-      <button onclick="closeHostModal()" class="absolute top-5 end-5 text-gray-400 hover:text-black font-bold text-lg">סגירה</button>
-
-      <span class="pill-tag mb-2">שיתוף ידע</span>
-      <h3 class="text-2xl font-black text-[#181938] mb-1">להעביר מפגש קבוצתי</h3>
-      <p class="text-xs text-[#64688A] mb-5">פתוח גם למומחים וגם לג׳וניורים שרוצים לשתף מה למדו לאחרונה.</p>
-
-      <form onsubmit="handleHostSubmit(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-[#181938] mb-1">שם ותפקיד</label>
-          <input type="text" id="hostName" required placeholder="לדוגמה: שרה כהן, ראש צוות עיצוב" class="w-full text-xs p-3 rounded-xl border border-[#E2E6FA] bg-white focus:outline-none focus:border-[#5B67EA] text-[#181938] font-medium">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-[#181938] mb-1">נושא המפגש</label>
-          <input type="text" id="hostTopic" required placeholder="לדוגמה: איך נכנסים לעיצוב מוצר בלי תואר" class="w-full text-xs p-3 rounded-xl border border-[#E2E6FA] bg-white focus:outline-none focus:border-[#5B67EA] text-[#181938] font-medium">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-[#181938] mb-1">קישור לזום</label>
-          <input type="url" id="hostLink" dir="ltr" required placeholder="https://zoom.us/j/example" class="w-full text-xs p-3 rounded-xl border border-[#E2E6FA] bg-white focus:outline-none focus:border-[#5B67EA] text-[#181938] font-medium">
-        </div>
-
-        <button type="submit" class="btn-periwinkle w-full py-3 text-xs font-extrabold mt-2">
-          פרסום המפגש
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: SIGN UP (email required) -->
-  <div id="signupModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181938]/40 backdrop-blur-sm">
-    <div class="clean-card hero-card bg-white max-w-lg w-full p-7 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
-      <button onclick="closeSignup()" class="absolute top-5 end-5 text-gray-400 hover:text-black font-bold text-lg">סגירה</button>
-      <span class="pill-tag mb-2">חינם לתמיד</span>
-      <h3 class="text-2xl font-black text-[#181938] mb-1">הצטרפות ל־done</h3>
-      <p class="text-xs text-[#64688A] mb-5">דקה אחת, ואתם בחדר עם אנשים שמגייסים ג׳וניורים.</p>
-
-      <form onsubmit="handleSignup(event)" novalidate class="space-y-4">
-        <div>
-          <label for="signupEmail" class="block text-xs font-bold text-[#181938] mb-1">אימייל <span class="text-[#5B67EA]">*</span></label>
-          <input id="signupEmail" type="email" dir="ltr" autocomplete="email" placeholder="you@example.com" class="w-full text-sm p-3 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="signupName" class="block text-xs font-bold text-[#181938] mb-1">שם מלא <span class="text-[#5B67EA]">*</span></label>
-            <input id="signupName" autocomplete="name" placeholder="השם שלך" class="w-full text-sm p-3 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
-          </div>
-          <div>
-            <label for="signupRole" class="block text-xs font-bold text-[#181938] mb-1">מה את/ה עושה</label>
-            <input id="signupRole" placeholder="סטודנט/ית, בוגר/ת בוטקאמפ, QA ג׳וניור..." class="w-full text-sm p-3 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
-          </div>
-        </div>
-
-        <div class="p-4 rounded-2xl bg-[#F4F6FE] border border-[#E2E6FA] space-y-4">
-          <div>
-            <p class="text-xs font-bold text-[#181938]">🎓 אני יכול/ה ללמד <span class="text-[#5B67EA]">*</span></p>
-            <p class="text-[11px] text-[#64688A] mb-2">לכל אחד יש משהו. TikTok, Excel או אנגלית לעבודה, הכל נחשב.</p>
-            <div id="signupTeach" class="flex flex-wrap gap-2"></div>
-          </div>
-          <div>
-            <p class="text-xs font-bold text-[#181938] mb-2">🌱 אני רוצה ללמוד <span class="text-[#5B67EA]">*</span></p>
-            <div id="signupLearn" class="flex flex-wrap gap-2"></div>
-          </div>
-        </div>
-
-        <div>
-          <p class="text-xs font-bold text-[#181938] mb-2">באילו קהילות להצטרף <span class="text-[#5B67EA]">*</span></p>
-          <div id="signupCommunities" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <label class="flex items-center gap-2 text-xs text-[#64688A] cursor-pointer">
-          <input type="checkbox" id="signupReminders" checked class="w-4 h-4 accent-[#5B67EA]">
-          שלחו לי תזכורת במייל לפני מפגשים שנרשמתי אליהם
-        </label>
-
-        <p id="signupError" class="hidden text-xs font-bold text-[#D14343]" role="alert"></p>
-
-        <button type="submit" class="btn-periwinkle w-full py-3.5 text-xs font-extrabold">יצירת פרופיל חינמי</button>
-        <p class="text-[11px] text-[#64688A] text-center">לא נציג את האימייל שלך לאף אחד. תמיד אפשר לפרסם באנונימיות.</p>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: EDIT TEACH / LEARN -->
-  <div id="swapModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181938]/40 backdrop-blur-sm">
-    <div class="clean-card hero-card bg-white max-w-lg w-full p-7 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
-      <button onclick="closeSwapEdit()" class="absolute top-5 end-5 text-gray-400 hover:text-black font-bold text-lg">סגירה</button>
-      <span class="pill-tag mb-2">🔄 החלפת עזרה</span>
-      <h3 class="text-2xl font-black text-[#181938] mb-5">מה את/ה מלמד/ת ולומד/ת</h3>
-      <div class="space-y-5">
-        <div>
-          <p class="text-xs font-bold text-[#181938] mb-2">🎓 אני יכול/ה ללמד</p>
-          <div id="editTeachChips" class="flex flex-wrap gap-2"></div>
-        </div>
-        <div>
-          <p class="text-xs font-bold text-[#181938] mb-2">🌱 אני רוצה ללמוד</p>
-          <div id="editLearnChips" class="flex flex-wrap gap-2"></div>
-        </div>
-        <p id="swapEditError" class="hidden text-xs font-bold text-[#D14343]" role="alert"></p>
-        <button onclick="saveSwapEdit()" class="btn-periwinkle w-full py-3 text-xs font-extrabold">שמירה והצגת התאמות</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: THANK-YOU CARD -->
-  <div id="thanksModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181938]/40 backdrop-blur-sm">
-    <div class="clean-card hero-card bg-white max-w-3xl w-full p-7 sm:p-8 shadow-2xl relative max-h-[94vh] overflow-y-auto">
-      <button onclick="closeThanks()" class="absolute top-5 end-5 text-gray-400 hover:text-black font-bold text-lg">סגירה</button>
-      <span class="pill-tag mb-2">🙏 תודה</span>
-      <h3 class="text-2xl font-black text-[#181938] mb-1">שליחת כרטיס תודה</h3>
-      <p class="text-xs text-[#64688A] mb-5">תודו להם בפומבי. זה משמח אותם מאוד, ועוזר לאחרים למצוא את done.</p>
-
-      <div class="grid grid-cols-1 md:grid-cols-[1fr_1.25fr] gap-6 items-start">
-        <div class="space-y-3">
-          <div>
-            <label for="thanksTo" class="block text-xs font-bold text-[#181938] mb-1">מי עזר לך</label>
-            <input id="thanksTo" oninput="drawThanksCard()" class="w-full text-sm p-3 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
-          </div>
-          <div>
-            <label for="thanksWhat" class="block text-xs font-bold text-[#181938] mb-1">במה הוא/היא עזר/ה</label>
-            <input id="thanksWhat" oninput="drawThanksCard()" placeholder="הכנה לראיון הראשון שלי" class="w-full text-sm p-3 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
-          </div>
-          <div>
-            <label for="thanksMsg" class="block text-xs font-bold text-[#181938] mb-1">כמה מילים <span class="font-normal text-[#64688A]">(לא חובה)</span></label>
-            <textarea id="thanksMsg" oninput="drawThanksCard()" maxlength="140" rows="3" placeholder="עשרים דקות ששינו את הדרך שבה אני רואה את הקריירה שלי." class="w-full text-sm p-3 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]"></textarea>
-          </div>
-        </div>
-
-        <div>
-          <canvas id="thanksCanvas" width="1200" height="627" class="w-full rounded-2xl border border-[#E2E6FA] shadow-md"></canvas>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4">
-            <button onclick="shareThanksLinkedIn()" class="btn-periwinkle py-3 text-xs font-extrabold">שיתוף ב־LinkedIn</button>
-            <button onclick="downloadThanks()" class="btn-outline py-3 text-xs font-bold">הורדת התמונה</button>
-          </div>
-          <button onclick="copyThanksText()" class="w-full mt-2 text-xs font-bold text-[#5B67EA] hover:underline py-1">העתקת טקסט הפוסט</button>
-          <p class="text-[11px] text-[#64688A] mt-1">טיפ: קודם מורידים את התמונה, ואז מצרפים אותה לפוסט ב־LinkedIn ומתייגים את מי שעזר.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: GUIDED TOUR -->
-  <div id="tourModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181938]/40 backdrop-blur-sm">
-    <div class="clean-card hero-card bg-white max-w-md w-full p-8 shadow-2xl relative">
-      <button onclick="closeTour()" class="absolute top-5 end-5 text-gray-400 hover:text-black font-bold text-lg">סגירה</button>
-      <div id="tourBody"></div>
-    </div>
-  </div>
-
-  <!-- JAVASCRIPT -->
-  <script src="js/community.js"></script>
+  <script src="js/app.js"></script>
   <script src="js/jobs.js"></script>
-  <script src="js/sky.js"></script>
 </body>
 </html>
