@@ -1,0 +1,269 @@
+{
+  "updated_at": "2026-11-25T07:00:00Z",
+  "jobs": [
+    {
+      "id": "sample-1",
+      "company_id": "nvidia",
+      "title": "Firmware Engineer",
+      "location": "תל אביב",
+      "region": "center",
+      "level": "junior",
+      "url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
+      "posted_at": "2026-11-25T04:00:00Z",
+      "first_seen_at": "2026-11-25T04:00:00Z"
+    },
+    {
+      "id": "sample-2",
+      "company_id": "applied-materials",
+      "title": "Global Product Support (GPS) Engineer",
+      "location": "רחובות",
+      "region": "center",
+      "level": "junior",
+      "url": "https://www.appliedmaterials.com/us/en/careers.html",
+      "posted_at": "2026-11-24T13:00:00Z",
+      "first_seen_at": "2026-11-24T13:00:00Z"
+    },
+    {
+      "id": "sample-3",
+      "company_id": "cisco",
+      "title": "Junior Software Engineer",
+      "location": "קיסריה",
+      "region": "north",
+      "level": "junior",
+      "url": "https://jobs.cisco.com/",
+      "posted_at": "2026-11-24T03:00:00Z",
+      "first_seen_at": "2026-11-24T03:00:00Z"
+    },
+    {
+      "id": "sample-4",
+      "company_id": "infineon",
+      "title": "Digital Verification Engineer",
+      "location": "נתניה",
+      "region": "center",
+      "level": "junior",
+      "url": "https://www.infineon.com/careers",
+      "posted_at": "2026-11-23T07:00:00Z",
+      "first_seen_at": "2026-11-23T07:00:00Z"
+    },
+    {
+      "id": "sample-5",
+      "company_id": "ceva",
+      "title": "Graduate Digital Design Engineer",
+      "location": "רעננה",
+      "region": "center",
+      "level": "junior",
+      "url": "https://www.ceva-ip.com/careers/",
+      "posted_at": "2026-11-22T11:00:00Z",
+      "first_seen_at": "2026-11-22T11:00:00Z"
+    },
+    {
+      "id": "sample-6",
+      "company_id": "mentee",
+      "title": "Junior Embedded Software & Integration Engineer",
+      "location": "הרצליה",
+      "region": "center",
+      "level": "junior",
+      "url": "https://www.menteebot.com/careers/",
+      "posted_at": "2026-11-21T15:00:00Z",
+      "first_seen_at": "2026-11-21T15:00:00Z"
+    },
+    {
+      "id": "sample-7",
+      "company_id": "solaredge",
+      "title": "Junior C# Software Developer",
+      "location": "הרצליה",
+      "region": "center",
+      "level": "junior",
+      "url": "https://www.solaredge.com/careers",
+      "posted_at": "2026-11-20T19:00:00Z",
+      "first_seen_at": "2026-11-20T19:00:00Z"
+    },
+    {
+      "id": "sample-8",
+      "company_id": "elbit",
+      "title": "Junior Control & Navigation Engineer",
+      "location": "רמת השרון",
+      "region": "center",
+      "level": "junior",
+      "url": "https://elbitsystems.com/careers",
+      "posted_at": "2026-11-19T23:00:00Z",
+      "first_seen_at": "2026-11-19T23:00:00Z"
+    },
+    {
+      "id": "sample-9",
+      "company_id": "vast-data",
+      "title": "Graduate QA Automation Engineer",
+      "location": "חיפה",
+      "region": "north",
+      "level": "junior",
+      "url": "https://www.vastdata.com/careers",
+      "posted_at": "2026-11-19T03:00:00Z",
+      "first_seen_at": "2026-11-19T03:00:00Z"
+    },
+    {
+      "id": "sample-10",
+      "company_id": "rad",
+      "title": "Junior Embedded Software Engineer",
+      "location": "תל אביב",
+      "region": "center",
+      "level": "junior",
+      "url": "https://www.rad.com/careers",
+      "posted_at": "2026-11-18T07:00:00Z",
+      "first_seen_at": "2026-11-18T07:00:00Z"
+    },
+    {
+      "id": "sample-11",
+      "company_id": "zoll",
+      "title": "Junior Algorithm Engineer",
+      "location": "חיפה",
+      "region": "north",
+      "level": "junior",
+      "url": "https://www.zoll.com/about-zoll/careers",
+      "posted_at": "2026-11-17T01:00:00Z",
+      "first_seen_at": "2026-11-17T01:00:00Z"
+    },
+    {
+      "id": "sample-12",
+      "company_id": "drs-rada",
+      "title": "Junior Data Analyst",
+      "location": "נתניה",
+      "region": "center",
+      "level": "junior",
+      "url": "https://www.leonardodrs.com/careers/",
+      "posted_at": "2026-11-15T19:00:00Z",
+      "first_seen_at": "2026-11-15T19:00:00Z"
+    },
+    {
+      "id": "sample-13",
+      "company_id": "moon-active",
+      "title": "Junior User Acquisition Manager",
+      "location": "תל אביב",
+      "region": "center",
+      "level": "junior",
+      "url": "https://www.moonactive.com/careers",
+      "posted_at": "2026-11-14T13:00:00Z",
+      "first_seen_at": "2026-11-14T13:00:00Z"
+    },
+    {
+      "id": "sample-14",
+      "company_id": "tcs",
+      "title": "Tier 1 SOC Analyst",
+      "location": "ירושלים",
+      "region": "jerusalem",
+      "level": "junior",
+      "url": "https://www.tcs.com/careers",
+      "posted_at": "2026-11-12T21:00:00Z",
+      "first_seen_at": "2026-11-12T21:00:00Z"
+    },
+    {
+      "id": "sample-15",
+      "company_id": "exodigo",
+      "title": "Junior BIM Modeler",
+      "location": "תל אביב",
+      "region": "center",
+      "level": "junior",
+      "url": "https://www.exodigo.com/careers",
+      "posted_at": "2026-11-12T01:00:00Z",
+      "first_seen_at": "2026-11-12T01:00:00Z"
+    },
+    {
+      "id": "sample-16",
+      "company_id": "rafael",
+      "title": "סטודנט/ית להנדסת חשמל",
+      "location": "חיפה",
+      "region": "north",
+      "level": "student",
+      "url": "https://career.rafael.co.il/",
+      "posted_at": "2026-11-24T21:00:00Z",
+      "first_seen_at": "2026-11-24T21:00:00Z"
+    },
+    {
+      "id": "sample-17",
+      "company_id": "rafael",
+      "title": "סטודנט/ית למדעי המחשב, צוות תוכנה זמן אמת",
+      "location": "באר שבע",
+      "region": "south",
+      "level": "student",
+      "url": "https://career.rafael.co.il/",
+      "posted_at": "2026-11-23T17:00:00Z",
+      "first_seen_at": "2026-11-23T17:00:00Z"
+    },
+    {
+      "id": "sample-18",
+      "company_id": "elbit",
+      "title": "סטודנט/ית להנדסת מכונות",
+      "location": "יקנעם",
+      "region": "north",
+      "level": "student",
+      "url": "https://elbitsystems.com/careers",
+      "posted_at": "2026-11-22T21:00:00Z",
+      "first_seen_at": "2026-11-22T21:00:00Z"
+    },
+    {
+      "id": "sample-19",
+      "company_id": "strauss",
+      "title": "סטודנט/ית בק אופיס למחלקת השיווק",
+      "location": "פתח תקווה",
+      "region": "center",
+      "level": "student",
+      "url": "https://www.strauss-group.co.il/",
+      "posted_at": "2026-11-24T07:00:00Z",
+      "first_seen_at": "2026-11-24T07:00:00Z"
+    },
+    {
+      "id": "sample-20",
+      "company_id": "osem",
+      "title": "סטודנט/ית לתעשייה וניהול, שרשרת אספקה",
+      "location": "שוהם",
+      "region": "center",
+      "level": "student",
+      "url": "https://www.osem.co.il/",
+      "posted_at": "2026-11-22T01:00:00Z",
+      "first_seen_at": "2026-11-22T01:00:00Z"
+    },
+    {
+      "id": "sample-21",
+      "company_id": "leumi",
+      "title": "סטודנט/ית לפיתוח, צוות דאטה",
+      "location": "תל אביב",
+      "region": "center",
+      "level": "student",
+      "url": "https://www.leumi.co.il/",
+      "posted_at": "2026-11-21T05:00:00Z",
+      "first_seen_at": "2026-11-21T05:00:00Z"
+    },
+    {
+      "id": "sample-22",
+      "company_id": "nvidia",
+      "title": "Hardware Intern",
+      "location": "יקנעם",
+      "region": "north",
+      "level": "intern",
+      "url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
+      "posted_at": "2026-11-19T13:00:00Z",
+      "first_seen_at": "2026-11-19T13:00:00Z"
+    },
+    {
+      "id": "sample-23",
+      "company_id": "cisco",
+      "title": "Software Engineering Intern",
+      "location": "נתניה",
+      "region": "center",
+      "level": "intern",
+      "url": "https://jobs.cisco.com/",
+      "posted_at": "2026-11-08T17:00:00Z",
+      "first_seen_at": "2026-11-08T17:00:00Z"
+    },
+    {
+      "id": "sample-24",
+      "company_id": "applied-materials",
+      "title": "Student, Process Engineering",
+      "location": "רחובות",
+      "region": "center",
+      "level": "student",
+      "url": "https://www.appliedmaterials.com/us/en/careers.html",
+      "posted_at": "2026-11-04T13:00:00Z",
+      "first_seen_at": "2026-11-04T13:00:00Z"
+    }
+  ]
+}

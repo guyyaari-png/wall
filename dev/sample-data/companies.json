@@ -1,0 +1,154 @@
+[
+  {
+    "id": "nvidia",
+    "name_he": "אנבידיה",
+    "name_en": "NVIDIA",
+    "sector": "chips",
+    "careers_url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
+    "source_type": "workday"
+  },
+  {
+    "id": "applied-materials",
+    "name_he": "אפלייד מטיריאלס",
+    "name_en": "Applied Materials",
+    "sector": "chips",
+    "careers_url": "https://www.appliedmaterials.com/us/en/careers.html",
+    "source_type": "link"
+  },
+  {
+    "id": "cisco",
+    "name_he": "סיסקו",
+    "name_en": "Cisco",
+    "sector": "high-tech",
+    "careers_url": "https://jobs.cisco.com/",
+    "source_type": "link"
+  },
+  {
+    "id": "infineon",
+    "name_he": "אינפיניון",
+    "name_en": "Infineon Technologies",
+    "sector": "chips",
+    "careers_url": "https://www.infineon.com/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "ceva",
+    "name_he": "סיוה",
+    "name_en": "Ceva",
+    "sector": "chips",
+    "careers_url": "https://www.ceva-ip.com/careers/",
+    "source_type": "comeet"
+  },
+  {
+    "id": "mentee",
+    "name_he": "מנטי רובוטיקס",
+    "name_en": "Mentee Robotics",
+    "sector": "startups",
+    "careers_url": "https://www.menteebot.com/careers/",
+    "source_type": "comeet"
+  },
+  {
+    "id": "solaredge",
+    "name_he": "סולאראדג׳",
+    "name_en": "SolarEdge",
+    "sector": "energy",
+    "careers_url": "https://www.solaredge.com/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "elbit",
+    "name_he": "אלביט מערכות",
+    "name_en": "Elbit Systems",
+    "sector": "defense",
+    "careers_url": "https://elbitsystems.com/careers",
+    "source_type": "custom"
+  },
+  {
+    "id": "rafael",
+    "name_he": "רפאל",
+    "name_en": "Rafael",
+    "sector": "defense",
+    "careers_url": "https://career.rafael.co.il/",
+    "source_type": "custom"
+  },
+  {
+    "id": "vast-data",
+    "name_he": "VAST Data",
+    "name_en": "VAST Data",
+    "sector": "high-tech",
+    "careers_url": "https://www.vastdata.com/careers",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "rad",
+    "name_he": "רד",
+    "name_en": "RAD",
+    "sector": "telecom",
+    "careers_url": "https://www.rad.com/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "zoll",
+    "name_he": "זול מדיקל",
+    "name_en": "ZOLL Medical",
+    "sector": "pharma",
+    "careers_url": "https://www.zoll.com/about-zoll/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "drs-rada",
+    "name_he": "DRS RADA",
+    "name_en": "DRS RADA Technologies",
+    "sector": "defense",
+    "careers_url": "https://www.leonardodrs.com/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "moon-active",
+    "name_he": "מון אקטיב",
+    "name_en": "Moon Active",
+    "sector": "high-tech",
+    "careers_url": "https://www.moonactive.com/careers",
+    "source_type": "comeet"
+  },
+  {
+    "id": "tcs",
+    "name_he": "TCS",
+    "name_en": "Tata Consultancy Services",
+    "sector": "cyber",
+    "careers_url": "https://www.tcs.com/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "strauss",
+    "name_he": "שטראוס",
+    "name_en": "Strauss Group",
+    "sector": "food",
+    "careers_url": "https://www.strauss-group.co.il/",
+    "source_type": "custom"
+  },
+  {
+    "id": "osem",
+    "name_he": "אסם",
+    "name_en": "Osem (Nestlé)",
+    "sector": "food",
+    "careers_url": "https://www.osem.co.il/",
+    "source_type": "custom"
+  },
+  {
+    "id": "leumi",
+    "name_he": "בנק לאומי",
+    "name_en": "Bank Leumi",
+    "sector": "finance",
+    "careers_url": "https://www.leumi.co.il/",
+    "source_type": "link"
+  },
+  {
+    "id": "exodigo",
+    "name_he": "אקסודיגו",
+    "name_en": "Exodigo",
+    "sector": "startups",
+    "careers_url": "https://www.exodigo.com/careers",
+    "source_type": "comeet"
+  }
+]

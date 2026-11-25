@@ -1,6 +1,6 @@
 // Network first so updates show right away; the cached copy is used when offline
-const CACHE = 'helpers-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'done-v1';
+const SHELL = ['./', './index.html', './css/app.css', './js/community.js', './js/jobs.js', './js/sky.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();

@@ -1,14 +1,25 @@
 {
-  "name": "helpers",
-  "short_name": "helpers",
-  "description": "Free CV reviews, mock interviews and mentoring for juniors landing their first job.",
+  "name": "done",
+  "short_name": "done",
+  "description": "משרות סטודנט, התמחויות וג׳וניור מכל החברות בישראל, מתעדכן אוטומטית.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#78BCF7",
   "theme_color": "#5B67EA",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
-  ]
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "he",
+  "dir": "rtl"
 }

@@ -1,0 +1,100 @@
+{
+  "updated_at": "2026-11-25T07:00:00Z",
+  "companies": {
+    "nvidia": {
+      "count": 2,
+      "error": null,
+      "source_type": "workday"
+    },
+    "applied-materials": {
+      "count": 2,
+      "error": null,
+      "source_type": "link"
+    },
+    "cisco": {
+      "count": 2,
+      "error": null,
+      "source_type": "link"
+    },
+    "infineon": {
+      "count": 1,
+      "error": null,
+      "source_type": "link"
+    },
+    "ceva": {
+      "count": 1,
+      "error": null,
+      "source_type": "comeet"
+    },
+    "mentee": {
+      "count": 1,
+      "error": null,
+      "source_type": "comeet"
+    },
+    "solaredge": {
+      "count": 1,
+      "error": null,
+      "source_type": "link"
+    },
+    "elbit": {
+      "count": 2,
+      "error": null,
+      "source_type": "custom"
+    },
+    "rafael": {
+      "count": 2,
+      "error": null,
+      "source_type": "custom"
+    },
+    "vast-data": {
+      "count": 1,
+      "error": null,
+      "source_type": "greenhouse"
+    },
+    "rad": {
+      "count": 1,
+      "error": null,
+      "source_type": "link"
+    },
+    "zoll": {
+      "count": 1,
+      "error": null,
+      "source_type": "link"
+    },
+    "drs-rada": {
+      "count": 1,
+      "error": null,
+      "source_type": "link"
+    },
+    "moon-active": {
+      "count": 1,
+      "error": null,
+      "source_type": "comeet"
+    },
+    "tcs": {
+      "count": 1,
+      "error": null,
+      "source_type": "link"
+    },
+    "strauss": {
+      "count": 1,
+      "error": null,
+      "source_type": "custom"
+    },
+    "osem": {
+      "count": 1,
+      "error": null,
+      "source_type": "custom"
+    },
+    "leumi": {
+      "count": 1,
+      "error": null,
+      "source_type": "link"
+    },
+    "exodigo": {
+      "count": 1,
+      "error": null,
+      "source_type": "comeet"
+    }
+  }
+}

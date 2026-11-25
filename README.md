@@ -1,43 +1,19 @@
-#  helpers, קהילה של עזרה הדדית וצמיחה בקריירה
+# done.
 
-> **חינמי לחלוטין • ללא אגו • מפגשי זום עם אקספרטים • קהילות רבודות • אופציה אנונימית • שפת עיצוב Rift & Apple Rounded**
+משרות סטודנט, התמחויות ומשרות ג׳וניור מכל החברות בישראל, במקום אחד ומתעדכן אוטומטית.
+A Hebrew, right-to-left job board for students and juniors, plus a community tab (chat, Help Swap, sessions).
 
----
+## How it works
+- `pipeline/` fetches jobs on a schedule from each company's own careers source (Comeet, Greenhouse, Lever, custom readers for sites like Rafael and Elbit), keeps only student, intern and junior roles, and writes static JSON to `data/`.
+- The site (`index.html`, `css/app.css`, `js/`) reads `data/*.json` in the browser. There is no backend.
+  - `js/jobs.js`: tabs, job board, filters, companies.
+  - `js/community.js`: community tab, signup, Help Swap, thank-you card, Plus waitlist.
+  - `js/sky.js`: the WebGL sky.
 
-##  אודות הפרויקט
-
-אפליקציית **helpers** נועדה לחבר בין אנשים שבונים את הקריירה שלהם לבין מומחים ויודעי דבר בתחומם.
-הפלטפורמה מבוססת על עקרון של שוויון: אדם מפורסם ובכיר יכול להיעזר באדם רגיל (למשל, מנכ"ל שנעזר ביוצר תוכן צעיר להפקת וידאו ל-TikTok), וג'וניור יכול לקבל מנטורינג אינטימי מבכירי התעשייה.
-
-### תכונות מפתח שיושמו:
-1. **קהילה על קהילה על קהילה (Nested Communities)**:
-   - היררכיה רב שכבתית (Macro Domain ← Sub-Community ← Niche Cell) המאפשרת דיוק מקסימלי במציאת עזרה.
-2. **מפגשי זום קבוצתיים עם אקספרטים (Expert Zoom Rooms)**:
-   - מומחים פותחים סשנים אינטימיים (10, 30 איש) לשיחות שאלות-תשובות וסדנאות ידע בחינם.
-   - הרשמה בלחיצה אחת, קבלת קישור ישיר לזום ועדכון מונה מקומות פנויים.
-3. **לוח בקשות והצעות עזרה הדדית**:
-   - כל אחד יכול לפרסם בקשה לעזרה או להציע את הידע שלו.
-   - מענה ישיר: "אני יכול/ה לעזור בזה!" לחיבור מהיר.
-4. **מצב אנונימי מלא (Safe Ghost Mode )**:
-   - מתג בועה המאפשר לפרסם שאלות רגישות (שכר, משא ומתן, מעברי עבודה) בזהות מוסתרת לחלוטין.
-5. **שפת עיצוב Rift & Apple Bubble**:
-   - צבעי סגול בהיר (Lavender `#EDE9FE`, `#C084FC`, `#7C3AED`) ולבן טהור (`#FFFFFF`).
-   - טיפוגרפיה מעוגלת בסגנון Apple SF Pro Rounded.
-   - כרטיסים צפים עם גבולות עדינים, הילות זוהרות ומיקרו-אנימציות קופצניות.
-
----
-
-##  איך להפעיל את האפליקציה?
-
-### אפשרות 1: פתיחה מיידית בדפדפן (Safari / Chrome)
-פשוט פתח את הקובץ:
+## Run locally
 ```bash
-open /Users/guyyaari/.gemini/antigravity/scratch/helpers/index.html
-```
-
-### אפשרות 2: שרת מקומי מהיר עם Python
-```bash
-cd /Users/guyyaari/.gemini/antigravity/scratch/helpers
 python3 -m http.server 3000
 ```
-ולגלוש לכתובת: `http://localhost:3000`
+Then open `http://localhost:3000`. Before the pipeline has run, use the sample data: `http://localhost:3000/?data=dev/sample-data/`.
+
+Community data (profile, chats, votes, saved jobs) is stored only in the visitor's browser for now.

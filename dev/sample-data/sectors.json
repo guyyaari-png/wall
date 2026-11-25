@@ -1,0 +1,52 @@
+[
+  {
+    "id": "high-tech",
+    "name_he": "הייטק ותוכנה",
+    "icon": "💻"
+  },
+  {
+    "id": "cyber",
+    "name_he": "סייבר",
+    "icon": "🛡️"
+  },
+  {
+    "id": "chips",
+    "name_he": "שבבים וחומרה",
+    "icon": "🔌"
+  },
+  {
+    "id": "defense",
+    "name_he": "ביטחון ותעופה",
+    "icon": "✈️"
+  },
+  {
+    "id": "food",
+    "name_he": "מזון וצריכה",
+    "icon": "🥫"
+  },
+  {
+    "id": "pharma",
+    "name_he": "פארמה ובריאות",
+    "icon": "💊"
+  },
+  {
+    "id": "finance",
+    "name_he": "בנקאות ופיננסים",
+    "icon": "🏦"
+  },
+  {
+    "id": "telecom",
+    "name_he": "תקשורת",
+    "icon": "📡"
+  },
+  {
+    "id": "energy",
+    "name_he": "אנרגיה ותשתיות",
+    "icon": "⚡"
+  },
+  {
+    "id": "startups",
+    "name_he": "סטארטאפים",
+    "icon": "🚀"
+  }
+]
