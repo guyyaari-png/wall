@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free CV reviews, mock interviews and mentoring for juniors landing their first job, from people who hire.">
+  <meta name="theme-color" content="#5B67EA">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="helpers">
+  <title>helpers, Land Your First Job</title>
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap');
+
+    :root {
+      --font-rounded: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Fredoka", "Plus Jakarta Sans", sans-serif;
+      --periwinkle: #5B67EA;
+      --periwinkle-dark: #4351DB;
+      --periwinkle-light: #F4F6FE;
+      --periwinkle-border: #E2E6FA;
+      --text-main: #181938;
+      --text-muted: #64688A;
+    }
+
+    body {
+      font-family: var(--font-rounded);
+      background: #7DBEF7;
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Realistic Sky: clouds rendered live with WebGL, lit by the sun, moved by the scroll */
+    .sky {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      /* Fallback when WebGL is not available */
+      background: linear-gradient(180deg, #2F73D9 0%, #5B9CE6 45%, #A9CFF3 100%);
+    }
+
+    #skyCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .clean-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 16px 48px rgba(10, 45, 100, 0.16), 0 2px 10px rgba(91, 103, 234, 0.04);
+      border-radius: 24px;
+      transition: all 0.2s ease;
+    }
+
+    .clean-card:hover {
+      background: rgba(255, 255, 255, 0.98);
+      border-color: #FFFFFF;
+      box-shadow: 0 24px 56px rgba(10, 45, 100, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .clean-card:hover {
+      border-color: #CAD0F6;
+      box-shadow: 0 16px 40px rgba(91, 103, 234, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .btn-periwinkle {
+      background-color: var(--periwinkle);
+      color: #FFFFFF;
+      font-weight: 700;
+      border-radius: 9999px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-periwinkle:hover {
+      background-color: var(--periwinkle-dark);
+      transform: scale(1.02);
+    }
+
+    .btn-periwinkle:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--periwinkle);
+      border: 1px solid var(--periwinkle-border);
+      font-weight: 600;
+      border-radius: 9999px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--periwinkle-light);
+      border-color: var(--periwinkle);
+    }
+
+    .pill-tag {
+      background-color: var(--periwinkle-light);
+      color: var(--periwinkle);
+      border: 1px solid var(--periwinkle-border);
+      border-radius: 9999px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    /* Hero: help exchange visual */
+    .hero-card:hover {
+      transform: none;
+    }
+
+    .exchange {
+      padding: 28px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, #F4F6FE 0%, #FFFFFF 100%);
+      border: 1px solid var(--periwinkle-border);
+    }
+
+    .exchange-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .exchange-stage.swapping {
+      opacity: 0.25;
+      transform: translateY(8px);
+    }
+
+    .person-card {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--periwinkle-border);
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(91, 103, 234, 0.10);
+    }
+
+    .person-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #FFFFFF;
+      background: var(--periwinkle);
+    }
+
+    .person-avatar.dark {
+      background: var(--text-main);
+    }
+
+    .exchange-flow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 6px 0;
+    }
+
+    .flow-line {
+      stroke: #5B67EA;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 2 9;
+      animation: flowDown 0.9s linear infinite;
+    }
+
+    @keyframes flowDown {
+      to { stroke-dashoffset: -11; }
+    }
+
+    .exchange-topic {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--periwinkle);
+      background: #FFFFFF;
+      border: 1px solid var(--periwinkle-border);
+      border-radius: 9999px;
+      padding: 5px 12px;
+    }
+
+    .exchange-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: var(--periwinkle-border);
+      transition: all 0.25s ease;
+    }
+
+    .exchange-dot.active {
+      width: 22px;
+      background: var(--periwinkle);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flow-line { animation: none; }
+    }
+
+    /* Help Swap and community voting */
+    .swap-card {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border-radius: 24px;
+      border: 1px solid var(--periwinkle-border);
+      background: #FFFFFF;
+    }
+
+    .swap-card.perfect {
+      border-color: #CAD0F6;
+      background: linear-gradient(180deg, #F4F6FE 0%, #FFFFFF 70%);
+    }
+
+    .skill-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: var(--periwinkle-light);
+      border: 1px solid var(--periwinkle-border);
+      color: var(--periwinkle);
+    }
+
+    .skill-tag.give {
+      background: #181938;
+      border-color: #181938;
+      color: #FFFFFF;
+    }
+
+    .vote-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: var(--periwinkle-light);
+      color: var(--periwinkle);
+      border: 1px solid var(--periwinkle-border);
+    }
+
+    .vote-pill.voted {
+      background: var(--periwinkle);
+      color: #FFFFFF;
+      border-color: var(--periwinkle);
+    }
+
+    .soon-label {
+      color: var(--text-muted);
+    }
+
+    .sub-community.active .soon-label {
+      color: #FFFFFF;
+    }
+
+    .sub-community.active .vote-pill {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .vote-progress {
+      height: 10px;
+      border-radius: 9999px;
+      background: var(--periwinkle-light);
+      overflow: hidden;
+    }
+
+    .vote-progress > span {
+      display: block;
+      height: 100%;
+      border-radius: 9999px;
+      background: var(--periwinkle);
+      transition: width 0.4s ease;
+    }
+
+    .thank-btn {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+      opacity: 0.75;
+    }
+
+    .thank-btn:hover {
+      color: var(--periwinkle);
+      opacity: 1;
+    }
+
+    /* helpers Plus plans */
+    .bill-toggle {
+      padding: 7px 18px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .bill-toggle.active {
+      background: var(--periwinkle);
+      color: #FFFFFF;
+    }
+
+    .plan-card {
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+      border-radius: 26px;
+      border: 1px solid var(--periwinkle-border);
+      background: #FFFFFF;
+    }
+
+    .plan-card.plus {
+      border: 2px solid var(--periwinkle);
+      background: linear-gradient(180deg, #F4F6FE 0%, #FFFFFF 55%);
+      box-shadow: 0 18px 44px rgba(91, 103, 234, 0.16);
+    }
+
+    .plan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .plan-list li {
+      position: relative;
+      padding-left: 26px;
+      line-height: 1.45;
+    }
+
+    .plan-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: var(--periwinkle-light);
+      color: var(--periwinkle);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Signup choices, install cards, phone mockup */
+    .choice-pill {
+      display: block;
+      text-align: center;
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--periwinkle-border);
+      background: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .peer:checked + .choice-pill {
+      background: var(--periwinkle);
+      border-color: var(--periwinkle);
+      color: #FFFFFF;
+    }
+
+    .peer:focus-visible + .choice-pill {
+      outline: 2px solid var(--periwinkle);
+      outline-offset: 2px;
+    }
+
+    .chip-pill {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--periwinkle-border);
+      background: var(--periwinkle-light);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .peer:checked + .chip-pill {
+      background: var(--periwinkle);
+      border-color: var(--periwinkle);
+      color: #FFFFFF;
+    }
+
+    .install-card {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid var(--periwinkle-border);
+      background: var(--periwinkle-light);
+      transition: all 0.2s ease;
+    }
+
+    .install-card.highlight {
+      background: #FFFFFF;
+      border-color: var(--periwinkle);
+      box-shadow: 0 12px 30px rgba(91, 103, 234, 0.14);
+    }
+
+    .phone {
+      width: 210px;
+      height: 420px;
+      border-radius: 40px;
+      border: 9px solid var(--text-main);
+      background: linear-gradient(180deg, #4FA3F3 0%, #A8D5FA 100%);
+      padding: 48px 18px;
+      align-items: flex-start;
+      box-shadow: 0 30px 60px rgba(10, 45, 100, 0.25);
+    }
+
+    .phone-app {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Community Hub: Profile / Communities / Chat */
+    .hub-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 16px 48px rgba(10, 45, 100, 0.16);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .hub-scroll {
+      overflow-y: auto;
+      min-height: 0;
+      flex: 1;
+    }
+
+    .sub-community {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: left;
+      transition: background-color 0.15s ease;
+    }
+
+    .sub-community:hover {
+      background-color: var(--periwinkle-light);
+    }
+
+    .sub-community.active {
+      background-color: var(--periwinkle);
+      color: #FFFFFF;
+    }
+
+    .sub-community.active .sub-count {
+      color: #E2E6FA;
+    }
+
+    .chat-bubble {
+      max-width: 78%;
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .chat-bubble.theirs {
+      background-color: var(--periwinkle-light);
+      border: 1px solid var(--periwinkle-border);
+      color: var(--text-main);
+      border-bottom-left-radius: 6px;
+    }
+
+    .chat-bubble.mine {
+      background-color: var(--periwinkle);
+      color: #FFFFFF;
+      border-bottom-right-radius: 6px;
+    }
+
+    @keyframes typingDot {
+      0%, 80%, 100% { opacity: 0.25; }
+      40% { opacity: 1; }
+    }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--periwinkle);
+      animation: typingDot 1.2s infinite;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAFBFD;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5DBFB;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 selection:bg-indigo-100 relative">
+
+  <!-- Realistic Sky: rendered by script into the canvas -->
+  <div class="sky" aria-hidden="true">
+    <canvas id="skyCanvas"></canvas>
+  </div>
+
+  <!-- Minimal Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-white/80 px-6 py-4 relative shadow-sm">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-2.5 text-decoration-none">
+        <span class="w-8 h-8 rounded-xl bg-[#5B67EA] flex items-center justify-center text-white font-bold text-lg">h</span>
+        <span class="text-2xl font-black tracking-tight text-[#181938]">helpers</span>
+      </a>
+
+      <!-- Clean Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-[#F4F6FE] p-1.5 rounded-full border border-[#E2E6FA]">
+        <button onclick="scrollToSection('swap')" class="px-4 py-1.5 text-xs font-bold text-[#181938] hover:text-[#5B67EA] rounded-full transition">Help Swap</button>
+        <button onclick="scrollToSection('how')" class="px-4 py-1.5 text-xs font-bold text-[#181938] hover:text-[#5B67EA] rounded-full transition">How It Works</button>
+        <button onclick="scrollToSection('hub')" class="px-4 py-1.5 text-xs font-bold text-[#181938] hover:text-[#5B67EA] rounded-full transition">Communities</button>
+        <button onclick="scrollToSection('sessions')" class="px-4 py-1.5 text-xs font-bold text-[#181938] hover:text-[#5B67EA] rounded-full transition">Sessions</button>
+        <button onclick="scrollToSection('plus')" class="px-4 py-1.5 text-xs font-bold text-[#181938] hover:text-[#5B67EA] rounded-full transition">Plus</button>
+        <button onclick="scrollToSection('app')" class="px-4 py-1.5 text-xs font-bold text-[#181938] hover:text-[#5B67EA] rounded-full transition">Get The App</button>
+      </nav>
+
+      <!-- Action -->
+      <div class="flex items-center gap-3">
+        <button id="headerAvatar" onclick="scrollToSection('hub')" class="hidden w-9 h-9 rounded-xl bg-[#181938] text-white font-bold text-xs" title="My profile"></button>
+        <button id="headerAction" onclick="openSignup()" class="btn-periwinkle px-5 py-2.5 text-xs uppercase tracking-wider shadow-sm">
+          Join Free
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-[#181938] text-white px-5 py-3.5 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-3">
+    <span id="toastText">Action completed successfully</span>
+    <button onclick="hideToast()" class="text-[#CAD0F6] hover:text-white font-bold ml-2">close</button>
+  </div>
+
+  <!-- HERO SECTION: THE CORE MESSAGE -->
+  <section id="who" class="max-w-6xl mx-auto px-6 pt-14 pb-10">
+    <div class="clean-card hero-card p-8 sm:p-12 bg-white border border-[#E2E6FA]">
+      <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
+
+        <div>
+          <span class="pill-tag mb-5">FOR JUNIORS · 100% FREE · NO EGO</span>
+
+          <h1 class="text-[34px] sm:text-5xl xl:text-[54px] font-black text-[#181938] leading-[1.05] tracking-tight mb-5">
+            Land your first job.<br>
+            <span class="text-[#5B67EA]">With people who have been there.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#64688A] leading-relaxed mb-7 max-w-xl">
+            Free CV reviews, mock interviews and honest advice from recruiters and seniors who hire juniors. And you give back too: teach them AI tools, TikTok or what is new, and swap. Titles stay at the door.
+          </p>
+
+          <!-- Brief Expander (Only when user wants to read more) -->
+          <div id="moreDetails" class="hidden text-sm text-[#64688A] leading-relaxed mb-6 p-5 rounded-2xl bg-[#F4F6FE] border border-[#E2E6FA]">
+            Getting the first job is the hardest step: hundreds of applications, few replies, and nobody to ask. helpers puts juniors in the same room as recruiters, hiring managers and seniors who were juniors not long ago. Get your CV reviewed, practice interviews live, ask about salary anonymously, and swap what you know for what you need.
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 mb-8">
+            <button onclick="openApplyModal()" class="btn-periwinkle px-8 py-3.5 text-sm uppercase tracking-wider font-extrabold shadow-md">
+              Get Job Help
+            </button>
+            <button onclick="scrollToSection('swap')" class="btn-outline px-6 py-3.5 text-xs font-bold">
+              Find My Mentor Swap
+            </button>
+            <button onclick="toggleReadMore()" id="readMoreBtn" class="text-xs font-bold text-[#5B67EA] hover:underline px-2">
+              Read More
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-[#64688A]">
+            <span><b class="text-[#181938] text-sm">3</b> job search communities</span>
+            <span><b class="text-[#181938] text-sm">100%</b> free</span>
+            <span><b class="text-[#181938] text-sm mr-1">🎭</b>ask about salary anonymously</span>
+          </div>
+        </div>
+
+        <!-- Help Exchange: shows that help flows in both directions -->
+        <div class="exchange" aria-live="polite">
+          <div class="exchange-stage" id="exchangeStage">
+            <div class="person-card" id="exGiver">
+              <span class="person-avatar" id="exGiverAvatar"></span>
+              <div class="min-w-0">
+                <p class="text-[10px] font-extrabold text-[#5B67EA] uppercase tracking-wider">Helps</p>
+                <p class="text-sm font-black text-[#181938] truncate" id="exGiverName"></p>
+                <p class="text-[11px] text-[#64688A] truncate" id="exGiverRole"></p>
+              </div>
+            </div>
+
+            <div class="exchange-flow">
+              <svg viewBox="0 0 40 90" class="w-6 h-16" aria-hidden="true">
+                <path d="M20 4 V82" class="flow-line" />
+                <path d="M11 72 L20 84 L29 72" fill="none" stroke="#5B67EA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="exchange-topic" id="exTopic"></span>
+            </div>
+
+            <div class="person-card" id="exReceiver">
+              <span class="person-avatar dark" id="exReceiverAvatar"></span>
+              <div class="min-w-0">
+                <p class="text-[10px] font-extrabold text-[#5B67EA] uppercase tracking-wider">Learns</p>
+                <p class="text-sm font-black text-[#181938] truncate" id="exReceiverName"></p>
+                <p class="text-[11px] text-[#64688A] truncate" id="exReceiverRole"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-center gap-1.5 mt-5" id="exchangeDots"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HELP SWAP: everyone teaches something and learns something -->
+  <section id="swap" class="max-w-6xl mx-auto px-6 py-8 scroll-mt-24">
+    <div class="clean-card hero-card p-7 sm:p-10 bg-white">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div class="max-w-2xl">
+          <span class="pill-tag mb-2">🔄 HELP SWAP</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#181938]">You are junior, not empty-handed.</h2>
+          <p class="text-sm text-[#64688A] mt-1">Seniors want to learn AI tools, TikTok and what is new. Teach them, and get CV reviews, mock interviews and mentoring back. We match you with people who fit both ways.</p>
+        </div>
+        <button onclick="openSwapEdit()" id="swapEditBtn" class="btn-outline px-5 py-2.5 text-xs font-bold">Edit what I teach and learn</button>
+      </div>
+      <div id="swapMine" class="mb-6"></div>
+      <div id="swapGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS: every part of the app, what it is and how to use it -->
+  <section id="how" class="max-w-6xl mx-auto px-6 py-8 scroll-mt-24">
+    <div class="clean-card hero-card p-7 sm:p-10 bg-white">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+        <div>
+          <span class="pill-tag mb-2">HOW IT WORKS</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#181938]">Everything you need to land your first job</h2>
+          <p class="text-sm text-[#64688A] mt-1">Eight ways to get there faster. All of them free.</p>
+        </div>
+        <button onclick="openTour(0)" class="btn-periwinkle px-5 py-2.5 text-xs uppercase tracking-wider">▶ Take The 1 Minute Tour</button>
+      </div>
+      <div id="featureGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY HUB: PROFILE / COMMUNITIES / CHAT -->
+  <section id="hub" class="max-w-6xl mx-auto px-6 py-6 scroll-mt-24">
+    <div class="grid grid-cols-1 lg:grid-cols-[260px_290px_1fr] gap-5 lg:h-[680px]">
+
+      <!-- Column 1: Profile -->
+      <aside class="hub-card p-6">
+        <div class="hub-scroll">
+          <div class="flex items-center justify-between mb-4">
+            <span class="pill-tag">MY PROFILE</span>
+            <button onclick="toggleProfileEdit()" id="profileEditBtn" class="text-xs font-bold text-[#5B67EA] hover:underline">Edit</button>
+          </div>
+
+          <!-- Signed out: invite to create a profile -->
+          <div id="profileJoin" class="hidden text-center py-4">
+            <span class="w-20 h-20 mx-auto rounded-3xl bg-[#F4F6FE] border border-[#E2E6FA] flex items-center justify-center text-3xl mb-4">👋</span>
+            <h3 class="text-lg font-black text-[#181938] mb-1">Create your free profile</h3>
+            <p class="text-xs text-[#64688A] leading-relaxed mb-5">Join communities, write in the chat, register for sessions and ask for help. All you need is an email.</p>
+            <button onclick="openSignup()" class="btn-periwinkle w-full py-3 text-xs uppercase tracking-wider">Join Free</button>
+            <button onclick="openTour(0)" class="mt-3 text-xs font-bold text-[#5B67EA] hover:underline">How does it work?</button>
+          </div>
+
+          <!-- View mode -->
+          <div id="profileView">
+            <div class="flex flex-col items-center text-center mb-5">
+              <span id="profileAvatar" class="w-20 h-20 rounded-3xl bg-[#5B67EA] text-white flex items-center justify-center font-black text-2xl mb-3 shadow-md">GY</span>
+              <h3 id="profileName" class="text-lg font-black text-[#181938] leading-tight">Guy Yaari</h3>
+              <p id="profileRole" class="text-xs text-[#64688A] mt-0.5">Founder, helpers</p>
+              <p id="profileEmail" class="text-[11px] text-[#5B67EA] font-semibold mt-1"></p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 mb-5 text-center">
+              <div class="p-2.5 rounded-xl bg-[#F4F6FE] border border-[#E2E6FA]">
+                <p id="statHelped" class="text-base font-black text-[#181938]">12</p>
+                <p class="text-[10px] font-semibold text-[#64688A]">Helped</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#F4F6FE] border border-[#E2E6FA]">
+                <p id="statMessages" class="text-base font-black text-[#181938]">0</p>
+                <p class="text-[10px] font-semibold text-[#64688A]">Messages</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#F4F6FE] border border-[#E2E6FA]">
+                <p id="statJoined" class="text-base font-black text-[#181938]">0</p>
+                <p class="text-[10px] font-semibold text-[#64688A]">Joined</p>
+              </div>
+            </div>
+
+            <p id="profileBioLabel" class="text-[11px] font-extrabold text-[#5B67EA] uppercase tracking-wider mb-1.5">About</p>
+            <p id="profileBio" class="text-xs text-[#64688A] leading-relaxed mb-5">Building a free space where people help each other grow in their careers.</p>
+
+            <p class="text-[11px] font-extrabold text-[#5B67EA] uppercase tracking-wider mb-1.5">Can Teach</p>
+            <div id="profileSkills" class="flex flex-wrap gap-1.5 mb-5"></div>
+
+            <p class="text-[11px] font-extrabold text-[#5B67EA] uppercase tracking-wider mb-1.5">Wants To Learn</p>
+            <div id="profileLearn" class="flex flex-wrap gap-1.5 mb-5"></div>
+
+            <p class="text-[11px] font-extrabold text-[#5B67EA] uppercase tracking-wider mb-1.5">My Communities</p>
+            <div id="profileCommunities" class="space-y-1"></div>
+
+            <button onclick="signOut()" class="mt-5 text-[11px] font-bold text-[#64688A] hover:text-[#181938]">Sign out</button>
+          </div>
+
+          <!-- Edit mode -->
+          <form id="profileForm" onsubmit="saveProfile(event)" class="hidden space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-[#181938] mb-1">Name</label>
+              <input id="editName" required class="w-full text-xs p-2.5 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#181938] mb-1">Role</label>
+              <input id="editRole" class="w-full text-xs p-2.5 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#181938] mb-1">Email</label>
+              <input id="editEmail" type="email" required class="w-full text-xs p-2.5 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#181938] mb-1">About</label>
+              <textarea id="editBio" rows="3" class="w-full text-xs p-2.5 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#181938] mb-1">Can teach (comma separated)</label>
+              <input id="editSkills" class="w-full text-xs p-2.5 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#181938] mb-1">Wants to learn (comma separated)</label>
+              <input id="editLearn" class="w-full text-xs p-2.5 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
+            </div>
+            <button type="submit" class="btn-periwinkle w-full py-2.5 text-xs uppercase tracking-wider">Save Profile</button>
+          </form>
+        </div>
+      </aside>
+
+      <!-- Column 2: Community Categories -->
+      <nav class="hub-card p-5 max-h-[460px] lg:max-h-none" aria-label="Communities">
+        <div class="mb-3">
+          <span class="pill-tag mb-2">COMMUNITIES</span>
+          <input id="communitySearch" oninput="renderCommunities()" type="search" placeholder="Search communities" class="w-full text-xs p-2.5 mt-2 rounded-xl border border-[#E2E6FA] bg-[#F4F6FE] focus:outline-none focus:border-[#5B67EA] font-medium">
+        </div>
+        <div id="communityList" class="hub-scroll -mx-1 px-1 space-y-2"></div>
+      </nav>
+
+      <!-- Column 3: Open Chat -->
+      <div class="hub-card h-[580px] lg:h-auto">
+        <div class="px-6 py-4 border-b border-[#E2E6FA] flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p id="chatDomain" class="text-[11px] font-extrabold text-[#5B67EA] uppercase tracking-wider truncate"></p>
+            <h3 id="chatTitle" class="text-base font-black text-[#181938] truncate"></h3>
+            <p id="chatMeta" class="text-[11px] text-[#64688A]"></p>
+          </div>
+          <button onclick="toggleJoin()" id="joinBtn" class="btn-periwinkle px-4 py-2 text-xs uppercase tracking-wider shrink-0">Join</button>
+        </div>
+
+        <div id="chatMessages" class="hub-scroll px-6 py-5 space-y-4"></div>
+
+        <form onsubmit="sendChatMessage(event)" class="px-4 py-3 border-t border-[#E2E6FA] flex items-center gap-2">
+          <label class="flex items-center gap-1.5 text-[11px] font-bold text-[#64688A] cursor-pointer shrink-0 px-2" title="Post without revealing your identity">
+            <input type="checkbox" id="chatAnon" class="w-3.5 h-3.5 accent-[#5B67EA]">
+            Anonymous
+          </label>
+          <input id="chatInput" autocomplete="off" placeholder="Write to the community..." class="flex-1 min-w-0 text-sm px-4 py-2.5 rounded-full border border-[#E2E6FA] bg-[#F4F6FE] focus:outline-none focus:border-[#5B67EA]">
+          <button type="submit" class="btn-periwinkle px-5 py-2.5 text-xs uppercase tracking-wider shrink-0">Send</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LIVE SESSIONS (Zoom for Everyone) -->
+  <section id="sessions" class="max-w-6xl mx-auto px-6 py-10">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <span class="pill-tag mb-1">SCHEDULE</span>
+        <h2 class="text-2xl font-black text-[#181938]">Upcoming Live Sessions</h2>
+      </div>
+      <button onclick="openHostModal()" class="btn-outline px-4 py-2 text-xs font-bold">
+        Host Next Session
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      <!-- Session Card 1 -->
+      <div class="clean-card p-7 bg-white">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold text-[#5B67EA] bg-[#F4F6FE] px-3 py-1 rounded-full border border-[#E2E6FA]">Hiring Insider</span>
+          <span class="text-xs font-bold text-[#181938]">100% Free</span>
+        </div>
+        <h3 class="text-lg font-bold text-[#181938] mb-1">How We Hire Juniors, Step By Step</h3>
+        <p class="text-xs text-[#64688A] mb-4">Speaker: Oren Levin, Principal Engineer</p>
+        
+        <div class="bg-[#F4F6FE] p-3.5 rounded-xl text-xs text-[#64688A] mb-4 flex justify-between font-medium">
+          <span>Tuesday at 20:00</span>
+          <span id="sessionSeats1" class="font-bold text-[#181938]">11 seats remaining</span>
+        </div>
+
+        <button onclick="registerSession('Oren Levin', 'How We Hire Juniors, Step By Step', 'sessionSeats1')" class="btn-periwinkle w-full py-2.5 text-xs uppercase tracking-wider">
+          Register For Zoom Link
+        </button>
+      </div>
+
+      <!-- Session Card 2 -->
+      <div class="clean-card p-7 bg-white">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold text-[#5B67EA] bg-[#F4F6FE] px-3 py-1 rounded-full border border-[#E2E6FA]">Peer Story</span>
+          <span class="text-xs font-bold text-[#181938]">Community Peer</span>
+        </div>
+        <h3 class="text-lg font-bold text-[#181938] mb-1">Passing My First Tech Interview</h3>
+        <p class="text-xs text-[#64688A] mb-4">Host: Itai Segev, Junior Developer</p>
+        
+        <div class="bg-[#F4F6FE] p-3.5 rounded-xl text-xs text-[#64688A] mb-4 flex justify-between font-medium">
+          <span>Sunday at 19:30</span>
+          <span id="sessionSeats2" class="font-bold text-[#181938]">14 seats remaining</span>
+        </div>
+
+        <button onclick="registerSession('Itai Segev', 'Passing My First Tech Interview', 'sessionSeats2')" class="btn-periwinkle w-full py-2.5 text-xs uppercase tracking-wider">
+          Register For Zoom Link
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LIVE DUO PHONE PODCAST -->
+  <section id="podcast" class="max-w-6xl mx-auto px-6 py-10">
+    <div class="clean-card p-8 sm:p-12 bg-white">
+      <div class="max-w-2xl mb-8">
+        <span class="pill-tag mb-2">LIVE AUDIO</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#181938] mb-2">
+          Live Mock Interviews On The Phone
+        </h2>
+        <p class="text-xs sm:text-sm text-[#64688A] leading-relaxed">
+          A hiring manager interviews a real candidate over the phone, then gives honest feedback, while everyone listens and learns what interviewers look for.
+        </p>
+      </div>
+
+      <!-- Live Stream Player Simulation -->
+      <div class="p-6 rounded-2xl bg-[#F4F6FE] border border-[#E2E6FA] mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <span class="text-[11px] font-extrabold text-[#5B67EA] uppercase tracking-wider">Now Broadcasting</span>
+            <h4 class="text-base font-bold text-[#181938]">Mock Interview Walkthrough and Feedback</h4>
+          </div>
+          <span class="text-xs font-bold text-[#5B67EA] bg-white px-3 py-1 rounded-full border border-[#E2E6FA]">
+            164 Listening
+          </span>
+        </div>
+
+        <!-- Participants -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-white border border-[#E2E6FA]">
+            <span class="text-[10px] font-bold text-[#5B67EA] block">Host on Mobile</span>
+            <p class="font-bold text-[#181938] text-sm">Dana Kaplan</p>
+            <p class="text-[#64688A]">Product Vice President</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-[#E2E6FA]">
+            <span class="text-[10px] font-bold text-[#5B67EA] block">Guest on Mobile</span>
+            <p class="font-bold text-[#181938] text-sm">Yonatan Ron</p>
+            <p class="text-[#64688A]">Candidate Preparing for Tech Interview</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-5 pt-4 border-t border-[#E2E6FA]">
+          <button onclick="toggleAudio()" id="playBtn" class="btn-periwinkle px-6 py-2.5 text-xs uppercase tracking-wider">
+            Listen Live
+          </button>
+          <button onclick="raiseHand()" class="btn-outline px-5 py-2.5 text-xs">
+            Raise Hand To Ask A Question
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMMUNITY FEED (Recent Help Requests) -->
+  <section id="community" class="max-w-6xl mx-auto px-6 py-10">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <span class="pill-tag mb-1">COMMUNITY REQUESTS</span>
+        <h2 class="text-2xl font-black text-[#181938]">Recent Inquiries</h2>
+      </div>
+      <button onclick="openApplyModal()" class="btn-periwinkle px-5 py-2 text-xs uppercase tracking-wider">
+        Apply For Help
+      </button>
+    </div>
+
+    <div class="space-y-4" id="requestFeed">
+      
+      <!-- Card 1: Anonymous -->
+      <div class="clean-card p-6 bg-white">
+        <div class="flex items-center justify-between gap-3 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-[#5B67EA] text-white flex items-center justify-center font-bold text-xs">A</span>
+            <span class="text-xs font-bold text-[#181938]">Anonymous Member (ID 841)</span>
+            <span class="text-[10px] text-[#5B67EA] bg-[#F4F6FE] px-2 py-0.5 rounded-full border border-[#E2E6FA]">Identity Protected</span>
+          </div>
+          <span class="text-[11px] text-[#64688A]">2 hours ago</span>
+        </div>
+        <h3 class="text-base font-bold text-[#181938] mb-1">
+          Is it okay to negotiate my very first offer, or will they take it back?
+        </h3>
+        <p class="text-xs text-[#64688A] leading-relaxed mb-4">
+          Junior developer, just finished a bootcamp. Got an offer and have no idea if it is fair. Looking for ten minutes with someone who hires juniors.
+        </p>
+        <button onclick="respondOffer('Anonymous Member (ID 841)')" class="btn-outline px-4 py-2 text-xs">
+          Offer Help
+        </button>
+      </div>
+
+      <!-- Card 2: Executive Offering Help -->
+      <div class="clean-card p-6 bg-white">
+        <div class="flex items-center justify-between gap-3 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-[#181938] text-white flex items-center justify-center font-bold text-xs">R</span>
+            <span class="text-xs font-bold text-[#181938]">Roi Bar Lev</span>
+            <span class="text-[10px] text-[#5B67EA] bg-[#F4F6FE] px-2 py-0.5 rounded-full border border-[#E2E6FA]">Chief Technology Officer</span>
+          </div>
+          <span class="text-[11px] text-[#64688A]">5 hours ago</span>
+        </div>
+        <h3 class="text-base font-bold text-[#181938] mb-1">
+          Offering three free CV reviews this week for juniors applying to their first developer role.
+        </h3>
+        <p class="text-xs text-[#64688A] leading-relaxed mb-4">
+          Send your CV with personal details removed. I will mark the three things recruiters notice first and what to fix. Free for any community member.
+        </p>
+        <button onclick="respondOffer('Roi Bar Lev')" class="btn-periwinkle px-4 py-2 text-xs uppercase tracking-wider">
+          Request Connection
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HELPERS PLUS: optional supporter plan, waitlist only for now -->
+  <section id="plus" class="max-w-6xl mx-auto px-6 py-10 scroll-mt-24">
+    <div class="clean-card hero-card p-8 sm:p-12 bg-white">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="pill-tag mb-3">HELPERS PLUS · COMING SOON</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#181938] mb-2">Keep helpers free for everyone. Get a few extras.</h2>
+        <p class="text-sm text-[#64688A] leading-relaxed">Everything that matters stays free: asking, answering, chats, live sessions and anonymous mode. Plus is for people who want to support the community and get more out of it.</p>
+
+        <div class="inline-flex mt-6 p-1 rounded-full bg-[#F4F6FE] border border-[#E2E6FA]" role="group" aria-label="Billing period">
+          <button id="billMonthly" onclick="setPlusPlan('monthly')" class="bill-toggle">Monthly</button>
+          <button id="billYearly" onclick="setPlusPlan('yearly')" class="bill-toggle">Yearly <span class="text-[10px] font-extrabold opacity-80">−20%</span></button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+        <!-- Free plan -->
+        <div class="plan-card">
+          <p class="text-xs font-extrabold text-[#64688A] uppercase tracking-wider mb-2">Free</p>
+          <p class="mb-1"><span class="text-4xl font-black text-[#181938]">$0</span> <span class="text-sm text-[#64688A]">forever</span></p>
+          <p class="text-xs text-[#64688A] mb-5">The whole community, no limits.</p>
+          <ul class="plan-list">
+            <li>Ask for help and answer others</li>
+            <li>Every open community and chat</li>
+            <li>Live Zoom sessions and the phone podcast</li>
+            <li>Anonymous mode, always</li>
+            <li>Host your own sessions</li>
+          </ul>
+          <button onclick="scrollToSection('hub')" class="btn-outline w-full py-3 text-xs font-bold mt-6">Use helpers free</button>
+        </div>
+
+        <!-- Plus plan -->
+        <div class="plan-card plus">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-xs font-extrabold text-[#5B67EA] uppercase tracking-wider">helpers Plus</p>
+            <span class="text-[10px] font-extrabold text-white bg-[#5B67EA] px-2.5 py-1 rounded-full">SUPPORTER</span>
+          </div>
+          <p class="mb-1"><span id="plusPrice" class="text-4xl font-black text-[#181938]">$5</span> <span id="plusPeriod" class="text-sm text-[#64688A]">/ month</span></p>
+          <p id="plusNote" class="text-xs text-[#64688A] mb-5">Cancel anytime.</p>
+          <ul class="plan-list">
+            <li><b>Everything in Free</b></li>
+            <li>Recordings and written summaries of every live session</li>
+            <li>Early registration for sessions that fill up fast</li>
+            <li>What juniors really earn, by role, from the community and fully anonymous</li>
+            <li>Interview question bank by company, with real answers</li>
+            <li>Supporter badge on your profile</li>
+          </ul>
+          <button id="plusBtn" onclick="joinPlusWaitlist()" class="btn-periwinkle w-full py-3 text-xs uppercase tracking-wider font-extrabold mt-6">Join The Waitlist</button>
+          <p class="text-[11px] text-[#64688A] text-center mt-2.5">No payment now. We will email you when Plus opens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GET THE APP: installable on iPhone and Android, no store needed -->
+  <section id="app" class="max-w-6xl mx-auto px-6 py-10 scroll-mt-24">
+    <div class="clean-card hero-card p-8 sm:p-12 bg-white">
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 items-center">
+        <div>
+          <span class="pill-tag mb-3">GET THE APP</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#181938] mb-2">helpers in your pocket</h2>
+          <p class="text-sm text-[#64688A] leading-relaxed mb-6 max-w-xl">Install helpers on your phone in ten seconds. No app store, nothing to pay, always the latest version. Your chats, sessions and the podcast open with one tap from the home screen.</p>
+
+          <p id="installedNote" class="hidden text-sm font-bold text-[#5B67EA] mb-6">✓ You are using the helpers app</p>
+          <button id="installBtn" onclick="installApp()" class="hidden btn-periwinkle px-7 py-3.5 text-sm uppercase tracking-wider font-extrabold mb-6">Install helpers</button>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div id="iosCard" class="install-card">
+              <p class="text-sm font-black text-[#181938] mb-2">📱 iPhone · Safari</p>
+              <ol class="text-xs text-[#64688A] space-y-1.5 list-decimal pl-4 leading-relaxed">
+                <li>Open helpers in Safari</li>
+                <li>Tap the Share button <b class="text-[#181938]">⬆︎</b> at the bottom</li>
+                <li>Tap <b class="text-[#181938]">Add to Home Screen</b>, then Add</li>
+              </ol>
+            </div>
+            <div id="androidCard" class="install-card">
+              <p class="text-sm font-black text-[#181938] mb-2">🤖 Android · Chrome</p>
+              <ol class="text-xs text-[#64688A] space-y-1.5 list-decimal pl-4 leading-relaxed">
+                <li>Open helpers in Chrome</li>
+                <li>Tap the menu <b class="text-[#181938]">⋮</b> at the top</li>
+                <li>Tap <b class="text-[#181938]">Install app</b> or <b class="text-[#181938]">Add to Home screen</b></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone mockup with the app on a home screen -->
+        <div class="phone hidden lg:flex" aria-hidden="true">
+          <div class="grid grid-cols-4 gap-3 w-full">
+            <span class="phone-app"></span><span class="phone-app"></span><span class="phone-app"></span><span class="phone-app"></span>
+            <span class="phone-app"></span><span class="phone-app"></span><span class="phone-app"></span><span class="phone-app"></span>
+            <span class="flex flex-col items-center gap-1">
+              <img src="icon-192.png" alt="" class="w-full rounded-[12px] shadow-md">
+              <span class="text-[8px] font-bold text-white">helpers</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: APPLY FOR HELP -->
+  <div id="applyModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181938]/40 backdrop-blur-sm">
+    <div class="clean-card bg-white max-w-lg w-full p-8 shadow-2xl relative">
+      <button onclick="closeApplyModal()" class="absolute top-5 right-5 text-gray-400 hover:text-black font-bold text-lg">close</button>
+
+      <span class="pill-tag mb-2">REQUEST ASSISTANCE</span>
+      <h3 class="text-2xl font-black text-[#181938] mb-1">Apply For Help</h3>
+      <p class="text-xs text-[#64688A] mb-5">State your career question or mentorship request clearly.</p>
+
+      <form onsubmit="handleApplySubmit(event)" class="space-y-4">
+        
+        <!-- Anonymous Switch -->
+        <div class="p-3.5 rounded-xl bg-[#F4F6FE] border border-[#E2E6FA] flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-[#181938]">Post Anonymously</p>
+            <p class="text-[11px] text-[#64688A]">Your name and profile remain completely hidden</p>
+          </div>
+          <input type="checkbox" id="anonCheck" checked class="w-4 h-4 accent-[#5B67EA] rounded cursor-pointer">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#181938] mb-1">Category</label>
+          <select id="applyCategory" class="w-full text-xs p-3 rounded-xl border border-[#E2E6FA] bg-white focus:outline-none focus:border-[#5B67EA] text-[#181938] font-medium">
+            <option value="CV and LinkedIn Review">CV and LinkedIn Review</option>
+            <option value="Interview Preparation">Interview Preparation</option>
+            <option value="Take-Home Assignment Help">Take-Home Assignment Help</option>
+            <option value="First Offer and Salary">First Offer and Salary</option>
+            <option value="Job Search Strategy">Job Search Strategy</option>
+            <option value="Career Change Into Tech">Career Change Into Tech</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#181938] mb-1">Brief Title</label>
+          <input type="text" id="applyTitle" required placeholder="Example: Preparing for behavioral interview questions" class="w-full text-xs p-3 rounded-xl border border-[#E2E6FA] bg-white focus:outline-none focus:border-[#5B67EA] text-[#181938] font-medium">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#181938] mb-1">Details</label>
+          <textarea id="applyDetails" rows="3" required placeholder="Describe your context and specific question" class="w-full text-xs p-3 rounded-xl border border-[#E2E6FA] bg-white focus:outline-none focus:border-[#5B67EA] text-[#181938] font-medium"></textarea>
+        </div>
+
+        <button type="submit" class="btn-periwinkle w-full py-3 text-xs uppercase tracking-wider font-extrabold mt-2">
+          Submit Application
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: HOST A SESSION -->
+  <div id="hostModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181938]/40 backdrop-blur-sm">
+    <div class="clean-card bg-white max-w-lg w-full p-8 shadow-2xl relative">
+      <button onclick="closeHostModal()" class="absolute top-5 right-5 text-gray-400 hover:text-black font-bold text-lg">close</button>
+
+      <span class="pill-tag mb-2">KNOWLEDGE SHARING</span>
+      <h3 class="text-2xl font-black text-[#181938] mb-1">Host A Group Session</h3>
+      <p class="text-xs text-[#64688A] mb-5">Open to both domain experts and peers sharing recent learnings.</p>
+
+      <form onsubmit="handleHostSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-[#181938] mb-1">Your Name and Role</label>
+          <input type="text" id="hostName" required placeholder="Example: Sarah Cohen, Design Lead" class="w-full text-xs p-3 rounded-xl border border-[#E2E6FA] bg-white focus:outline-none focus:border-[#5B67EA] text-[#181938] font-medium">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#181938] mb-1">Session Topic</label>
+          <input type="text" id="hostTopic" required placeholder="Example: Breaking into Product Design without a degree" class="w-full text-xs p-3 rounded-xl border border-[#E2E6FA] bg-white focus:outline-none focus:border-[#5B67EA] text-[#181938] font-medium">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#181938] mb-1">Zoom Meeting Link</label>
+          <input type="url" id="hostLink" required placeholder="https://zoom.us/j/example" class="w-full text-xs p-3 rounded-xl border border-[#E2E6FA] bg-white focus:outline-none focus:border-[#5B67EA] text-[#181938] font-medium">
+        </div>
+
+        <button type="submit" class="btn-periwinkle w-full py-3 text-xs uppercase tracking-wider font-extrabold mt-2">
+          Publish Session
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SIGN UP (email required) -->
+  <div id="signupModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181938]/40 backdrop-blur-sm">
+    <div class="clean-card hero-card bg-white max-w-lg w-full p-7 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeSignup()" class="absolute top-5 right-5 text-gray-400 hover:text-black font-bold text-lg">close</button>
+      <span class="pill-tag mb-2">FREE FOREVER</span>
+      <h3 class="text-2xl font-black text-[#181938] mb-1">Join helpers</h3>
+      <p class="text-xs text-[#64688A] mb-5">One minute, and you are in the room with people who hire juniors.</p>
+
+      <form onsubmit="handleSignup(event)" novalidate class="space-y-4">
+        <div>
+          <label for="signupEmail" class="block text-xs font-bold text-[#181938] mb-1">Email <span class="text-[#5B67EA]">*</span></label>
+          <input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" class="w-full text-sm p-3 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="signupName" class="block text-xs font-bold text-[#181938] mb-1">Full name <span class="text-[#5B67EA]">*</span></label>
+            <input id="signupName" autocomplete="name" placeholder="Your name" class="w-full text-sm p-3 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
+          </div>
+          <div>
+            <label for="signupRole" class="block text-xs font-bold text-[#181938] mb-1">What you do</label>
+            <input id="signupRole" placeholder="Student, Bootcamp grad, Junior QA..." class="w-full text-sm p-3 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#F4F6FE] border border-[#E2E6FA] space-y-4">
+          <div>
+            <p class="text-xs font-bold text-[#181938]">🎓 I can teach <span class="text-[#5B67EA]">*</span></p>
+            <p class="text-[11px] text-[#64688A] mb-2">Everyone has something. TikTok, Excel or English for work all count.</p>
+            <div id="signupTeach" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-[#181938] mb-2">🌱 I want to learn <span class="text-[#5B67EA]">*</span></p>
+            <div id="signupLearn" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-xs font-bold text-[#181938] mb-2">Pick communities to join <span class="text-[#5B67EA]">*</span></p>
+          <div id="signupCommunities" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-[#64688A] cursor-pointer">
+          <input type="checkbox" id="signupReminders" checked class="w-4 h-4 accent-[#5B67EA]">
+          Email me reminders before sessions I register for
+        </label>
+
+        <p id="signupError" class="hidden text-xs font-bold text-[#D14343]" role="alert"></p>
+
+        <button type="submit" class="btn-periwinkle w-full py-3.5 text-xs uppercase tracking-wider font-extrabold">Create My Free Profile</button>
+        <p class="text-[11px] text-[#64688A] text-center">We never show your email to anyone. You can always post anonymously.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT TEACH / LEARN -->
+  <div id="swapModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181938]/40 backdrop-blur-sm">
+    <div class="clean-card hero-card bg-white max-w-lg w-full p-7 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeSwapEdit()" class="absolute top-5 right-5 text-gray-400 hover:text-black font-bold text-lg">close</button>
+      <span class="pill-tag mb-2">🔄 HELP SWAP</span>
+      <h3 class="text-2xl font-black text-[#181938] mb-5">What you teach and learn</h3>
+      <div class="space-y-5">
+        <div>
+          <p class="text-xs font-bold text-[#181938] mb-2">🎓 I can teach</p>
+          <div id="editTeachChips" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div>
+          <p class="text-xs font-bold text-[#181938] mb-2">🌱 I want to learn</p>
+          <div id="editLearnChips" class="flex flex-wrap gap-2"></div>
+        </div>
+        <p id="swapEditError" class="hidden text-xs font-bold text-[#D14343]" role="alert"></p>
+        <button onclick="saveSwapEdit()" class="btn-periwinkle w-full py-3 text-xs uppercase tracking-wider font-extrabold">Save And Show Matches</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: THANK-YOU CARD -->
+  <div id="thanksModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181938]/40 backdrop-blur-sm">
+    <div class="clean-card hero-card bg-white max-w-3xl w-full p-7 sm:p-8 shadow-2xl relative max-h-[94vh] overflow-y-auto">
+      <button onclick="closeThanks()" class="absolute top-5 right-5 text-gray-400 hover:text-black font-bold text-lg">close</button>
+      <span class="pill-tag mb-2">🙏 SAY THANKS</span>
+      <h3 class="text-2xl font-black text-[#181938] mb-1">Send a thank-you card</h3>
+      <p class="text-xs text-[#64688A] mb-5">Thank them in public. It means a lot to them, and it helps others find helpers.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_1.25fr] gap-6 items-start">
+        <div class="space-y-3">
+          <div>
+            <label for="thanksTo" class="block text-xs font-bold text-[#181938] mb-1">Who helped you</label>
+            <input id="thanksTo" oninput="drawThanksCard()" class="w-full text-sm p-3 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
+          </div>
+          <div>
+            <label for="thanksWhat" class="block text-xs font-bold text-[#181938] mb-1">They helped me with</label>
+            <input id="thanksWhat" oninput="drawThanksCard()" placeholder="preparing for my first interview" class="w-full text-sm p-3 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]">
+          </div>
+          <div>
+            <label for="thanksMsg" class="block text-xs font-bold text-[#181938] mb-1">A few words <span class="font-normal text-[#64688A]">(optional)</span></label>
+            <textarea id="thanksMsg" oninput="drawThanksCard()" maxlength="140" rows="3" placeholder="Twenty minutes that changed how I see my career." class="w-full text-sm p-3 rounded-xl border border-[#E2E6FA] focus:outline-none focus:border-[#5B67EA]"></textarea>
+          </div>
+        </div>
+
+        <div>
+          <canvas id="thanksCanvas" width="1200" height="627" class="w-full rounded-2xl border border-[#E2E6FA] shadow-md"></canvas>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4">
+            <button onclick="shareThanksLinkedIn()" class="btn-periwinkle py-3 text-xs uppercase tracking-wider font-extrabold">Share On LinkedIn</button>
+            <button onclick="downloadThanks()" class="btn-outline py-3 text-xs font-bold">Download image</button>
+          </div>
+          <button onclick="copyThanksText()" class="w-full mt-2 text-xs font-bold text-[#5B67EA] hover:underline py-1">Copy post text</button>
+          <p class="text-[11px] text-[#64688A] mt-1">Tip: download the image first, then attach it to your LinkedIn post and tag the person.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GUIDED TOUR -->
+  <div id="tourModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181938]/40 backdrop-blur-sm">
+    <div class="clean-card hero-card bg-white max-w-md w-full p-8 shadow-2xl relative">
+      <button onclick="closeTour()" class="absolute top-5 right-5 text-gray-400 hover:text-black font-bold text-lg">close</button>
+      <div id="tourBody"></div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function toggleReadMore() {
+      const details = document.getElementById('moreDetails');
+      const btn = document.getElementById('readMoreBtn');
+      if (details.classList.contains('hidden')) {
+        details.classList.remove('hidden');
+        btn.innerText = 'Read Less';
+      } else {
+        details.classList.add('hidden');
+        btn.innerText = 'Read More';
+      }
+    }
+
+    function openApplyModal() {
+      document.getElementById('applyModal').classList.remove('hidden');
+    }
+    function closeApplyModal() {
+      document.getElementById('applyModal').classList.add('hidden');
+    }
+
+    function openHostModal() {
+      document.getElementById('hostModal').classList.remove('hidden');
+    }
+    function closeHostModal() {
+      document.getElementById('hostModal').classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').innerText = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 5000);
+    }
+    function hideToast() {
+      document.getElementById('toast').classList.add('hidden');
+    }
+
+    let isAudioPlaying = false;
+    function toggleAudio() {
+      isAudioPlaying = !isAudioPlaying;
+      const btn = document.getElementById('playBtn');
+      if (isAudioPlaying) {
+        btn.innerText = 'Pause Audio';
+        showToast('Connected to live mobile podcast stream');
+      } else {
+        btn.innerText = 'Listen Live';
+        showToast('Stream paused');
+      }
+    }
+
+    function raiseHand() {
+      showToast('Hand raised, host notified to invite you on live stream');
+    }
+
+    function registerSession(host, topic, seatElementId) {
+      const el = document.getElementById(seatElementId);
+      if (el) {
+        el.innerText = 'Registered successfully';
+        el.classList.add('text-[#5B67EA]');
+      }
+      showToast('Registered for session with ' + host);
+    }
+
+    function respondOffer(name) {
+      showToast('Connection request sent to ' + name);
+    }
+
+    function handleApplySubmit(e) {
+      e.preventDefault();
+      const isAnon = document.getElementById('anonCheck').checked;
+      const category = document.getElementById('applyCategory').value;
+      const title = document.getElementById('applyTitle').value;
+      const details = document.getElementById('applyDetails').value;
+
+      const randomId = Math.floor(100 + Math.random() * 900);
+      const author = isAnon ? 'Anonymous Member (ID ' + randomId + ')' : profile.name;
+      const badge = isAnon ? 'Identity Protected' : 'Community Member';
+
+      const newCard = document.createElement('div');
+      newCard.className = 'clean-card p-6 bg-white';
+      newCard.innerHTML = `
+        <div class="flex items-center justify-between gap-3 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-[#5B67EA] text-white flex items-center justify-center font-bold text-xs">N</span>
+            <span class="text-xs font-bold text-[#181938]">${author}</span>
+            <span class="text-[10px] text-[#5B67EA] bg-[#F4F6FE] px-2 py-0.5 rounded-full border border-[#E2E6FA]">${badge}</span>
+          </div>
+          <span class="text-[11px] text-[#64688A]">Just now</span>
+        </div>
+        <h3 class="text-base font-bold text-[#181938] mb-1">${title}</h3>
+        <p class="text-xs text-[#64688A] leading-relaxed mb-4">${details}</p>
+        <button onclick="respondOffer('${author}')" class="btn-outline px-4 py-2 text-xs">
+          Offer Help
+        </button>
+      `;
+
+      const feed = document.getElementById('requestFeed');
+      feed.insertBefore(newCard, feed.firstChild);
+
+      closeApplyModal();
+      e.target.reset();
+      showToast('Help request submitted to the community');
+    }
+
+    function handleHostSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('hostName').value;
+      const topic = document.getElementById('hostTopic').value;
+
+      closeHostModal();
+      e.target.reset();
+      showToast('Session scheduled: ' + topic);
+    }
+
+    // ===== Account, guided tour and app install =====
+    let account = hubLoad('account', null);
+    let pendingAction = null;
+
+    const FEATURES = [
+      { icon: '🧭', title: 'Join the job search rooms', what: 'Three focused communities: First Job, Interview Prep, and Salary and Negotiation. Vote for what opens next.', how: 'Pick a community and tap Join. It shows up in your profile.', cta: 'Browse communities', go: () => scrollToSection('hub') },
+      { icon: '💬', title: 'Ask in the open chat', what: 'Recruiters and seniors answer questions about CVs, applications and interviews.', how: 'Choose a community, write in the box at the bottom and press Send.', cta: 'Open a chat', go: () => { scrollToSection('hub'); setTimeout(() => document.getElementById('chatInput').focus({ preventScroll: true }), 700); } },
+      { icon: '📄', title: 'Get your CV reviewed', what: 'Post a specific request, like a CV, a LinkedIn profile or a take-home task, and people who hire offer to help.', how: 'Tap Get Job Help, pick a category, write a short title and details.', cta: 'Ask now', go: () => openApplyModal() },
+      { icon: '🎥', title: 'Join live sessions', what: 'Free group sessions: mock interviews, CV clinics and how-we-hire talks from real teams.', how: 'Tap Register on a session and you get the Zoom link right away.', cta: 'See sessions', go: () => scrollToSection('sessions') },
+      { icon: '📞', title: 'Hear real mock interviews', what: 'A hiring manager interviews a candidate on the phone and gives feedback while everyone listens.', how: 'Tap Listen Live. Want to ask something? Raise your hand.', cta: 'Listen live', go: () => scrollToSection('podcast') },
+      { icon: '🎭', title: 'Ask the awkward questions', what: 'Salary, rejections, a gap in your CV. Ask without anyone knowing it is you.', how: 'Tick Anonymous in the chat or when you ask for help. Your name stays hidden.', cta: 'Ask anonymously', go: () => openApplyModal() },
+      { icon: '🔄', title: 'Swap help', what: 'Teach a senior AI tools, TikTok or English for work, and get mentoring back.', how: 'Pick what you teach and learn when you join, then open Help Swap.', cta: 'See my matches', go: () => scrollToSection('swap') },
+      { icon: '📲', title: 'Take it with you', what: 'Install helpers on your phone and never miss a session or a reply.', how: 'Open Get The App and follow the three steps for iPhone or Android.', cta: 'Get the app', go: () => scrollToSection('app') }
+    ];
+
+    // Start narrow: three communities are open, the rest open by vote
+    const OPEN_COMMUNITIES = ['First Job', 'Interview Prep', 'Salary and Negotiation'];
+    const SIGNUP_COMMUNITIES = OPEN_COMMUNITIES;
+    const VOTE_GOAL = 100;
+
+    const SKILLS = ['CV and LinkedIn', 'Interview prep', 'Job search strategy', 'Take-home assignments', 'Portfolio and GitHub', 'Salary negotiation', 'AI tools', 'TikTok and short video', 'Personal brand', 'English for work', 'Excel and data', 'Frontend', 'Backend', 'Data and AI', 'UX and UI design', 'Public speaking'];
+
+    function skillChips(containerId, selected) {
+      document.getElementById(containerId).innerHTML = SKILLS.map(sk => `
+        <label class="cursor-pointer"><input type="checkbox" value="${escapeHtml(sk)}" class="peer sr-only" ${selected.includes(sk) ? 'checked' : ''}><span class="chip-pill">${escapeHtml(sk)}</span></label>`).join('');
+    }
+
+    function checkedValues(containerId) {
+      return [...document.querySelectorAll('#' + containerId + ' input:checked')].map(i => i.value);
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    }
+
+    function openSignup() {
+      const box = document.getElementById('signupCommunities');
+      if (!box.children.length) {
+        box.innerHTML = SIGNUP_COMMUNITIES.map(c => `
+          <label class="cursor-pointer"><input type="checkbox" value="${escapeHtml(c)}" class="peer sr-only" checked><span class="chip-pill">${escapeHtml(c)}</span></label>`).join('');
+        skillChips('signupTeach', []);
+        skillChips('signupLearn', []);
+      }
+      document.getElementById('signupError').classList.add('hidden');
+      document.getElementById('signupModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('signupEmail').focus(), 50);
+    }
+
+    function closeSignup() {
+      document.getElementById('signupModal').classList.add('hidden');
+      pendingAction = null;
+    }
+
+    function signupError(msg, fieldId) {
+      const el = document.getElementById('signupError');
+      el.innerText = msg;
+      el.classList.remove('hidden');
+      if (fieldId) document.getElementById(fieldId).focus();
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+      const name = document.getElementById('signupName').value.trim();
+      const role = document.getElementById('signupRole').value.trim();
+      const teach = checkedValues('signupTeach');
+      const learn = checkedValues('signupLearn');
+      const chosen = [...document.querySelectorAll('#signupCommunities input:checked')].map(i => i.value);
+
+      if (!isValidEmail(email)) return signupError('Please enter a valid email address.', 'signupEmail');
+      if (!name) return signupError('Please enter your name.', 'signupName');
+      if (!teach.length) return signupError('Pick at least one thing you can teach. Everyone has something!');
+      if (!learn.length) return signupError('Pick at least one thing you want to learn.');
+      if (!chosen.length) return signupError('Pick at least one community to join.');
+
+      account = { email, name, reminders: document.getElementById('signupReminders').checked, createdAt: new Date().toISOString() };
+      profile = { name, role: role || 'helpers member', bio: '', skills: teach, learn, helped: 0 };
+      joinedCommunities = chosen;
+      activeCommunity = chosen[0];
+      hubSave('account', account);
+      hubSave('profile', profile);
+      hubSave('joined', joinedCommunities);
+
+      const next = pendingAction;
+      closeSignup();
+      e.target.reset();
+      renderAccountUI();
+      renderProfile();
+      renderCommunities();
+      renderChat();
+      renderSwap();
+      showToast('Welcome to helpers, ' + name.split(' ')[0] + '!');
+      if (next) next();
+      else openTour(0);
+    }
+
+    function signOut() {
+      account = null;
+      try { localStorage.removeItem('helpers.account'); } catch (err) {}
+      renderAccountUI();
+      renderProfile();
+      renderChat();
+      renderSwap();
+      showToast('Signed out');
+    }
+
+    function renderAccountUI() {
+      const action = document.getElementById('headerAction');
+      const avatar = document.getElementById('headerAvatar');
+      if (account) {
+        action.innerText = 'Ask For Help';
+        action.onclick = () => openApplyModal();
+        avatar.innerText = initialsOf(profile.name);
+        avatar.classList.remove('hidden');
+      } else {
+        action.innerText = 'Join Free';
+        action.onclick = () => openSignup();
+        avatar.classList.add('hidden');
+      }
+      document.getElementById('profileJoin').classList.toggle('hidden', !!account);
+      document.getElementById('profileView').classList.toggle('hidden', !account);
+      document.getElementById('profileForm').classList.add('hidden');
+      document.getElementById('profileEditBtn').innerText = 'Edit';
+      document.getElementById('profileEditBtn').classList.toggle('hidden', !account);
+      if (document.getElementById('plusBtn')) renderPlus();
+    }
+
+    // helpers Plus: no payments yet, the waitlist measures demand and remembers the chosen period
+    let plusPlan = 'monthly';
+    let plusWaitlist = hubLoad('plusWaitlist', null);
+
+    function setPlusPlan(plan) {
+      plusPlan = plan;
+      renderPlus();
+    }
+
+    function renderPlus() {
+      const yearly = plusPlan === 'yearly';
+      document.getElementById('billMonthly').classList.toggle('active', !yearly);
+      document.getElementById('billYearly').classList.toggle('active', yearly);
+      document.getElementById('plusPrice').innerText = yearly ? '$48' : '$5';
+      document.getElementById('plusPeriod').innerText = yearly ? '/ year' : '/ month';
+      document.getElementById('plusNote').innerText = yearly ? 'Just $4 a month, billed yearly.' : 'Cancel anytime.';
+
+      const btn = document.getElementById('plusBtn');
+      const onList = plusWaitlist && account && plusWaitlist.email === account.email;
+      btn.innerText = onList ? "✓ You're on the waitlist" : 'Join The Waitlist';
+      btn.disabled = !!onList;
+      btn.classList.toggle('opacity-70', !!onList);
+    }
+
+    function joinPlusWaitlist() {
+      plusWaitlist = { email: account.email, plan: plusPlan, joinedAt: new Date().toISOString() };
+      hubSave('plusWaitlist', plusWaitlist);
+      renderPlus();
+      showToast("You're on the helpers Plus waitlist. We'll email " + account.email);
+    }
+
+    // Actions that need a profile: ask to sign up first, then continue where the user was
+    ['openApplyModal', 'openHostModal', 'registerSession', 'respondOffer', 'raiseHand', 'toggleJoin', 'joinPlusWaitlist', 'openSwapEdit', 'proposeSwap', 'voteCommunity', 'openThanks'].forEach(name => {
+      const original = window[name];
+      window[name] = function (...args) {
+        if (account) return original.apply(this, args);
+        pendingAction = () => original.apply(this, args);
+        openSignup();
+      };
+    });
+
+    function renderFeatures() {
+      document.getElementById('featureGrid').innerHTML = FEATURES.map((f, i) => `
+        <div class="rounded-3xl border border-[#E2E6FA] bg-white p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-11 h-11 rounded-2xl bg-[#F4F6FE] border border-[#E2E6FA] flex items-center justify-center text-xl">${f.icon}</span>
+            <span class="text-[11px] font-extrabold text-[#CAD0F6]">0${i + 1}</span>
+          </div>
+          <h3 class="text-sm font-black text-[#181938] mb-1.5">${f.title}</h3>
+          <p class="text-xs text-[#64688A] leading-relaxed mb-3">${f.what}</p>
+          <p class="text-[11px] text-[#181938] leading-relaxed bg-[#F4F6FE] rounded-xl p-3 mb-4"><b class="text-[#5B67EA]">How:</b> ${f.how}</p>
+          <button onclick="runFeature(${i})" class="mt-auto self-start text-xs font-bold text-[#5B67EA] hover:underline">${f.cta} →</button>
+        </div>`).join('');
+    }
+
+    function runFeature(i) {
+      closeTour();
+      FEATURES[i].go();
+    }
+
+    let tourStep = 0;
+
+    function openTour(i) {
+      tourStep = i || 0;
+      renderTour();
+      document.getElementById('tourModal').classList.remove('hidden');
+    }
+
+    function closeTour() {
+      document.getElementById('tourModal').classList.add('hidden');
+    }
+
+    function tourMove(delta) {
+      tourStep = Math.max(0, Math.min(FEATURES.length - 1, tourStep + delta));
+      renderTour();
+    }
+
+    function renderTour() {
+      const f = FEATURES[tourStep];
+      const last = tourStep === FEATURES.length - 1;
+      document.getElementById('tourBody').innerHTML = `
+        <p class="text-[11px] font-extrabold text-[#5B67EA] uppercase tracking-wider mb-5">Step ${tourStep + 1} of ${FEATURES.length}</p>
+        <span class="w-16 h-16 rounded-3xl bg-[#F4F6FE] border border-[#E2E6FA] flex items-center justify-center text-3xl mb-4">${f.icon}</span>
+        <h3 class="text-2xl font-black text-[#181938] mb-2">${f.title}</h3>
+        <p class="text-sm text-[#64688A] leading-relaxed mb-4">${f.what}</p>
+        <div class="text-xs text-[#181938] leading-relaxed bg-[#F4F6FE] border border-[#E2E6FA] rounded-2xl p-4 mb-6"><b class="text-[#5B67EA]">How:</b> ${f.how}</div>
+        <div class="flex gap-1.5 mb-6">${FEATURES.map((_, j) => `<span class="exchange-dot inline-block ${j === tourStep ? 'active' : ''}"></span>`).join('')}</div>
+        <div class="flex items-center justify-between gap-3">
+          <button onclick="tourMove(-1)" class="text-xs font-bold text-[#64688A] ${tourStep === 0 ? 'invisible' : ''}">← Back</button>
+          <div class="flex gap-2">
+            <button onclick="runFeature(${tourStep})" class="btn-outline px-4 py-2.5 text-xs font-bold">Show me</button>
+            <button onclick="${last ? 'closeTour()' : 'tourMove(1)'}" class="btn-periwinkle px-5 py-2.5 text-xs uppercase tracking-wider">${last ? 'Start exploring' : 'Next'}</button>
+          </div>
+        </div>`;
+    }
+
+    // Install as an app: native prompt where the browser offers one, steps otherwise
+    let installPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      installPrompt = e;
+      document.getElementById('installBtn').classList.remove('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      document.getElementById('installBtn').classList.add('hidden');
+      showToast('helpers was added to your home screen');
+    });
+
+    async function installApp() {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      document.getElementById('installBtn').classList.add('hidden');
+    }
+
+    function renderInstallState() {
+      const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+      document.getElementById('installedNote').classList.toggle('hidden', !standalone);
+      const ua = navigator.userAgent;
+      document.getElementById('iosCard').classList.toggle('highlight', /iPhone|iPad|iPod/i.test(ua));
+      document.getElementById('androidCard').classList.toggle('highlight', /Android/i.test(ua));
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    // ===== Community Hub: Profile / Communities / Chat =====
+    const COMMUNITY_DOMAINS = [
+      { name: 'Engineering', icon: '💻', subs: ['Frontend', 'Backend', 'DevOps and Cloud', 'Mobile', 'Data and AI', 'Cyber Security', 'QA and Testing'] },
+      { name: 'Product and Design', icon: '🎨', subs: ['Product Management', 'UX Research', 'UI Design', 'Design Systems'] },
+      { name: 'Career Moves', icon: '🧭', subs: ['First Job', 'Interview Prep', 'Salary and Negotiation', 'Career Change', 'Remote Work'] },
+      { name: 'Leadership', icon: '🚀', subs: ['New Managers', 'Team Leads', 'Founders and Startups'] },
+      { name: 'Creators and Marketing', icon: '🎬', subs: ['TikTok and Short Video', 'Content Writing', 'Growth Marketing', 'Personal Brand'] },
+      { name: 'Business', icon: '📈', subs: ['Sales', 'Finance', 'HR and Recruiting', 'Freelancing'] },
+      { name: 'Life and Wellbeing', icon: '🌱', subs: ['Burnout and Balance', 'Relocation Abroad', 'Parents at Work'] }
+    ];
+
+    // Seeded conversations; communities without one get a welcome message
+    const SEED_MESSAGES = {
+      'First Job': [
+        { author: 'Yael Mizrahi', role: 'Career Coach', text: 'Welcome! Share the role you are aiming for and the one thing blocking you right now.', time: '08:30' },
+        { author: 'Anonymous', role: 'Identity Protected', text: 'Sent 60 applications for junior QA roles and got 2 replies. What am I doing wrong?', time: '09:02' },
+        { author: 'Noa Shapira', role: 'Senior Recruiter', text: 'Probably the CV, not you. Post it here with personal details removed and I will review it today.', time: '09:15' }
+      ],
+      'Interview Prep': [
+        { author: 'Noa Shapira', role: 'Senior Recruiter', text: 'Tip of the day: prepare three stories you can reuse for most behavioral questions. Conflict, failure, and a win.', time: '09:12' },
+        { author: 'Anonymous', role: 'Identity Protected', text: 'I have a system design round on Thursday. Any good resources for a junior?', time: '09:40' },
+        { author: 'Oren Levin', role: 'Principal Engineer', text: 'Start with requirements and scale estimates before drawing boxes. Happy to do a 20 minute mock with you, DM me.', time: '09:47' }
+      ],
+      'Salary and Negotiation': [
+        { author: 'Anonymous', role: 'Identity Protected', text: 'Got an offer 15% below what I asked. Is it rude to counter twice?', time: '08:05' },
+        { author: 'Maya Golan', role: 'HR Director', text: 'Not rude at all. Counter once with a clear number and reasoning. Ask about sign-on bonus or equity if base is fixed.', time: '08:21' }
+      ],
+      'TikTok and Short Video': [
+        { author: 'Shira Ben David', role: 'Content Creator, 400K', text: 'The first second decides everything. Start with the result, then explain how you got there.', time: '11:02' },
+        { author: 'Roi Bar Lev', role: 'Chief Technology Officer', text: 'Funny reversal: I am a CTO and I need help making a hiring video for our team. Anyone free for a call?', time: '11:15' }
+      ],
+      'Frontend': [
+        { author: 'Itai Segev', role: 'Junior Developer', text: 'Is it still worth learning Redux in 2026 or should I focus on server components?', time: '10:30' },
+        { author: 'Lior Katz', role: 'Frontend Lead', text: 'Learn the concepts of state management first. The library matters less than understanding where state should live.', time: '10:44' }
+      ]
+    };
+
+    const AUTO_REPLIES = [
+      'Great question! I went through the same thing last year, happy to share what worked for me.',
+      'Thanks for sharing. Would you be open to a quick call this week?',
+      'Following this, I would love to hear more answers too.',
+      'I can help with this. Send me a message and we will find a time.'
+    ];
+    const AUTO_REPLIERS = [
+      { author: 'Dana Kaplan', role: 'Product Vice President' },
+      { author: 'Amit Peretz', role: 'Engineering Manager' },
+      { author: 'Yael Mizrahi', role: 'Career Coach' }
+    ];
+
+    function hubLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem('helpers.' + key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function hubSave(key, value) {
+      try {
+        localStorage.setItem('helpers.' + key, JSON.stringify(value));
+      } catch (err) {
+        // Storage unavailable, keep state in memory only
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initialsOf(name) {
+      return name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
+    }
+
+    // Stable pseudo member counts per community name
+    function memberCount(name) {
+      let h = 0;
+      for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 9973;
+      return 120 + (h % 2400);
+    }
+
+    let profile = hubLoad('profile', {
+      name: 'Guy Yaari',
+      role: 'Founder, helpers',
+      bio: 'Building a free space where people help each other grow in their careers.',
+      skills: ['Community Building', 'Product', 'Startups'],
+      helped: 12
+    });
+    let joinedCommunities = hubLoad('joined', []).filter(c => OPEN_COMMUNITIES.includes(c));
+    let myVotes = hubLoad('votes', []);
+    let chatHistory = hubLoad('chats', {});
+    let openDomains = new Set();
+    let activeCommunity = 'Interview Prep';
+
+    function domainOf(sub) {
+      return COMMUNITY_DOMAINS.find(d => d.subs.includes(sub));
+    }
+
+    function messagesFor(sub) {
+      if (!chatHistory[sub]) {
+        chatHistory[sub] = SEED_MESSAGES[sub]
+          ? SEED_MESSAGES[sub].map(m => ({ ...m }))
+          : [{ author: 'helpers', role: 'Community Bot', text: 'Welcome to ' + sub + '! This is an open space to ask, share and help. Be kind, be generous.', time: '' }];
+      }
+      return chatHistory[sub];
+    }
+
+    function renderProfile() {
+      document.getElementById('profileAvatar').innerText = initialsOf(profile.name);
+      document.getElementById('profileName').innerText = profile.name;
+      document.getElementById('profileRole').innerText = profile.role;
+      document.getElementById('profileBio').innerText = profile.bio;
+      document.getElementById('profileBio').classList.toggle('hidden', !profile.bio);
+      document.getElementById('profileBioLabel').classList.toggle('hidden', !profile.bio);
+      document.getElementById('profileEmail').innerText = account ? account.email : '';
+      document.getElementById('profileSkills').innerHTML = profile.skills
+        .map(s => `<span class="text-[11px] font-bold text-[#5B67EA] bg-[#F4F6FE] px-2.5 py-1 rounded-full border border-[#E2E6FA]">${escapeHtml(s)}</span>`)
+        .join('');
+      document.getElementById('profileLearn').innerHTML = (profile.learn || [])
+        .map(s => `<span class="text-[11px] font-bold text-[#181938] bg-white px-2.5 py-1 rounded-full border border-[#E2E6FA]">${escapeHtml(s)}</span>`)
+        .join('') || '<span class="text-xs text-[#64688A]">Nothing yet</span>';
+
+      const myCount = Object.values(chatHistory).flat().filter(m => m.mine).length;
+      document.getElementById('statHelped').innerText = profile.helped;
+      document.getElementById('statMessages').innerText = myCount;
+      document.getElementById('statJoined').innerText = joinedCommunities.length;
+
+      const list = document.getElementById('profileCommunities');
+      list.innerHTML = joinedCommunities.length
+        ? joinedCommunities.map(c => `
+            <button onclick="selectCommunity('${escapeHtml(c)}')" class="sub-community ${c === activeCommunity ? 'active' : ''}">
+              <span class="truncate">${domainOf(c).icon} ${escapeHtml(c)}</span>
+            </button>`).join('')
+        : '<p class="text-xs text-[#64688A]">Join a community to see it here.</p>';
+    }
+
+    function toggleProfileEdit() {
+      const form = document.getElementById('profileForm');
+      const view = document.getElementById('profileView');
+      const editing = form.classList.contains('hidden');
+      form.classList.toggle('hidden', !editing);
+      view.classList.toggle('hidden', editing);
+      document.getElementById('profileEditBtn').innerText = editing ? 'Cancel' : 'Edit';
+      if (editing) {
+        document.getElementById('editName').value = profile.name;
+        document.getElementById('editRole').value = profile.role;
+        document.getElementById('editBio').value = profile.bio;
+        document.getElementById('editSkills').value = profile.skills.join(', ');
+        document.getElementById('editEmail').value = account ? account.email : '';
+        document.getElementById('editLearn').value = (profile.learn || []).join(', ');
+      }
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      profile.name = document.getElementById('editName').value.trim();
+      profile.role = document.getElementById('editRole').value.trim();
+      profile.bio = document.getElementById('editBio').value.trim();
+      profile.skills = document.getElementById('editSkills').value.split(',').map(s => s.trim()).filter(Boolean);
+      profile.learn = document.getElementById('editLearn').value.split(',').map(s => s.trim()).filter(Boolean);
+      const newEmail = document.getElementById('editEmail').value.trim().toLowerCase();
+      if (account && isValidEmail(newEmail)) {
+        account.email = newEmail;
+        hubSave('account', account);
+      }
+      hubSave('profile', profile);
+      toggleProfileEdit();
+      renderProfile();
+      renderChat();
+      renderSwap();
+      showToast('Profile updated');
+    }
+
+    function votesFor(sub) {
+      return 15 + (memberCount(sub) % 70) + (myVotes.includes(sub) ? 1 : 0);
+    }
+
+    function renderCommunities() {
+      const query = document.getElementById('communitySearch').value.trim().toLowerCase();
+      const list = document.getElementById('communityList');
+      const matches = sub => !query || sub.toLowerCase().includes(query) || domainOf(sub).name.toLowerCase().includes(query);
+
+      const openNow = OPEN_COMMUNITIES.filter(matches);
+      const openHtml = openNow.length ? `
+        <p class="text-[10px] font-extrabold text-[#5B67EA] uppercase tracking-wider px-1 pt-1">Open now</p>
+        <div class="rounded-2xl border border-[#CAD0F6] bg-white p-1.5 space-y-0.5">
+          ${openNow.map(s => `
+            <button onclick="selectCommunity('${escapeHtml(s)}')" class="sub-community ${s === activeCommunity ? 'active' : ''}">
+              <span class="truncate">${domainOf(s).icon} ${escapeHtml(s)}</span>
+              <span class="sub-count text-[10px] font-semibold text-[#64688A] shrink-0">${joinedCommunities.includes(s) ? '✓ ' : ''}${memberCount(s).toLocaleString()}</span>
+            </button>`).join('')}
+        </div>` : '';
+
+      const soonHtml = COMMUNITY_DOMAINS.map(domain => {
+        const subs = domain.subs.filter(sub => !OPEN_COMMUNITIES.includes(sub) && matches(sub));
+        if (!subs.length) return '';
+        const isOpen = query || openDomains.has(domain.name) || subs.includes(activeCommunity);
+
+        return `
+          <div class="rounded-2xl border border-[#E2E6FA] bg-white">
+            <button onclick="toggleDomain('${escapeHtml(domain.name)}')" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left">
+              <span class="flex items-center gap-2 min-w-0">
+                <span class="text-base">${domain.icon}</span>
+                <span class="text-xs font-extrabold text-[#181938] truncate">${escapeHtml(domain.name)}</span>
+              </span>
+              <span class="flex items-center gap-2 shrink-0">
+                <span class="text-[10px] font-semibold text-[#64688A]">${subs.length} soon</span>
+                <span class="text-[10px] text-[#5B67EA] transition-transform ${isOpen ? 'rotate-90' : ''}">▶</span>
+              </span>
+            </button>
+            ${isOpen ? `
+              <div class="px-1.5 pb-1.5 space-y-0.5">
+                ${subs.map(s => `
+                  <button onclick="selectCommunity('${escapeHtml(s)}')" class="sub-community ${s === activeCommunity ? 'active' : ''}">
+                    <span class="truncate soon-label"># ${escapeHtml(s)}</span>
+                    <span class="vote-pill ${myVotes.includes(s) ? 'voted' : ''}">▲ ${votesFor(s)}</span>
+                  </button>`).join('')}
+              </div>` : ''}
+          </div>`;
+      }).join('');
+
+      list.innerHTML = (openHtml + (soonHtml ? `
+        <p class="text-[10px] font-extrabold text-[#64688A] uppercase tracking-wider px-1 pt-3">Opening soon · vote for the next one</p>
+        ${soonHtml}` : '')) || '<p class="text-xs text-[#64688A] px-2">No communities match your search.</p>';
+    }
+
+    function voteCommunity(sub) {
+      const target = sub || activeCommunity;
+      if (myVotes.includes(target)) {
+        myVotes = myVotes.filter(v => v !== target);
+        showToast('Vote removed');
+      } else {
+        myVotes.push(target);
+        showToast("Voted! We'll email you when # " + target + ' opens');
+      }
+      hubSave('votes', myVotes);
+      renderCommunities();
+      renderChat();
+    }
+
+    function toggleDomain(name) {
+      if (openDomains.has(name)) openDomains.delete(name);
+      else openDomains.add(name);
+      renderCommunities();
+    }
+
+    function selectCommunity(sub) {
+      activeCommunity = sub;
+      openDomains.add(domainOf(sub).name);
+      renderCommunities();
+      renderProfile();
+      renderChat();
+      document.getElementById('chatInput').focus({ preventScroll: true });
+    }
+
+    function toggleJoin() {
+      if (joinedCommunities.includes(activeCommunity)) {
+        joinedCommunities = joinedCommunities.filter(c => c !== activeCommunity);
+        showToast('Left ' + activeCommunity);
+      } else {
+        joinedCommunities.push(activeCommunity);
+        showToast('Joined ' + activeCommunity);
+      }
+      hubSave('joined', joinedCommunities);
+      renderCommunities();
+      renderProfile();
+      renderChat();
+    }
+
+    function renderChat() {
+      const domain = domainOf(activeCommunity);
+      const members = memberCount(activeCommunity);
+      const joined = joinedCommunities.includes(activeCommunity);
+
+      const isOpen = OPEN_COMMUNITIES.includes(activeCommunity);
+      document.getElementById('chatDomain').innerText = domain.icon + ' ' + domain.name;
+      document.getElementById('chatTitle').innerText = '# ' + activeCommunity;
+
+      const joinBtn = document.getElementById('joinBtn');
+      const chatForm = document.getElementById('chatInput').form;
+      chatForm.classList.toggle('hidden', !isOpen);
+
+      if (!isOpen) {
+        const votes = votesFor(activeCommunity);
+        const voted = myVotes.includes(activeCommunity);
+        document.getElementById('chatMeta').innerText = 'Opening soon · ' + votes + ' of ' + VOTE_GOAL + ' votes';
+        joinBtn.innerText = voted ? '✓ Voted' : '▲ Vote To Open';
+        joinBtn.className = (voted ? 'btn-outline' : 'btn-periwinkle') + ' px-4 py-2 text-xs uppercase tracking-wider shrink-0';
+        joinBtn.onclick = () => voteCommunity(activeCommunity);
+        document.getElementById('chatMessages').innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center max-w-sm mx-auto py-6">
+            <span class="w-16 h-16 rounded-3xl bg-[#F4F6FE] border border-[#E2E6FA] flex items-center justify-center text-3xl mb-4">${domain.icon}</span>
+            <h4 class="text-lg font-black text-[#181938] mb-1"># ${escapeHtml(activeCommunity)} opens at ${VOTE_GOAL} votes</h4>
+            <p class="text-xs text-[#64688A] leading-relaxed mb-5">We open communities one at a time, so every room is full of people from day one. Vote and we'll email you when it opens.</p>
+            <div class="w-full vote-progress mb-2"><span style="width: ${Math.min(100, votes / VOTE_GOAL * 100)}%"></span></div>
+            <p class="text-[11px] font-bold text-[#5B67EA] mb-6">${votes} / ${VOTE_GOAL} votes${voted ? ' · including yours' : ''}</p>
+            <p class="text-[11px] font-bold text-[#64688A] uppercase tracking-wider mb-2">Open right now</p>
+            <div class="flex flex-wrap justify-center gap-2">
+              ${OPEN_COMMUNITIES.map(c => `<button onclick="selectCommunity('${escapeHtml(c)}')" class="skill-tag">${escapeHtml(c)}</button>`).join('')}
+            </div>
+          </div>`;
+        return;
+      }
+
+      document.getElementById('chatMeta').innerText = members.toLocaleString() + ' members · ' + Math.round(members * 0.06) + ' online';
+      joinBtn.innerText = joined ? 'Joined ✓' : 'Join';
+      joinBtn.className = (joined ? 'btn-outline' : 'btn-periwinkle') + ' px-4 py-2 text-xs uppercase tracking-wider shrink-0';
+      joinBtn.onclick = () => toggleJoin();
+      document.getElementById('chatInput').placeholder = account ? 'Write to # ' + activeCommunity + '...' : 'Join free to write in # ' + activeCommunity;
+
+      const box = document.getElementById('chatMessages');
+      box.innerHTML = messagesFor(activeCommunity).map(m => {
+        const anon = m.author === 'Anonymous';
+        const avatar = anon ? '🎭' : initialsOf(m.author);
+        if (m.mine) {
+          return `
+            <div class="flex flex-col items-end">
+              <span class="text-[10px] font-semibold text-[#64688A] mb-1">${anon ? 'You, anonymously' : 'You'} · ${escapeHtml(m.time)}</span>
+              <div class="chat-bubble mine">${escapeHtml(m.text)}</div>
+            </div>`;
+        }
+        return `
+          <div class="flex items-start gap-2.5">
+            <span class="w-8 h-8 rounded-xl ${anon ? 'bg-[#E2E6FA]' : 'bg-[#181938] text-white'} flex items-center justify-center font-bold text-[11px] shrink-0">${avatar}</span>
+            <div class="min-w-0">
+              <p class="text-[11px] mb-1"><span class="font-bold text-[#181938]">${escapeHtml(m.author)}</span> <span class="text-[#64688A]">${escapeHtml(m.role)}${m.time ? ' · ' + escapeHtml(m.time) : ''}</span></p>
+              <div class="chat-bubble theirs">${escapeHtml(m.text)}</div>
+              ${m.author !== 'helpers' ? `<button onclick="openThanks('${escapeHtml(m.author).replace(/'/g, '&#39;')}', '')" class="thank-btn">🙏 Say thanks</button>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function currentTime() {
+      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+    }
+
+    function sendChatMessage(e) {
+      e.preventDefault();
+      if (!account) {
+        openSignup();
+        return;
+      }
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const anon = document.getElementById('chatAnon').checked;
+      const community = activeCommunity;
+      messagesFor(community).push({
+        author: anon ? 'Anonymous' : profile.name,
+        role: anon ? 'Identity Protected' : profile.role,
+        text,
+        time: currentTime(),
+        mine: true
+      });
+      hubSave('chats', chatHistory);
+      input.value = '';
+      renderChat();
+      renderProfile();
+      simulateReply(community);
+    }
+
+    // A community member answers shortly after you post
+    function simulateReply(community) {
+      const box = document.getElementById('chatMessages');
+      const typing = document.createElement('div');
+      typing.id = 'typingIndicator';
+      typing.className = 'flex items-center gap-1.5 pl-11';
+      typing.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+      if (community === activeCommunity) {
+        box.appendChild(typing);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      setTimeout(() => {
+        const who = AUTO_REPLIERS[Math.floor(Math.random() * AUTO_REPLIERS.length)];
+        messagesFor(community).push({
+          ...who,
+          text: AUTO_REPLIES[Math.floor(Math.random() * AUTO_REPLIES.length)],
+          time: currentTime()
+        });
+        hubSave('chats', chatHistory);
+        typing.remove();
+        if (community === activeCommunity) renderChat();
+      }, 1600);
+    }
+
+    // ===== Help Swap: match on what you teach and what you want to learn =====
+    const MEMBERS = [
+      { name: 'Dana Kaplan', role: 'VP Product', teach: ['Interview prep', 'Job search strategy'], learn: ['AI tools', 'TikTok and short video'] },
+      { name: 'Roi Bar Lev', role: 'Chief Technology Officer', teach: ['Backend', 'Take-home assignments'], learn: ['TikTok and short video', 'Personal brand'] },
+      { name: 'Shira Ben David', role: 'Content Creator, 19', teach: ['TikTok and short video', 'Personal brand'], learn: ['CV and LinkedIn', 'Interview prep', 'Backend'] },
+      { name: 'Itai Segev', role: 'Junior Developer', teach: ['Frontend', 'AI tools'], learn: ['Interview prep', 'Salary negotiation'] },
+      { name: 'Maya Golan', role: 'HR Director', teach: ['Salary negotiation', 'CV and LinkedIn', 'Interview prep'], learn: ['Data and AI', 'Excel and data'] },
+      { name: 'Ruth Amir', role: 'CEO', teach: ['Public speaking', 'Job search strategy'], learn: ['AI tools', 'TikTok and short video'] },
+      { name: 'Oren Levin', role: 'Principal Engineer', teach: ['Interview prep', 'Take-home assignments', 'Backend'], learn: ['AI tools', 'Personal brand'] },
+      { name: 'Lior Katz', role: 'Frontend Lead', teach: ['Portfolio and GitHub', 'Frontend', 'UX and UI design'], learn: ['AI tools', 'English for work'] },
+      { name: 'Noa Shapira', role: 'Senior Recruiter', teach: ['CV and LinkedIn', 'Job search strategy', 'Interview prep'], learn: ['TikTok and short video', 'Excel and data'] },
+      { name: 'Amit Peretz', role: 'Engineering Manager', teach: ['Take-home assignments', 'Backend'], learn: ['AI tools', 'Public speaking'] },
+      { name: 'Yael Mizrahi', role: 'Career Coach', teach: ['Public speaking', 'CV and LinkedIn'], learn: ['Data and AI', 'Frontend'] },
+      { name: 'Tamar Weiss', role: 'Student, 22', teach: ['English for work', 'Excel and data'], learn: ['Interview prep', 'CV and LinkedIn', 'Frontend'] }
+    ];
+
+    let swaps = hubLoad('swaps', {});
+
+    function overlap(a, b) {
+      const lower = (b || []).map(x => x.toLowerCase());
+      return (a || []).filter(x => lower.includes(x.toLowerCase()));
+    }
+
+    function swapMatches(me) {
+      return MEMBERS
+        .filter(m => m.name !== me.name)
+        .map(m => ({ ...m, youLearn: overlap(m.teach, me.learn), theyLearn: overlap(m.learn, me.skills) }))
+        .filter(m => m.youLearn.length || m.theyLearn.length)
+        .map(m => ({ ...m, perfect: m.youLearn.length > 0 && m.theyLearn.length > 0, score: (m.youLearn.length && m.theyLearn.length ? 10 : 0) + m.youLearn.length * 2 + m.theyLearn.length }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 6);
+    }
+
+    function tags(list, give) {
+      return list.map(t => `<span class="skill-tag ${give ? 'give' : ''}">${escapeHtml(t)}</span>`).join(' ');
+    }
+
+    function renderSwap() {
+      const grid = document.getElementById('swapGrid');
+      const mine = document.getElementById('swapMine');
+
+      if (!account) {
+        document.getElementById('swapEditBtn').classList.add('hidden');
+        // Signed out: show swaps happening between members, then invite to join
+        const pairs = [];
+        MEMBERS.forEach((a, i) => MEMBERS.slice(i + 1).forEach(b => {
+          const aToB = overlap(a.teach, b.learn), bToA = overlap(b.teach, a.learn);
+          if (aToB.length && bToA.length) pairs.push({ a, b, aToB, bToA });
+        }));
+        mine.innerHTML = `
+          <div class="p-5 rounded-2xl bg-[#F4F6FE] border border-[#E2E6FA] flex flex-wrap items-center justify-between gap-4">
+            <p class="text-sm text-[#181938] font-semibold">Tell us one thing you can teach and one thing you want to learn. We will find your matches.</p>
+            <button onclick="openSignup()" class="btn-periwinkle px-6 py-3 text-xs uppercase tracking-wider">Find My Matches</button>
+          </div>`;
+        grid.innerHTML = pairs.slice(0, 3).map(({ a, b, aToB, bToA }) => `
+          <div class="swap-card perfect">
+            <p class="text-[10px] font-extrabold text-[#5B67EA] uppercase tracking-wider mb-3">Swap happening now</p>
+            <div class="flex items-center gap-2 mb-4">
+              <span class="person-avatar">${initialsOf(a.name)}</span>
+              <span class="text-lg text-[#5B67EA] font-black">⇄</span>
+              <span class="person-avatar dark">${initialsOf(b.name)}</span>
+            </div>
+            <p class="text-xs text-[#181938] mb-2"><b>${escapeHtml(a.name)}</b> <span class="text-[#64688A]">${escapeHtml(a.role)}</span> teaches ${tags(aToB.slice(0, 1))}</p>
+            <p class="text-xs text-[#181938]"><b>${escapeHtml(b.name)}</b> <span class="text-[#64688A]">${escapeHtml(b.role)}</span> teaches ${tags(bToA.slice(0, 1))}</p>
+          </div>`).join('');
+        return;
+      }
+
+      document.getElementById('swapEditBtn').classList.remove('hidden');
+      const me = { name: profile.name, skills: profile.skills || [], learn: profile.learn || [] };
+      mine.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-[#F4F6FE] border border-[#E2E6FA]">
+            <p class="text-[11px] font-extrabold text-[#181938] uppercase tracking-wider mb-2">🎓 You teach</p>
+            <div class="flex flex-wrap gap-1.5">${me.skills.length ? tags(me.skills, true) : '<span class="text-xs text-[#64688A]">Add something you can teach</span>'}</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#F4F6FE] border border-[#E2E6FA]">
+            <p class="text-[11px] font-extrabold text-[#181938] uppercase tracking-wider mb-2">🌱 You learn</p>
+            <div class="flex flex-wrap gap-1.5">${me.learn.length ? tags(me.learn) : '<span class="text-xs text-[#64688A]">Add something you want to learn</span>'}</div>
+          </div>
+        </div>`;
+
+      const matches = swapMatches(me);
+      if (!matches.length) {
+        grid.innerHTML = `<p class="text-sm text-[#64688A] col-span-full">No matches yet. Add a few more things you can teach or want to learn.</p>`;
+        return;
+      }
+
+      grid.innerHTML = matches.map(m => {
+        const state = swaps[m.name];
+        const safe = escapeHtml(m.name).replace(/'/g, '&#39;');
+        const topic = escapeHtml((m.youLearn[0] || m.theyLearn[0] || '').toLowerCase()).replace(/'/g, '&#39;');
+        let action;
+        if (state === 'proposed') action = `<button disabled class="btn-outline w-full py-2.5 text-xs font-bold opacity-70">Waiting for ${escapeHtml(m.name.split(' ')[0])}...</button>`;
+        else if (state === 'matched') action = `<button onclick="completeSwap('${safe}', '${topic}')" class="btn-periwinkle w-full py-2.5 text-xs uppercase tracking-wider">✓ Done, Say Thanks</button>`;
+        else if (state === 'done') action = `<p class="text-xs font-bold text-[#5B67EA] text-center py-2.5">✓ Swapped · thanks sent</p>`;
+        else action = `<button onclick="proposeSwap('${safe}')" class="btn-periwinkle w-full py-2.5 text-xs uppercase tracking-wider">Propose A Swap</button>`;
+
+        return `
+          <div class="swap-card ${m.perfect ? 'perfect' : ''}">
+            <span class="self-start mb-3 text-[10px] font-extrabold uppercase tracking-wider ${m.perfect ? 'text-white bg-[#5B67EA]' : 'text-[#5B67EA] bg-[#F4F6FE]'} px-2.5 py-1 rounded-full">${m.perfect ? '⇄ Perfect swap' : (m.youLearn.length ? 'Can help you' : 'Needs you')}</span>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="person-avatar dark">${initialsOf(m.name)}</span>
+              <div class="min-w-0">
+                <p class="text-sm font-black text-[#181938]">${escapeHtml(m.name)}</p>
+                <p class="text-[11px] text-[#64688A]">${escapeHtml(m.role)}</p>
+              </div>
+            </div>
+            <div class="space-y-2.5 text-xs mb-5 flex-1">
+              ${m.youLearn.length ? `<div><p class="text-[10px] font-bold text-[#64688A] uppercase tracking-wider mb-1">Teaches you</p>${tags(m.youLearn)}</div>` : ''}
+              ${m.theyLearn.length ? `<div><p class="text-[10px] font-bold text-[#64688A] uppercase tracking-wider mb-1">Learns from you</p>${tags(m.theyLearn, true)}</div>` : ''}
+            </div>
+            ${action}
+          </div>`;
+      }).join('');
+    }
+
+    function proposeSwap(name) {
+      swaps[name] = 'proposed';
+      hubSave('swaps', swaps);
+      renderSwap();
+      showToast('Swap proposed to ' + name);
+      // Demo: the other side accepts shortly after
+      setTimeout(() => {
+        if (swaps[name] !== 'proposed') return;
+        swaps[name] = 'matched';
+        hubSave('swaps', swaps);
+        renderSwap();
+        showToast(name.split(' ')[0] + ' accepted your swap! Set a time in the chat and meet for 30 minutes.');
+      }, 2200);
+    }
+
+    function completeSwap(name, topic) {
+      swaps[name] = 'done';
+      hubSave('swaps', swaps);
+      renderSwap();
+      openThanks(name, topic);
+    }
+
+    function openSwapEdit() {
+      skillChips('editTeachChips', profile.skills || []);
+      skillChips('editLearnChips', profile.learn || []);
+      document.getElementById('swapEditError').classList.add('hidden');
+      document.getElementById('swapModal').classList.remove('hidden');
+    }
+
+    function closeSwapEdit() {
+      document.getElementById('swapModal').classList.add('hidden');
+    }
+
+    function saveSwapEdit() {
+      const teach = checkedValues('editTeachChips');
+      const learn = checkedValues('editLearnChips');
+      const err = document.getElementById('swapEditError');
+      if (!teach.length || !learn.length) {
+        err.innerText = 'Pick at least one thing in each list.';
+        err.classList.remove('hidden');
+        return;
+      }
+      // Keep any custom skills typed in the profile that are not in the chip list
+      profile.skills = [...teach, ...(profile.skills || []).filter(x => !SKILLS.includes(x))];
+      profile.learn = [...learn, ...(profile.learn || []).filter(x => !SKILLS.includes(x))];
+      hubSave('profile', profile);
+      closeSwapEdit();
+      renderProfile();
+      renderSwap();
+      showToast('Updated. Here are your matches');
+    }
+
+    // ===== Thank-you card: a shareable image + LinkedIn post =====
+    function openThanks(to, what) {
+      document.getElementById('thanksTo').value = to || '';
+      document.getElementById('thanksWhat').value = what || '';
+      document.getElementById('thanksMsg').value = '';
+      document.getElementById('thanksModal').classList.remove('hidden');
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(drawThanksCard);
+    }
+
+    function closeThanks() {
+      document.getElementById('thanksModal').classList.add('hidden');
+    }
+
+    function thanksValues() {
+      return {
+        to: document.getElementById('thanksTo').value.trim() || 'someone amazing',
+        what: document.getElementById('thanksWhat').value.trim(),
+        msg: document.getElementById('thanksMsg').value.trim(),
+        from: profile.name
+      };
+    }
+
+    function wrapLines(ctx, text, maxWidth) {
+      const words = text.split(/\s+/);
+      const lines = [];
+      let line = '';
+      words.forEach(w => {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = w;
+        } else {
+          line = test;
+        }
+      });
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawThanksCard() {
+      const c = document.getElementById('thanksCanvas');
+      const ctx = c.getContext('2d');
+      const { to, what, msg, from } = thanksValues();
+      const font = '"Plus Jakarta Sans", -apple-system, sans-serif';
+
+      const sky = ctx.createLinearGradient(0, 0, 0, c.height);
+      sky.addColorStop(0, '#2F73D9');
+      sky.addColorStop(1, '#A9CFF3');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(10, 45, 100, 0.25)';
+      ctx.shadowBlur = 40;
+      ctx.shadowOffsetY = 14;
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, 60, 56, 1080, 515, 40);
+      ctx.fill();
+      ctx.restore();
+
+      // Brand
+      ctx.fillStyle = '#5B67EA';
+      roundRect(ctx, 120, 112, 56, 56, 16);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `800 34px ${font}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('h', 148, 142);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#181938';
+      ctx.font = `800 30px ${font}`;
+      ctx.fillText('helpers', 190, 142);
+      ctx.fillStyle = '#5B67EA';
+      ctx.font = `800 18px ${font}`;
+      ctx.textAlign = 'right';
+      ctx.fillText('🙏  THANK YOU CARD', 1080, 142);
+      ctx.textAlign = 'left';
+
+      // Main message
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#181938';
+      ctx.font = `800 64px ${font}`;
+      ctx.fillText('Thank you,', 120, 262);
+      ctx.fillStyle = '#5B67EA';
+      const nameLines = wrapLines(ctx, to + '!', 960).slice(0, 1);
+      ctx.fillText(nameLines[0], 120, 338);
+
+      let y = 400;
+      if (what) {
+        ctx.fillStyle = '#64688A';
+        ctx.font = `600 30px ${font}`;
+        wrapLines(ctx, 'for helping me with ' + what, 960).slice(0, 2).forEach(l => { ctx.fillText(l, 120, y); y += 42; });
+      }
+      if (msg) {
+        ctx.fillStyle = '#181938';
+        ctx.font = `italic 500 26px ${font}`;
+        wrapLines(ctx, '“' + msg + '”', 960).slice(0, 2).forEach(l => { ctx.fillText(l, 120, y + 6); y += 36; });
+      }
+
+      // Footer
+      ctx.fillStyle = '#E2E6FA';
+      ctx.fillRect(120, 506, 960, 2);
+      ctx.fillStyle = '#181938';
+      ctx.font = `700 22px ${font}`;
+      ctx.fillText('— ' + from, 120, 544);
+      ctx.fillStyle = '#64688A';
+      ctx.font = `600 20px ${font}`;
+      ctx.textAlign = 'right';
+      ctx.fillText('Everyone has something to teach.', 1080, 544);
+      ctx.textAlign = 'left';
+    }
+
+    function thanksText() {
+      const { to, what, msg } = thanksValues();
+      return `Thank you ${to} for helping me${what ? ' with ' + what : ''}! 🙏${msg ? '\n\n' + msg : ''}\n\nWe found each other on helpers, a free community where everyone has something to teach and something to learn.`;
+    }
+
+    function recordThanks() {
+      const list = hubLoad('thanks', []);
+      list.push({ ...thanksValues(), at: new Date().toISOString() });
+      hubSave('thanks', list);
+    }
+
+    function downloadThanks() {
+      const link = document.createElement('a');
+      link.download = 'helpers-thank-you.png';
+      link.href = document.getElementById('thanksCanvas').toDataURL('image/png');
+      link.click();
+      recordThanks();
+      showToast('Image saved. Attach it to your post and tag them');
+    }
+
+    function shareThanksLinkedIn() {
+      recordThanks();
+      const canvas = document.getElementById('thanksCanvas');
+      // On phones the native share sheet can send the image and text together
+      if (navigator.canShare && window.matchMedia('(pointer: coarse)').matches) {
+        canvas.toBlob(blob => {
+          const file = new File([blob], 'helpers-thank-you.png', { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file], text: thanksText() }).catch(() => {});
+          } else {
+            window.open('https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(thanksText()), '_blank', 'noopener');
+          }
+        });
+        return;
+      }
+      window.open('https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(thanksText()), '_blank', 'noopener');
+    }
+
+    function copyThanksText() {
+      navigator.clipboard.writeText(thanksText())
+        .then(() => showToast('Post text copied'))
+        .catch(() => showToast('Could not copy, select the text manually'));
+    }
+
+    renderProfile();
+    renderCommunities();
+    renderChat();
+    renderSwap();
+    renderAccountUI();
+    renderFeatures();
+    renderInstallState();
+    renderPlus();
+
+    // Hero help exchange: rotate real-feeling pairs, seniority goes both ways
+    const EXCHANGES = [
+      { giver: ['Noa Shapira', 'Senior Recruiter'], receiver: ['Tamar Weiss', 'Student, 22'], topic: 'CV review in 20 minutes' },
+      { giver: ['Tamar Weiss', 'Student, 22'], receiver: ['Ruth Amir', 'CEO'], topic: 'Using AI tools daily' },
+      { giver: ['Oren Levin', 'Principal Engineer'], receiver: ['Itai Segev', 'Junior Developer'], topic: 'Mock technical interview' },
+      { giver: ['Maya Golan', 'HR Director'], receiver: ['Anonymous 🎭', 'Identity protected'], topic: 'Negotiating a first offer' }
+    ];
+    let exchangeIndex = 0;
+
+    function renderExchange(i) {
+      const ex = EXCHANGES[i];
+      document.getElementById('exGiverAvatar').innerText = initialsOf(ex.giver[0]);
+      document.getElementById('exGiverName').innerText = ex.giver[0];
+      document.getElementById('exGiverRole').innerText = ex.giver[1];
+      document.getElementById('exReceiverAvatar').innerText = ex.receiver[0].startsWith('Anonymous') ? '🎭' : initialsOf(ex.receiver[0]);
+      document.getElementById('exReceiverName').innerText = ex.receiver[0];
+      document.getElementById('exReceiverRole').innerText = ex.receiver[1];
+      document.getElementById('exTopic').innerText = ex.topic;
+      document.getElementById('exchangeDots').innerHTML = EXCHANGES
+        .map((_, j) => `<button class="exchange-dot ${j === i ? 'active' : ''}" onclick="goToExchange(${j})" aria-label="Example ${j + 1}"></button>`)
+        .join('');
+    }
+
+    function goToExchange(i) {
+      const stage = document.getElementById('exchangeStage');
+      stage.classList.add('swapping');
+      setTimeout(() => {
+        exchangeIndex = i;
+        renderExchange(i);
+        stage.classList.remove('swapping');
+      }, 350);
+    }
+
+    renderExchange(0);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => goToExchange((exchangeIndex + 1) % EXCHANGES.length), 4200);
+    }
+
+    // Realistic Sky: procedural cumulus (domain-warped noise) lit from the sun, two depth layers.
+    // Scrolling glides the clouds up and sideways with easing; a very slow wind keeps them alive.
+    (function realisticSky() {
+      const canvas = document.getElementById('skyCanvas');
+      const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+      if (!gl) return;
+
+      const vertex = 'attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }';
+      const fragment = `
+        #ifdef GL_FRAGMENT_PRECISION_HIGH
+        precision highp float;
+        #else
+        precision mediump float;
+        #endif
+        uniform vec2 uRes;
+        uniform float uTime;
+        uniform float uScroll;
+
+        float hash(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+                     mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+        }
+
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float a = 0.5;
+          mat2 r = mat2(1.6, 1.2, -1.2, 1.6);
+          for (int i = 0; i < 6; i++) {
+            v += a * noise(p);
+            p = r * p;
+            a *= 0.5;
+          }
+          return v;
+        }
+
+        // Raw cloud thickness; the visible edge is a threshold on it
+        float cloudField(vec2 p) {
+          vec2 q = vec2(fbm(p), fbm(p + vec2(5.2, 1.3)));
+          return fbm(p + 0.5 * q);
+        }
+
+        void main() {
+          vec2 uv = gl_FragCoord.xy / uRes;
+          float aspect = uRes.x / uRes.y;
+
+          // Sky: deep blue overhead, pale haze toward the bottom, warm glow from the sun top right
+          vec3 zenith = vec3(0.13, 0.40, 0.82);
+          vec3 horizon = vec3(0.70, 0.85, 0.97);
+          vec3 col = mix(horizon, zenith, pow(uv.y, 0.75));
+          float sun = length((uv - vec2(0.88, 1.08)) * vec2(aspect, 1.0));
+          col += vec3(1.0, 0.96, 0.88) * (0.30 * exp(-sun * 2.6) + 0.18 * exp(-sun * 10.0));
+
+          vec2 toSun = normalize(vec2(0.55, 0.85)) * 0.055;
+
+          for (int L = 0; L < 2; L++) {
+            float fl = float(L);
+            float scale = mix(3.2, 1.9, fl);       // far layer has smaller clouds
+            float depth = mix(0.45, 1.0, fl);       // and moves slower
+            vec2 p = vec2(uv.x * aspect, uv.y) * scale + vec2(fl * 17.0, fl * 9.0);
+            p += vec2(uTime * 0.0045 * depth + uScroll * 0.00022 * depth, -uScroll * 0.00075 * depth);
+
+            float cover = mix(0.53, 0.505, fl);
+            float raw = cloudField(p);
+            float d = smoothstep(cover, cover + 0.15, raw);
+            if (d < 0.002) continue;
+
+            // Light: where the cloud thins toward the sun it is lit, where it thickens it is in shadow
+            float rawSun = cloudField(p + toSun);
+            float lit = clamp(0.78 + (raw - rawSun) * 6.0 - (raw - cover) * 0.9, 0.0, 1.0);
+
+            vec3 shadowCol = mix(vec3(0.66, 0.73, 0.84), vec3(0.74, 0.80, 0.89), fl);
+            vec3 brightCol = vec3(1.0, 0.995, 0.985);
+            vec3 cloud = mix(shadowCol, brightCol, lit);
+            cloud += vec3(0.10, 0.09, 0.07) * (1.0 - d) * lit;   // silver lining on thin edges
+            cloud = mix(cloud, horizon, 0.18 * (1.0 - fl) * (1.0 - uv.y)); // far clouds sit in the haze
+
+            col = mix(col, cloud, d * mix(0.82, 0.97, fl));
+          }
+
+          gl_FragColor = vec4(col, 1.0);
+        }`;
+
+      function compile(type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+      }
+
+      const vs = compile(gl.VERTEX_SHADER, vertex);
+      const fs = compile(gl.FRAGMENT_SHADER, fragment);
+      if (!vs || !fs) return;
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'a');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      const uRes = gl.getUniformLocation(prog, 'uRes');
+      const uTime = gl.getUniformLocation(prog, 'uTime');
+      const uScroll = gl.getUniformLocation(prog, 'uScroll');
+
+      // Render below screen resolution: clouds are soft by nature, and it keeps scrolling smooth
+      function resize() {
+        const scale = Math.min(window.devicePixelRatio || 1, 2) * 0.6;
+        canvas.width = Math.round(window.innerWidth * scale);
+        canvas.height = Math.round(window.innerHeight * scale);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+      }
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let shownScroll = window.scrollY;
+      const start = performance.now();
+
+      function draw() {
+        gl.uniform1f(uTime, reduceMotion ? 0 : (performance.now() - start) / 1000);
+        gl.uniform1f(uScroll, reduceMotion ? 0 : shownScroll);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+
+      function frame() {
+        shownScroll += (window.scrollY - shownScroll) * 0.08;
+        draw();
+        requestAnimationFrame(frame);
+      }
+
+      resize();
+      window.addEventListener('resize', () => { resize(); draw(); });
+      if (reduceMotion) draw();
+      else requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
