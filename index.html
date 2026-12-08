@@ -3,367 +3,408 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Wall: student, intern and junior jobs in Israel, straight from companies' own careers pages. No sign-up, no agencies, updated every few hours.">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Wall: student, intern and junior jobs in Israel, straight from companies' own careers pages.">
+  <meta name="theme-color" content="#05060F">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Wall">
   <title>Wall | Student and junior jobs in Israel</title>
+  <script>
+    // Set the language before first paint so Hebrew visitors never see a flash of English layout.
+    try { if (localStorage.getItem('wall.lang') === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; } } catch (e) {}
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.16"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/app.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css?v=23">
 </head>
 <body class="min-h-screen pb-20 md:pb-0">
 
   <!-- Header -->
   <header class="site-header">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-6">
-      <a href="#home" onclick="showView('home'); return false;" class="brand" aria-label="Wall, home">
+      <a href="#home" onclick="showView('home'); return false;" class="brand" aria-label="Wall, home" data-i18n-aria>
         <svg class="brand-mark" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true">
-          <rect width="100" height="100" rx="22" fill="#111111"/>
-          <g fill="#FBF6EE"><rect x="16" y="64" width="21" height="13" rx="3"/><rect x="40" y="64" width="21" height="13" rx="3"/><rect x="64" y="64" width="21" height="13" rx="3"/><rect x="40" y="47" width="21" height="13" rx="3"/><rect x="64" y="47" width="21" height="13" rx="3"/></g>
-          <rect class="brand-brick" x="64" y="26" width="21" height="17" rx="3" fill="#EA580C"/>
+          <defs>
+            <linearGradient id="wallTile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E2352"/><stop offset="1" stop-color="#0B0D1F"/></linearGradient>
+            <linearGradient id="wallBrick" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+          </defs>
+          <rect width="100" height="100" rx="22" fill="url(#wallTile)" stroke="rgba(167,139,250,.35)" stroke-width="2"/>
+          <g fill="#E6E8F2"><rect x="16" y="64" width="21" height="13" rx="3"/><rect x="40" y="64" width="21" height="13" rx="3"/><rect x="64" y="64" width="21" height="13" rx="3"/><rect x="40" y="47" width="21" height="13" rx="3"/><rect x="64" y="47" width="21" height="13" rx="3"/></g>
+          <rect class="brand-brick" x="64" y="26" width="21" height="17" rx="3" fill="url(#wallBrick)"/>
         </svg>
-        <span class="brand-word">wall<span class="brand-dot">.</span></span>
+        <span class="brand-word" dir="ltr">wall<span class="brand-dot">.</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 flex-1" aria-label="Main">
-        <button data-tab="jobs" onclick="showView('jobs')" class="main-tab">Jobs</button>
-        <button data-tab="companies" onclick="showView('companies')" class="main-tab">Companies</button>
-        <button data-tab="mine" onclick="showView('mine')" class="main-tab">My jobs<i class="tab-badge" data-badge hidden></i></button>
+      <nav class="hidden md:flex items-center gap-7 flex-1" aria-label="Main" data-i18n-aria>
+        <button data-tab="jobs" onclick="showView('jobs')" class="main-tab" data-i18n>Jobs</button>
+        <button data-tab="companies" onclick="showView('companies')" class="main-tab" data-i18n>Companies</button>
+        <button data-tab="people" onclick="showView('people')" class="main-tab" data-i18n>People</button>
+        <button data-tab="chat" onclick="showView('chat')" class="main-tab" data-i18n>Chat</button>
+        <button data-tab="mine" onclick="showView('mine')" class="main-tab"><span data-i18n>My jobs</span><i class="tab-badge" data-badge hidden></i></button>
       </nav>
 
-      <button onclick="scrollToSection('app')" class="btn btn-secondary text-[13px] py-2">Get the app</button>
+      <div class="flex items-center gap-3">
+        <button data-tab="employers" onclick="showView('employers')" class="main-tab hidden lg:inline-block" data-i18n>For employers</button>
+        <button id="langToggle" onclick="toggleLang()" class="lang-btn" aria-label="Switch language" data-i18n-aria>עב</button>
+        <button id="accountBtn" class="account-btn" aria-label="Sign in"><span class="account-label" data-i18n>Sign in</span></button>
+      </div>
     </div>
   </header>
 
   <!-- Mobile bottom tab bar -->
-  <nav class="bottom-tabs md:hidden" aria-label="Main">
+  <nav class="bottom-tabs md:hidden" aria-label="Main" data-i18n-aria>
     <button data-tab="home" onclick="showView('home')">
       <svg viewBox="0 0 100 100" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="10" y="64" width="24" height="15" rx="3"/><rect x="38" y="64" width="24" height="15" rx="3"/><rect x="66" y="64" width="24" height="15" rx="3"/><rect x="38" y="45" width="24" height="15" rx="3"/><rect x="66" y="45" width="24" height="15" rx="3"/><rect x="66" y="22" width="24" height="19" rx="3"/></svg>
-      Home
+      <span data-i18n>Home</span>
     </button>
     <button data-tab="jobs" onclick="showView('jobs')">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>
-      Jobs
-    </button>
-    <button data-tab="companies" onclick="showView('companies')">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4"/></svg>
-      Companies
+      <span data-i18n>Jobs</span>
     </button>
     <button data-tab="mine" onclick="showView('mine')">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.7 5 7 5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.3 0 5.4 3.3 4 6.4-2 4.2-9 8.6-9 8.6z"/></svg>
-      My jobs<i class="tab-badge" data-badge hidden></i>
+      <span data-i18n>My jobs</span><i class="tab-badge" data-badge hidden></i>
+    </button>
+    <button data-tab="people" onclick="showView('people')">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg>
+      <span data-i18n>People</span>
+    </button>
+    <button data-tab="chat" onclick="showView('chat')">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+      <span data-i18n>Chat</span>
+    </button>
+    <button data-tab="profile" onclick="showView('profile')">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+      <span data-i18n>Me</span>
     </button>
   </nav>
 
   <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 inset-x-4 md:inset-x-auto md:end-6 z-50 bg-[#111111] text-white px-4 py-3 rounded-lg shadow-lg text-sm flex items-center justify-between gap-4" role="status">
+  <div id="toast" class="hidden toast" role="status">
     <span id="toastText"></span>
-    <button onclick="hideToast()" class="text-[#D8CCB8] hover:text-white font-bold">Close</button>
+    <button onclick="hideToast()" class="text-subtle font-bold" data-i18n>Close</button>
   </div>
 
-
-  <!-- ===================== VIEW: HOME (landing) ===================== -->
+  <!-- ===================== HOME ===================== -->
   <main id="view-home" data-view="home" class="home">
-
-    <!-- 1. Hero: one big promise, one search, live tiles floating around it -->
     <section class="hero">
-      <div id="heroTiles" class="hero-tiles" aria-hidden="true"></div>
       <div class="hero-inner">
         <p id="welcomeBack" class="welcome-back" hidden></p>
-        <h1 class="display">Your first job,<br><span class="display-accent">straight from the source.</span></h1>
-        <p class="hero-sub">Student, intern and junior jobs from <b id="heroCompanies">dozens of</b> Israeli companies, read live from their own careers pages. No sign-up. No agencies. No sponsored posts.</p>
+        <h1 class="display"><span data-i18n>Your first job,</span><br><span class="display-accent" data-i18n>straight from the source.</span></h1>
+        <p class="hero-sub" data-i18n>Student, intern and junior jobs from Israeli companies, read live from their own careers pages.</p>
         <form class="hero-search" onsubmit="heroSearch(event)">
-          <label class="sr-only" for="heroInput">Search jobs</label>
-          <input id="heroInput" type="search" placeholder="Try: software student, QA, marketing, Elbit" autocomplete="off" enterkeyhint="search">
-          <button type="submit" class="btn btn-primary hero-go">Find jobs <span aria-hidden="true">→</span></button>
+          <label class="sr-only" for="heroInput" data-i18n>Search jobs</label>
+          <input id="heroInput" type="search" placeholder="Try: software student, QA, marketing, Elbit" data-i18n-ph autocomplete="off" enterkeyhint="search">
+          <button type="submit" class="btn btn-primary hero-go"><span data-i18n>Find jobs</span></button>
         </form>
-        <div id="heroRoles" class="hero-roles" aria-label="Popular roles"></div>
+        <div id="heroRoles" class="hero-roles"></div>
       </div>
     </section>
 
-    <!-- 2. Numbers band -->
-    <section class="band" aria-label="Wall in numbers">
+    <section class="band">
       <div id="bandStats" class="band-inner"></div>
     </section>
 
-    <!-- 3. Pick your path: role tiles -->
     <section class="home-section">
-      <div class="section-head">
-        <p class="kicker">Pick your path</p>
-        <h2 class="display-2">What do you want to do?</h2>
-      </div>
+      <h2 class="display-2 section-title" data-i18n>What's your profession?</h2>
       <div id="roleGrid" class="role-grid"></div>
     </section>
 
-    <!-- 4. Why Wall: alternating split rows -->
-    <section class="home-section why">
-      <div class="split">
-        <div class="split-text">
-          <p class="kicker">Straight from the source</p>
-          <h2 class="display-2">No middlemen.<br>No ghost jobs.</h2>
-          <p class="lead">Every job is read from the company's own careers site every few hours. When a company takes a job down, Wall shows it as closed. You always apply on the company's site.</p>
-        </div>
-        <div class="split-art">
-          <div class="mock-card">
-            <p class="mock-title">Junior QA Automation Engineer</p>
-            <p class="mock-meta">SuperCom · Tel Aviv · Posted 2 days ago</p>
-            <span class="mock-source">✓ Direct from comeet.com</span>
-          </div>
-          <div class="mock-card ghost">
-            <p class="mock-title">QA Engineer — "great opportunity!!"</p>
-            <p class="mock-meta">Confidential company · Reposted 31 times</p>
-            <span class="mock-stamp">Not on Wall</span>
-          </div>
-        </div>
-      </div>
+    <section class="home-section ad-section" data-ad-slot="home" hidden></section>
 
-      <div class="split reverse">
-        <div class="split-text">
-          <p class="kicker">Real entry level</p>
-          <h2 class="display-2">"Junior" that<br>actually means junior.</h2>
-          <p class="lead">Ads that ask a junior for three years of experience are filtered out. You see what matters to a student: no experience needed, part-time, flexible during exams, reservist-friendly.</p>
+    <section class="home-section">
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-icon" aria-hidden="true">✓</span>
+          <h3 data-i18n>Straight from the source</h3>
+          <p data-i18n>Every job comes from the company’s own careers site and is checked every few hours.</p>
         </div>
-        <div class="split-art">
-          <div class="mock-card">
-            <p class="mock-title">סטודנט/ית להנדסת תוכנה</p>
-            <div class="mock-chips"><span class="tag student">Student job</span><span class="tag good">No experience needed</span><span class="tag info">Flexible during exams</span><span class="tag info">Reservist-friendly</span></div>
-          </div>
-          <div class="mock-card ghost">
-            <p class="mock-title">Junior Developer</p>
-            <p class="mock-meta"><s>Requires 3+ years of experience</s></p>
-            <span class="mock-stamp">Filtered out</span>
-          </div>
+        <div class="why-card">
+          <span class="why-icon" aria-hidden="true">★</span>
+          <h3 data-i18n>Real entry level</h3>
+          <p data-i18n>“Junior” ads that ask for 3+ years of experience are filtered out.</p>
         </div>
-      </div>
-
-      <div class="split">
-        <div class="split-text">
-          <p class="kicker">Your search, organised</p>
-          <h2 class="display-2">Never lose track<br>of an application.</h2>
-          <p class="lead">Save jobs, mark what you applied to, and follow each one from "Applied" to "Got an offer". Wall reminds you to follow up after two weeks of silence. All in your browser, no account.</p>
-        </div>
-        <div class="split-art">
-          <div class="mock-tracker">
-            <div class="mock-row"><span>Student, Algorithms · Rafael</span><b class="st st-int">Interviewing</b></div>
-            <div class="mock-row"><span>Junior Data Analyst · DRS RADA</span><b class="st">Applied</b></div>
-            <div class="mock-row nudge"><span>No reply after 15 days? Send a short follow-up.</span></div>
-            <div class="mock-row"><span>Graduate QA Engineer · VAST Data</span><b class="st st-offer">Got an offer</b></div>
-          </div>
+        <div class="why-card">
+          <span class="why-icon" aria-hidden="true">♥</span>
+          <h3 data-i18n>Your search, organised</h3>
+          <p data-i18n>Save jobs, track applications and get reminded to follow up.</p>
         </div>
       </div>
     </section>
 
-    <!-- 5. Fresh on the wall: newest jobs strip -->
-    <section class="home-section fresh">
-      <div class="section-head row">
-        <div>
-          <p class="kicker">Fresh on the wall</p>
-          <h2 class="display-2">Just added</h2>
-        </div>
-        <button onclick="goJobs({ quick: ['fresh'] })" class="btn btn-secondary">See all new jobs</button>
+    <section class="home-section pb-16">
+      <div class="section-row">
+        <h2 class="display-2" data-i18n>Just added</h2>
+        <button onclick="goJobs({ quick: ['fresh'] })" class="btn btn-secondary btn-sm" data-i18n>See all</button>
       </div>
       <div id="freshStrip" class="fresh-strip"></div>
     </section>
-
-    <!-- 6. Industries mosaic -->
-    <section class="home-section">
-      <div class="section-head">
-        <p class="kicker">Every industry</p>
-        <h2 class="display-2">From startups to Rafael.</h2>
-      </div>
-      <div id="sectorMosaic" class="mosaic"></div>
-    </section>
-
-    <!-- 7. Final call to action -->
-    <section class="cta">
-      <div class="cta-inner">
-        <h2 class="display">So, where do<br>you start?</h2>
-        <form class="hero-search" onsubmit="heroSearch(event, 'ctaInput')">
-          <label class="sr-only" for="ctaInput">Search jobs</label>
-          <input id="ctaInput" type="search" placeholder="A role, a company, or just 'student'" autocomplete="off" enterkeyhint="search">
-          <button type="submit" class="btn btn-dark hero-go">Show me jobs <span aria-hidden="true">→</span></button>
-        </form>
-      </div>
-    </section>
   </main>
 
-  <!-- ===================== VIEW: JOBS ===================== -->
+  <!-- ===================== JOBS ===================== -->
   <main id="view-jobs" data-view="jobs" hidden>
-
-    <section class="border-b border-[#ECE3D4] bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-5 sm:pt-9 sm:pb-7">
-        <h1 class="display-3 mb-4">Jobs</h1>
-
-        <label class="search-box max-w-2xl mt-3 sm:mt-0" for="jobSearch">
+    <section class="page-head">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-5">
+        <h1 class="display-3 mb-4" data-i18n>Jobs</h1>
+        <label class="search-box max-w-2xl" for="jobSearch">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="jobSearch" type="search" placeholder="Role or company, e.g. QA, Elbit, סטודנט" oninput="onJobSearch(this.value)" autocomplete="off" enterkeyhint="search">
+          <input id="jobSearch" type="search" placeholder="Role or company, e.g. QA, Elbit, סטודנט" data-i18n-ph oninput="onJobSearch(this.value)" autocomplete="off" enterkeyhint="search">
         </label>
-
-        <ul id="trustStrip" class="trust-strip mt-4" aria-label="How Wall works">
-          <li>No sign-up</li>
-          <li>No agencies or sponsored posts</li>
-          <li>Every job links to the company's own site</li>
-          <li id="checkedAt" hidden></li>
-        </ul>
       </div>
     </section>
 
-    <section id="board" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 scroll-mt-16">
-      <!-- Quick filters: always visible, also on phones -->
-      <div class="flex flex-wrap items-center gap-2 mb-4">
-        <div id="levelFilter" class="seg" role="group" aria-label="Job type"></div>
-        <div id="quickFilters" class="flex flex-wrap gap-2" role="group" aria-label="Quick filters"></div>
+    <section id="board" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 scroll-mt-16">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <div id="levelFilter" class="seg" role="group" aria-label="Job type" data-i18n-aria></div>
+        <div id="quickFilters" class="flex flex-wrap gap-2" role="group"></div>
       </div>
-      <div id="roleChips" class="role-chips mb-4" role="group" aria-label="Role"></div>
+      <div id="roleChips" class="role-chips mb-5" role="group"></div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-[250px_1fr] gap-6 items-start">
-
-        <!-- More filters -->
+      <div class="grid grid-cols-1 lg:grid-cols-[230px_1fr] gap-6 items-start">
         <aside>
           <button id="filtersToggle" onclick="toggleFiltersPanel()" class="btn btn-secondary w-full lg:hidden mb-3" aria-expanded="false" aria-controls="filtersPanel">More filters</button>
           <div id="filtersPanel" class="panel p-5 hidden lg:block">
             <div class="filter-group">
-              <label class="label" for="regionFilter">Area</label>
+              <label class="label" for="regionFilter" data-i18n>Area</label>
               <select id="regionFilter" onchange="setRegion(this.value)" class="field">
-                <option value="">All of Israel</option>
-                <option value="center">Center (Tel Aviv area)</option>
-                <option value="north">North (Haifa area)</option>
-                <option value="south">South (Be'er Sheva area)</option>
-                <option value="jerusalem">Jerusalem area</option>
-                <option value="remote">Remote</option>
+                <option value="" data-i18n>All of Israel</option>
+                <option value="center" data-i18n>Center (Tel Aviv area)</option>
+                <option value="north" data-i18n>North (Haifa area)</option>
+                <option value="south" data-i18n>South (Be'er Sheva area)</option>
+                <option value="jerusalem" data-i18n>Jerusalem area</option>
+                <option value="remote" data-i18n>Remote</option>
+                <option value="other" data-i18n>Location not given</option>
               </select>
             </div>
-
             <div class="filter-group">
-              <span class="label">Industry</span>
+              <span class="label" data-i18n>Industry</span>
               <div id="sectorList" class="space-y-0.5"></div>
             </div>
-
-            <div class="filter-group">
-              <button onclick="saveAlert()" class="btn btn-secondary w-full">Save this search</button>
-              <button onclick="copySearchLink()" class="btn-ghost text-sm font-bold w-full mt-2">Copy link to this search</button>
-              <p class="text-xs muted mt-2 leading-relaxed">Saved searches live in this browser. Each visit shows how many new jobs match.</p>
+            <div class="filter-group flex flex-wrap gap-2">
+              <button onclick="saveAlert()" class="btn btn-secondary btn-sm" data-i18n>Save this search</button>
+              <button onclick="copySearchLink()" class="btn-ghost text-sm font-bold" data-i18n>Copy link</button>
             </div>
           </div>
+          <div class="ad-side hidden lg:block mt-4" data-ad-slot="jobs-side" hidden></div>
         </aside>
 
-        <!-- Results -->
         <div class="min-w-0">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <p id="resultCount" class="text-[15px] font-bold" aria-live="polite"></p>
-            <button id="clearAllBtn" onclick="clearAllFilters()" class="btn-ghost text-sm font-bold hidden">Clear filters</button>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+            <p><span id="resultCount" class="text-[15px] font-bold" aria-live="polite"></span> <span id="checkedAt" class="text-xs text-subtle ms-2"></span></p>
+            <button id="clearAllBtn" onclick="clearAllFilters()" class="btn-ghost text-sm font-bold hidden" data-i18n>Clear filters</button>
           </div>
           <div id="activeFilters" class="flex flex-wrap gap-2 mb-3"></div>
           <div id="jobList" class="panel"></div>
           <div class="text-center mt-5">
             <button id="moreJobsBtn" onclick="showMoreJobs()" class="btn btn-secondary hidden">Show more jobs</button>
           </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Install as an app -->
-    <section id="app" class="max-w-6xl mx-auto px-4 sm:px-6 pb-12 scroll-mt-16">
-      <div class="panel p-6 sm:p-8">
-        <h2 class="text-2xl font-bold mb-2">Wall on your phone</h2>
-        <p class="muted leading-relaxed mb-5 max-w-2xl">Install it in ten seconds, free and without an app store. Your jobs, saved searches and applications open from the home screen.</p>
-
-        <p id="installedNote" class="hidden font-bold text-[#C2410C] mb-5">You're already using the Wall app.</p>
-        <button id="installBtn" onclick="installApp()" class="hidden btn btn-primary mb-5">Install Wall</button>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl">
-          <div id="iosCard" class="install-card">
-            <p class="font-bold mb-2">iPhone, in Safari</p>
-            <ol class="text-sm muted space-y-1 list-decimal ps-5 leading-relaxed">
-              <li>Open Wall in Safari</li>
-              <li>Tap the Share button</li>
-              <li>Choose "Add to Home Screen", then "Add"</li>
-            </ol>
-          </div>
-          <div id="androidCard" class="install-card">
-            <p class="font-bold mb-2">Android, in Chrome</p>
-            <ol class="text-sm muted space-y-1 list-decimal ps-5 leading-relaxed">
-              <li>Open Wall in Chrome</li>
-              <li>Tap the menu in the top corner</li>
-              <li>Choose "Install app" or "Add to Home screen"</li>
-            </ol>
-          </div>
+          <div class="mt-6 lg:hidden" data-ad-slot="jobs-bottom" hidden></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ===================== VIEW: COMPANIES ===================== -->
+  <!-- ===================== COMPANIES ===================== -->
   <main id="view-companies" data-view="companies" hidden>
-    <section class="border-b border-[#ECE3D4] bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-7">
-        <h1 class="text-[28px] sm:text-4xl font-bold tracking-tight mb-2">Companies</h1>
-        <p class="muted leading-relaxed mb-6 max-w-2xl">Tap a company to see its open jobs. "Auto-updated" companies are read straight from their careers site every few hours; the rest link to their careers page.</p>
+    <section class="page-head">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-5">
+        <h1 class="display-3 mb-2" data-i18n>Companies</h1>
+        <p class="muted mb-4" data-i18n>Tap a company to see its jobs.</p>
         <label class="search-box max-w-md" for="companySearch">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="companySearch" type="search" placeholder="Search companies" oninput="renderCompanies()" autocomplete="off">
+          <input id="companySearch" type="search" placeholder="Search companies" data-i18n-ph oninput="renderCompanies()" autocomplete="off">
         </label>
       </div>
     </section>
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-7">
       <div id="companyList" class="space-y-8"></div>
     </section>
   </main>
 
-  <!-- ===================== VIEW: MY JOBS ===================== -->
-  <main id="view-mine" data-view="mine" hidden>
-    <section class="border-b border-[#ECE3D4] bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-7">
-        <h1 class="text-[28px] sm:text-4xl font-bold tracking-tight mb-2">My jobs</h1>
-        <p class="muted leading-relaxed max-w-2xl">Saved jobs, applications and saved searches. Everything stays in this browser: no account, no emails.</p>
-        <div id="mineStats" class="grid grid-cols-3 gap-3 mt-6 max-w-lg"></div>
+  <!-- ===================== PEOPLE ===================== -->
+  <main id="view-people" data-view="people" hidden>
+    <section class="page-head">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-5">
+        <h1 class="display-3 mb-2" data-i18n>People</h1>
+        <p class="muted mb-4" data-i18n>Find classmates and people in your field.</p>
+        <div class="flex flex-wrap gap-2">
+          <label class="search-box flex-1 min-w-[220px]" for="peopleSearch">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="peopleSearch" type="search" placeholder="Name, headline or city" data-i18n-ph oninput="onPeopleSearch()" autocomplete="off">
+          </label>
+          <select id="peopleRole" class="field w-auto" onchange="renderPeople()" aria-label="Profession" data-i18n-aria><option value="" data-i18n>All professions</option></select>
+          <select id="peopleRegion" class="field w-auto" onchange="renderPeople()" aria-label="Area" data-i18n-aria>
+            <option value="" data-i18n>All areas</option><option value="center" data-i18n>Center</option><option value="north" data-i18n>North</option><option value="south" data-i18n>South</option><option value="jerusalem" data-i18n>Jerusalem</option><option value="remote" data-i18n>Remote</option>
+          </select>
+        </div>
       </div>
     </section>
+    <div id="peopleList" class="max-w-6xl mx-auto px-4 sm:px-6 py-6"></div>
+  </main>
 
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <div class="panel p-5 sm:p-6">
-        <h2 class="text-lg font-bold mb-1">Applications</h2>
-        <p class="text-sm muted mb-4">Mark a job "Applied" and track where each application stands.</p>
+  <!-- ===================== ONE PERSON ===================== -->
+  <main id="view-person" data-view="person" hidden>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6">
+      <button class="btn-ghost text-sm font-bold mb-4" onclick="showView('people')" data-i18n>← All people</button>
+      <div id="personBody" class="space-y-5"></div>
+    </div>
+  </main>
+
+  <!-- ===================== CHAT ===================== -->
+  <main id="view-chat" data-view="chat" hidden>
+    <section class="page-head">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-5">
+        <h1 class="display-3 mb-2" data-i18n>Chat</h1>
+        <p class="muted" data-i18n>Talk it through: a room for every profession, plus private messages.</p>
+      </div>
+    </section>
+    <div id="chatBody" class="max-w-6xl mx-auto px-4 sm:px-6 py-6"></div>
+  </main>
+
+  <!-- ===================== MY PROFILE ===================== -->
+  <main id="view-profile" data-view="profile" hidden>
+    <section class="page-head">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-7 pb-5">
+        <h1 class="display-3 mb-2" data-i18n>My profile</h1>
+        <p class="muted" data-i18n>Who you are and what you do. We use your profession and area to show jobs that fit you.</p>
+      </div>
+    </section>
+    <div id="profileBody" class="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-5"></div>
+  </main>
+
+  <!-- ===================== MY JOBS ===================== -->
+  <main id="view-mine" data-view="mine" hidden>
+    <section class="page-head">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-5">
+        <h1 class="display-3 mb-4" data-i18n>My jobs</h1>
+        <div id="mineStats" class="grid grid-cols-3 gap-3 max-w-lg"></div>
+      </div>
+    </section>
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-7 space-y-6">
+      <div>
+        <h2 class="text-lg font-bold mb-3" data-i18n>Applications</h2>
         <div id="appliedList" class="space-y-2"></div>
       </div>
-
       <div>
-        <h2 class="text-lg font-bold mb-3">Saved jobs</h2>
+        <h2 class="text-lg font-bold mb-3" data-i18n>Saved jobs</h2>
         <div id="savedList" class="panel"></div>
       </div>
-
-      <div class="panel p-5 sm:p-6">
-        <h2 class="text-lg font-bold mb-1">Saved searches</h2>
-        <p class="text-sm muted mb-4">Pick filters on the Jobs tab and tap "Save this search".</p>
+      <div>
+        <h2 class="text-lg font-bold mb-3" data-i18n>Saved searches</h2>
         <div id="alertList" class="space-y-2"></div>
       </div>
-
-      <div class="panel p-5 sm:p-6">
-        <h2 class="text-lg font-bold mb-1">Move to another device</h2>
-        <p class="text-sm muted mb-4">Download your saved jobs, applications and searches as a file, then load it in another browser.</p>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="exportMyData()" class="btn btn-secondary">Download my data</button>
-          <label class="btn btn-secondary cursor-pointer">Load a file<input type="file" accept="application/json" class="sr-only" onchange="importMyData(this.files[0]); this.value=''"></label>
-        </div>
+      <div class="flex flex-wrap items-center gap-2 pt-2">
+        <span class="text-sm muted me-2" data-i18n>Move to another device</span>
+        <button onclick="exportMyData()" class="btn btn-secondary btn-sm" data-i18n>Download my data</button>
+        <label class="btn btn-secondary btn-sm cursor-pointer"><span data-i18n>Load a file</span><input type="file" accept="application/json" class="sr-only" onchange="importMyData(this.files[0]); this.value=''"></label>
       </div>
     </section>
   </main>
 
-  <footer class="hidden md:block border-t border-[#ECE3D4] bg-white">
-    <div class="max-w-6xl mx-auto px-6 py-6 text-sm muted flex justify-between gap-6">
-      <span class="font-bold text-[#111111]">Wall</span>
-      <span>Jobs are read from companies' official careers sites. You always apply on the company's own site.</span>
+  <!-- ===================== FOR EMPLOYERS ===================== -->
+  <main id="view-employers" data-view="employers" class="home" hidden>
+    <section class="emp-hero">
+      <div class="emp-hero-inner">
+        <h1 class="display"><span data-i18n>Hire students and juniors</span><br><span class="display-accent" data-i18n>who actually fit.</span></h1>
+        <p class="hero-sub" data-i18n>Wall shows only student, intern and junior roles, read straight from your careers site. Every applicant goes to you.</p>
+        <button onclick="contactEmployer('Founding employer')" class="btn btn-primary hero-go" data-i18n>Become a founding employer</button>
+        <p class="text-sm muted mt-4" data-contact-note hidden data-i18n>Contact details are coming soon.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div id="employerStats" class="band-inner"></div>
+    </section>
+
+    <section class="home-section">
+      <div class="why-grid">
+        <div class="why-card"><span class="why-icon" aria-hidden="true">1</span><h3 data-i18n>Free: we read your careers feed</h3><p data-i18n>Greenhouse, Lever, Ashby, SmartRecruiters, Comeet or a public careers page. Updated every 3 hours.</p></div>
+        <div class="why-card"><span class="why-icon" aria-hidden="true">2</span><h3 data-i18n>Only the right roles</h3><p data-i18n>Student, intern and junior roles, without “junior” ads that ask for 3+ years of experience.</p></div>
+        <div class="why-card"><span class="why-icon" aria-hidden="true">3</span><h3 data-i18n>Applicants go to you</h3><p data-i18n>Every Apply button opens your careers page. You keep your process and your data.</p></div>
+      </div>
+      <p class="muted mt-6"><button onclick="contactEmployer('Add our jobs')" class="btn-ghost font-bold" data-i18n>Not listed yet? Send us your careers page link</button></p>
+    </section>
+
+    <section class="home-section">
+      <div class="panel p-7 sm:p-10 emp-offer">
+        <h2 class="display-2 mb-3" data-i18n>Founding employers</h2>
+        <p class="lead" data-i18n>A company page, a verified badge and a monthly report of views and Apply clicks. Jobs are always sorted by date, never by who paid.</p>
+        <button onclick="contactEmployer('Founding employer')" class="btn btn-primary mt-6" data-i18n>Talk to us</button>
+      </div>
+    </section>
+
+    <section class="home-section pb-16">
+      <h2 class="display-2 section-title" data-i18n>Questions</h2>
+      <div class="faq">
+        <details data-community-only><summary data-i18n>Can we see students' profiles and CVs?</summary><p data-i18n>Yes. Sign in to browse People, open CVs and message students, unless a student hid their profile.</p></details>
+        <details><summary data-i18n>Do you sell promoted jobs?</summary><p data-i18n>No. Jobs are sorted by date for everyone.</p></details>
+        <details><summary data-i18n>Do you track students?</summary><p data-i18n>No. Browsing needs no account or cookies; we count visits and Apply clicks anonymously.</p></details>
+        <details><summary data-i18n>Can you remove our jobs?</summary><p data-i18n>Yes. Ask us and we'll stop reading your feed.</p></details>
+      </div>
+      <span id="employerRoles" hidden></span>
+    </section>
+  </main>
+
+  <!-- Sign in -->
+  <dialog id="signInDialog" class="dialog" aria-labelledby="signInTitle">
+    <form method="dialog" class="dialog-close"><button aria-label="Close" data-i18n-aria>✕</button></form>
+    <h2 id="signInTitle" class="display-3 mb-2" data-i18n>Join Wall</h2>
+    <p class="muted mb-5" data-i18n>Create your profile, upload your CV, and chat with students and recruiters.</p>
+    <label class="check-row mb-5 items-start"><input type="checkbox" id="consentBox" class="mt-1"> <span class="text-sm" data-i18n>I agree that my profile and CV will be visible to signed-in members and recruiters. I can hide them or delete my account at any time.</span></label>
+    <button type="button" class="btn btn-secondary w-full mb-3" onclick="signInWithGoogle()" data-i18n>Continue with Google</button>
+    <form onsubmit="signInWithEmail(event)" class="flex gap-2">
+      <input id="signInEmail" type="email" class="field" placeholder="you@example.com" autocomplete="email" required dir="ltr">
+      <button class="btn btn-primary whitespace-nowrap" data-i18n>Email me a link</button>
+    </form>
+    <p id="signInStatus" class="text-sm text-accent mt-3"></p>
+  </dialog>
+
+  <!-- Profile preview (how others will see it) -->
+  <dialog id="previewDialog" class="dialog dialog-wide" aria-label="Preview">
+    <form method="dialog" class="dialog-close"><button aria-label="Close" data-i18n-aria>✕</button></form>
+    <div id="profilePreview" class="space-y-4"></div>
+  </dialog>
+
+  <!-- Install as an app -->
+  <dialog id="installDialog" class="dialog" aria-labelledby="installTitle">
+    <form method="dialog" class="dialog-close"><button aria-label="Close" data-i18n-aria>✕</button></form>
+    <h2 id="installTitle" class="display-3 mb-4" data-i18n>Wall on your phone</h2>
+    <p id="installedNote" class="hidden font-bold text-accent mb-4"></p>
+    <button id="installBtn" onclick="installApp()" class="hidden btn btn-primary mb-4" data-i18n>Install Wall</button>
+    <p id="iosCard" class="install-card text-sm mb-2" data-i18n>iPhone: open Wall in Safari, tap Share, then “Add to Home Screen”.</p>
+    <p id="androidCard" class="install-card text-sm" data-i18n>Android: open Wall in Chrome, tap the menu, then “Install app”.</p>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 text-sm muted flex flex-wrap justify-between gap-x-8 gap-y-3">
+      <nav class="flex flex-wrap gap-x-5 gap-y-2">
+        <button onclick="showView('companies')" class="hover:underline" data-i18n>Companies</button>
+        <button onclick="showView('employers')" class="hover:underline" data-i18n>For employers</button>
+        <button onclick="document.getElementById('installDialog').showModal()" class="hover:underline" data-i18n>Install the app</button>
+        <button onclick="toggleLang()" class="hover:underline">English / עברית</button>
+      </nav>
+      <span data-i18n>Jobs come from companies’ official careers sites. You always apply on the company’s site.</span>
     </div>
   </footer>
 
-  <script src="js/app.js"></script>
-  <script src="js/jobs.js"></script>
+  <script src="js/space.js?v=23"></script>
+  <script src="js/i18n.js?v=23"></script>
+  <script src="js/config.js?v=23"></script>
+  <script src="js/analytics.js?v=23"></script>
+  <script>
+    // The accounts library loads only when accounts are configured in js/config.js.
+    if (window.WALL_CONFIG && WALL_CONFIG.supabaseUrl && WALL_CONFIG.supabaseAnonKey) {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');
+    }
+  </script>
+  <script src="js/app.js?v=23"></script>
+  <script src="js/social.js?v=23"></script>
+  <script src="js/ads.js?v=23"></script>
+  <script src="js/suggest.js?v=23"></script>
+  <script src="js/jobs.js?v=23"></script>
 </body>
 </html>

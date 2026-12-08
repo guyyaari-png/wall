@@ -6,7 +6,7 @@ const PAGE_SIZE = 25;
 const FRESH_DAYS = 7;
 const STALE_DAYS = 60;
 const FOLLOW_UP_DAYS = 14;
-const VIEWS = ['home', 'jobs', 'companies', 'mine'];
+const VIEWS = ['home', 'jobs', 'companies', 'mine', 'employers', 'profile', 'people', 'person', 'chat'];
 
 const LEVELS = { student: 'Student job', intern: 'Internship', junior: 'Junior' };
 const LEVEL_SHORT = { student: 'Student', intern: 'Intern', junior: 'Junior' };
@@ -24,9 +24,11 @@ const TAGS = {
 };
 
 const QUICK = {
+  foryou: { label: 'Jobs for you', test: j => matchesMe(j) },
   noexp: { label: 'No experience needed', test: j => noExperience(j) },
-  parttime: { label: 'Part-time', test: j => j.level === 'student' || hasTag(j, 'part_time') },
-  fresh: { label: 'Posted this week', test: j => isFresh(j) },
+  parttime: { label: 'Part-time', test: j => hasTag(j, 'part_time') },
+  // "New": counts the company's posting date when there is one, otherwise when Wall found the job.
+  fresh: { label: 'New this week', test: j => isFresh(j) },
   saved: { label: 'Saved', test: j => Boolean(saved[j.id]) }
 };
 
@@ -36,7 +38,8 @@ const ICON_CHECK = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" 
 const ICON_EXTERNAL = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 const ICON_X = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
-const board = { jobs: [], byId: new Map(), closed: new Map(), companies: {}, companyList: [], sectors: [], roles: [], metaCompanies: {}, updatedAt: null, loaded: false, failed: false };
+const board = { jobs: [], byId: new Map(), closed: new Map(), companies: {}, companyList: [], sectors: [], roles: [], metaCompanies: {}, updatedAt: null, loaded: false, failed: false,
+  schools: [], skills: [], service: [], logos: { companies: {}, schools: {} } };
 const EMPTY_FILTERS = { q: '', role: '', sector: '', level: '', region: '', company: '', quick: [] };
 const filters = { ...EMPTY_FILTERS, quick: [] };
 let shownJobs = PAGE_SIZE;
@@ -50,7 +53,10 @@ const previousVisit = Date.parse(store('lastVisit', '')) || 0;
 // ---------- Views (tabs) ----------
 function showView(name, opts = {}) {
   if (!VIEWS.includes(name)) name = 'jobs';
-  document.querySelectorAll('[data-view]').forEach(v => { v.hidden = v.dataset.view !== name; });
+  // Each page has its own accent colour; every button on it uses that one colour.
+  document.body.dataset.page = name;
+  window.dispatchEvent(new Event('wall:navigate'));
+  document.querySelectorAll('main[data-view]').forEach(v => { v.hidden = v.dataset.view !== name; });
   document.querySelectorAll('[data-tab]').forEach(b => {
     const on = b.dataset.tab === name;
     b.classList.toggle('active', on);
@@ -60,6 +66,12 @@ function showView(name, opts = {}) {
   if (location.hash.slice(1) !== name) history.replaceState(null, '', location.search + '#' + name);
   if (name === 'mine') renderMine();
   if (name === 'home') renderHome();
+  if (name === 'employers') renderEmployers();
+  if (name === 'profile') renderProfileView();
+  if (name === 'people') renderPeople();
+  if (name === 'chat') renderChat();
+  if (name !== 'chat' && typeof leaveChannel === 'function' && COMMUNITY.enabled) leaveChannel();
+  if (typeof analytics !== 'undefined') analytics.pageview();
   if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -96,9 +108,9 @@ async function copySearchLink() {
   const url = location.origin + searchUrl() + '#jobs';
   try {
     await navigator.clipboard.writeText(url);
-    showToast('Link copied. Anyone with it sees this search.');
+    showToast(t('Link copied'));
   } catch (err) {
-    window.prompt('Copy this link:', url);
+    window.prompt(t('Copy this link:'), url);
   }
 }
 
@@ -118,10 +130,14 @@ function asList(value, key) {
 
 async function loadBoard() {
   renderJobList();
-  const [jobs, companies, sectors, meta, closed, roles] = await Promise.allSettled(
-    ['jobs.json', 'companies.json', 'sectors.json', 'meta.json', 'closed.json', 'roles.json'].map(fetchJson)
+  const [jobs, companies, sectors, meta, closed, roles, schools, skills, service, logos] = await Promise.allSettled(
+    ['jobs.json', 'companies.json', 'sectors.json', 'meta.json', 'closed.json', 'roles.json', 'schools.json', 'skills.json', 'service.json', 'logos.json'].map(fetchJson)
   );
   if (roles.status === 'fulfilled') board.roles = asList(roles.value, 'roles');
+  if (schools.status === 'fulfilled') board.schools = asList(schools.value, 'schools');
+  if (skills.status === 'fulfilled') board.skills = asList(skills.value, 'skills');
+  if (service.status === 'fulfilled') board.service = asList(service.value, 'service');
+  if (logos.status === 'fulfilled') board.logos = { companies: {}, schools: {}, ...logos.value };
 
   if (companies.status === 'fulfilled') {
     board.companyList = asList(companies.value, 'companies');
@@ -148,6 +164,12 @@ async function loadBoard() {
   renderCompanies();
   renderMine();
   renderHome();
+  renderEmployers();
+  renderAds();
+  if (typeof startSuggest === 'function') startSuggest();
+  // The profession list comes from roles.json: refresh the profile form once it has loaded.
+  const profSelect = document.querySelector('#profileForm select[name="profession"]');
+  if (!profSelect || profSelect.options.length <= 1) renderProfileView();
   // Remember this visit, so next time "New" means new since now.
   persist('lastVisit', new Date().toISOString());
 }
@@ -174,7 +196,7 @@ function companyOf(job) {
 }
 
 function companyName(c) {
-  return c.name_en || c.name_he || c.id || '';
+  return LANG === 'he' ? (c.name_he || c.name_en || c.id || '') : (c.name_en || c.name_he || c.id || '');
 }
 
 function sectorOf(job) {
@@ -183,13 +205,33 @@ function sectorOf(job) {
 
 function sectorName(id) {
   const s = board.sectors.find(x => x.id === id) || {};
-  return s.name_en || s.name || s.name_he || id || 'Other';
+  return (LANG === 'he' ? s.name_he : s.name_en) || s.name_en || s.name || id || t('Other');
 }
 
 function roleName(id) {
   const r = board.roles.find(x => x.id === id) || {};
-  return r.name_en || id || 'Other';
+  return (LANG === 'he' ? r.name_he : r.name_en) || r.name_en || t('Other');
 }
+
+// Company / school logo from our own logos/ folder (see pipeline/tools/fetch-logos.js),
+// or the first letter of the name when there is none.
+function logoHtml(kind, id, name, size = 44) {
+  const path = id && board.logos[kind] && board.logos[kind][id];
+  const style = `width:${size}px;height:${size}px`;
+  return path && /^logos\/[\w.-]+$/.test(path)
+    ? `<span class="company-badge logo" style="${style}" aria-hidden="true"><img src="${escapeHtml(path)}" alt="" loading="lazy" data-letter="${escapeHtml(String(name || '?').trim().charAt(0).toUpperCase())}"></span>`
+    : `<span class="company-badge" style="${style};font-size:${Math.round(size / 2.6)}px" aria-hidden="true">${escapeHtml(String(name || '?').trim().charAt(0).toUpperCase())}</span>`;
+}
+
+// A logo that fails to load turns back into the letter badge (no inline handlers).
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (img && img.tagName === 'IMG' && img.dataset.letter != null && img.parentNode) {
+    const box = img.parentNode;
+    box.classList.remove('logo');
+    box.textContent = img.dataset.letter;
+  }
+}, true);
 
 function sourceTypeOf(c) {
   return c.source_type || (c.source && c.source.type) || (board.metaCompanies[c.id] || {}).source_type || 'link';
@@ -222,10 +264,11 @@ function isStale(job) {
   return Boolean(posted && Date.now() - posted > STALE_DAYS * 864e5);
 }
 
-const relTime = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
-
 function timeAgo(ms) {
   if (!ms) return '';
+  const rel = new Intl.RelativeTimeFormat(LANG, { numeric: 'auto' });
+  // Chrome's Hebrew adds the number after a dual or singular word: "לפני שעתיים (2)". Drop it.
+  const relTime = { format: (n, unit) => rel.format(n, unit).replace(/\s*\(\d+\)$/, '') };
   const minutes = Math.round((ms - Date.now()) / 60000);
   if (Math.abs(minutes) < 60) return relTime.format(Math.min(minutes, -1), 'minute');
   const hours = Math.round(minutes / 60);
@@ -237,12 +280,12 @@ function timeAgo(ms) {
 
 // Honest dates: "Posted" only when the company gave a date, otherwise when Wall first found it.
 function dateText(job) {
-  if (job.posted_at) return 'Posted ' + timeAgo(Date.parse(job.posted_at));
-  if (job.first_seen_at) return 'Found ' + timeAgo(Date.parse(job.first_seen_at));
+  if (job.posted_at) return t('Posted {t}', { t: timeAgo(Date.parse(job.posted_at)) });
+  if (job.first_seen_at) return t('Found {t}', { t: timeAgo(Date.parse(job.first_seen_at)) });
   return '';
 }
 
-// Hebrew place names become the English area; English place names stay as they are.
+// In English, Hebrew place names become the area name; in Hebrew, place names stay as written.
 function placeText(job) {
   const parts = String(job.location || '')
     .replace(/\bisrael\s*[-–]\s*/gi, '')
@@ -254,12 +297,13 @@ function placeText(job) {
     .filter((p, i) => !parts.slice(0, i).some(prev => prev.toLowerCase().includes(p.toLowerCase())))
     .slice(0, 2)
     .join(', ');
-  if (loc && !/[֐-׿]/.test(loc)) return loc;
-  return REGIONS[job.region] || 'Israel';
+  if (loc && (LANG === 'he' || !/[֐-׿]/.test(loc))) return loc;
+  return t(REGIONS[job.region] || 'Israel');
 }
 
+// plural(3, 'job', 'jobs') -> "3 jobs" / "3 משרות" (keys '1 job' and '{n} jobs' in js/i18n.js)
 function plural(n, one, many) {
-  return n === 1 ? `1 ${one}` : `${n.toLocaleString('en')} ${many}`;
+  return n === 1 ? t(`1 ${one}`) : t(`{n} ${many}`, { n: Number(n).toLocaleString(locale()) });
 }
 
 function snapshot(job) {
@@ -341,6 +385,15 @@ function showMoreJobs() {
   renderJobList();
 }
 
+// ---------- Counting (anonymous; see js/analytics.js) ----------
+function jobProps(job) {
+  return job ? { company: companyName(companyOf(job)), role: roleName(job.role), level: LEVEL_SHORT[job.level] || '' } : {};
+}
+
+function trackApply(id) {
+  analytics.track('Apply', jobProps(findJob(id)));
+}
+
 // ---------- Saved and applied ----------
 function toggleSaveJob(id) {
   if (saved[id]) {
@@ -349,7 +402,8 @@ function toggleSaveJob(id) {
     const job = findJob(id);
     if (!job) return;
     saved[id] = { ...snapshot(job), savedAt: new Date().toISOString() };
-    showToast('Saved to My jobs');
+    showToast(t('Saved to My jobs'));
+    analytics.track('Save', jobProps(job));
   }
   persist('saved', saved);
   refreshAfterChange();
@@ -362,7 +416,8 @@ function toggleApplied(id) {
     const job = findJob(id) || saved[id];
     if (!job) return;
     applied[id] = { ...(job.company ? job : snapshot(job)), appliedAt: new Date().toISOString(), status: 'applied' };
-    showToast('Marked as applied. Track it in My jobs.');
+    analytics.track('Applied', jobProps(findJob(id)));
+    showToast(t('Marked as applied. Track it in My jobs.'));
   }
   persist('applied', applied);
   refreshAfterChange();
@@ -386,12 +441,12 @@ function alertLabel(f) {
   const parts = [];
   if (f.q) parts.push(`"${f.q}"`);
   if (f.company) parts.push(companyName(board.companies[f.company] || { id: f.company }));
-  if (f.level) parts.push(LEVEL_SHORT[f.level]);
+  if (f.level) parts.push(t(LEVEL_SHORT[f.level]));
   if (f.role) parts.push(roleName(f.role));
-  if (f.region) parts.push(REGIONS[f.region]);
+  if (f.region) parts.push(t(REGIONS[f.region]));
   if (f.sector) parts.push(sectorName(f.sector));
-  for (const k of f.quick || []) if (k !== 'saved' && QUICK[k]) parts.push(QUICK[k].label);
-  return parts.join(' · ') || 'All jobs';
+  for (const k of f.quick || []) if (k !== 'saved' && QUICK[k]) parts.push(t(QUICK[k].label));
+  return parts.join(' · ') || t('All jobs');
 }
 
 function alertFilters() {
@@ -401,18 +456,18 @@ function alertFilters() {
 function saveAlert() {
   const f = alertFilters();
   if (!hasFilters(f)) {
-    showToast('First pick a job type, area, industry or search word');
+    showToast(t('First pick a job type, area, industry or search word'));
     return;
   }
   const key = JSON.stringify(f);
   if (alerts.some(a => JSON.stringify({ quick: [], ...a.filters }) === key)) {
-    showToast('This search is already saved');
+    showToast(t('This search is already saved'));
     return;
   }
   alerts.push({ id: Date.now().toString(36), label: alertLabel(f), filters: f, lastSeenAt: new Date().toISOString() });
   persist('alerts', alerts);
   renderMine();
-  showToast('Search saved. New matches will show in My jobs.');
+  showToast(t('Search saved. New matches will show in My jobs.'));
 }
 
 function newForAlert(a) {
@@ -448,22 +503,31 @@ function exportMyData() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+// An imported file is untrusted: keep only entries whose key is a real-looking id that matches the entry.
+function cleanImportedJobs(map) {
+  if (!map || typeof map !== 'object' || Array.isArray(map)) return {};
+  return Object.fromEntries(Object.entries(map).filter(([id, j]) =>
+    isSafeId(id) && j && typeof j === 'object' && j.id === id && typeof j.title === 'string'));
+}
+
 async function importMyData(file) {
   if (!file) return;
   try {
     const data = JSON.parse(await file.text());
     if (!data || typeof data !== 'object' || (!data.saved && !data.applied && !data.alerts)) throw new Error('not a Wall file');
-    saved = { ...saved, ...(data.saved || {}) };
-    applied = { ...applied, ...(data.applied || {}) };
+    saved = { ...saved, ...cleanImportedJobs(data.saved) };
+    applied = { ...applied, ...cleanImportedJobs(data.applied) };
     const known = new Set(alerts.map(a => a.id));
-    alerts = [...alerts, ...(Array.isArray(data.alerts) ? data.alerts.filter(a => a && a.id && !known.has(a.id)) : [])];
+    alerts = [...alerts, ...(Array.isArray(data.alerts)
+      ? data.alerts.filter(a => a && isSafeId(a.id) && !known.has(a.id) && a.filters && typeof a.filters === 'object')
+      : [])];
     persist('saved', saved);
     persist('applied', applied);
     persist('alerts', alerts);
     refreshAfterChange();
-    showToast('Your data was loaded');
+    showToast(t('Your data was loaded'));
   } catch (err) {
-    showToast("That file isn't a Wall data file");
+    showToast(t("That file isn't a Wall data file"));
   }
 }
 
@@ -481,35 +545,31 @@ function renderBoard() {
   document.getElementById('regionFilter').value = filters.region;
   document.getElementById('clearAllBtn').classList.toggle('hidden', !hasFilters());
   const more = [filters.sector, filters.region].filter(Boolean).length;
-  document.getElementById('filtersToggle').innerText = more ? `More filters (${more})` : 'More filters';
+  document.getElementById('filtersToggle').innerText = more ? t('More filters ({n})', { n: more }) : t('More filters');
 }
 
 function renderTrust() {
   const el = document.getElementById('checkedAt');
-  if (!board.updatedAt) {
-    el.hidden = true;
-    return;
-  }
-  const fresh = board.jobs.filter(isNewSinceVisit).length;
-  el.hidden = false;
-  el.innerText = `Checked against company sites ${timeAgo(Date.parse(board.updatedAt))}` + (fresh ? ` · ${plural(fresh, 'new job', 'new jobs')} since your last visit` : '');
+  el.innerText = board.updatedAt ? t('Checked {t}', { t: timeAgo(Date.parse(board.updatedAt)) }) : '';
 }
 
 function renderLevelFilter() {
   const pool = matchingJobs(filters, 'level');
   const counts = { '': pool.length };
   pool.forEach(j => { counts[j.level] = (counts[j.level] || 0) + 1; });
-  const options = [['', 'All'], ...Object.entries(LEVEL_SHORT)];
+  const options = [['', t('All')], ...Object.entries(LEVEL_SHORT).map(([k, v]) => [k, t(v)])];
   document.getElementById('levelFilter').innerHTML = options
-    .map(([k, label]) => `<button onclick="setLevel('${k}')" class="${filters.level === k ? 'active' : ''}" aria-pressed="${filters.level === k}">${label}${board.loaded ? ` <span class="seg-count">${counts[k] || 0}</span>` : ''}</button>`)
+    .map(([k, label]) => `<button ${act('setLevel', k)} class="${filters.level === k ? 'active' : ''}" aria-pressed="${filters.level === k}">${label}${board.loaded ? ` <span class="seg-count">${counts[k] || 0}</span>` : ''}</button>`)
     .join('');
 }
 
 function renderQuickFilters() {
-  document.getElementById('quickFilters').innerHTML = Object.entries(QUICK).map(([k, q]) => {
+  const show = k => filters.quick.includes(k)
+    || (k === 'foryou' ? hasJobPrefs() : k === 'saved' ? Object.keys(saved).length > 0 : true);
+  document.getElementById('quickFilters').innerHTML = Object.entries(QUICK).filter(([k]) => show(k)).map(([k, q]) => {
     const on = filters.quick.includes(k);
     const n = board.loaded ? matchingJobs(filters, k).filter(q.test).length : 0;
-    return `<button onclick="toggleQuick('${k}')" class="pill ${on ? 'on' : ''}" aria-pressed="${on}">${on ? ICON_CHECK : ''}${q.label}${board.loaded ? ` <span class="pill-count">${n}</span>` : ''}</button>`;
+    return `<button ${act('toggleQuick', k)} class="pill ${on ? 'on' : ''}" aria-pressed="${on}">${on ? ICON_CHECK : ''}${t(q.label)}${board.loaded ? ` <span class="pill-count">${n}</span>` : ''}</button>`;
   }).join('');
 }
 
@@ -521,8 +581,8 @@ function renderRoleChips() {
     .filter(id => counts[id] || filters.role === id)
     .sort((a, b) => (a === 'other') - (b === 'other') || (counts[b] || 0) - (counts[a] || 0));
   document.getElementById('roleChips').innerHTML = !board.loaded ? '' : [
-    `<button onclick="setRole('')" class="role-chip ${filters.role ? '' : 'on'}" aria-pressed="${!filters.role}">All roles <span>${pool.length}</span></button>`,
-    ...ids.map(id => `<button onclick="setRole('${escapeHtml(id)}')" class="role-chip ${filters.role === id ? 'on' : ''}" aria-pressed="${filters.role === id}">${escapeHtml(roleName(id))} <span>${counts[id] || 0}</span></button>`)
+    `<button ${act('setRole', '')} class="role-chip ${filters.role ? '' : 'on'}" aria-pressed="${!filters.role}">${t('All roles')} <span>${pool.length}</span></button>`,
+    ...ids.map(id => `<button ${act('setRole', id)} class="role-chip ${filters.role === id ? 'on' : ''}" aria-pressed="${filters.role === id}">${escapeHtml(roleName(id))} <span>${counts[id] || 0}</span></button>`)
   ].join('');
 }
 
@@ -533,22 +593,22 @@ function renderSectorList() {
   const ids = (board.sectors.length ? board.sectors.map(s => s.id) : Object.keys(counts)).filter(id => counts[id] || filters.sector === id);
 
   document.getElementById('sectorList').innerHTML = `
-    <button onclick="setSector('')" class="sector-option ${filters.sector ? '' : 'active'}"><span>All industries</span><span class="count">${pool.length}</span></button>
+    <button ${act('setSector', '')} class="sector-option ${filters.sector ? '' : 'active'}"><span>${t('All industries')}</span><span class="count">${pool.length}</span></button>
     ${ids.map(id => `
-      <button onclick="setSector('${escapeHtml(id)}')" class="sector-option ${filters.sector === id ? 'active' : ''}">
+      <button ${act('setSector', id)} class="sector-option ${filters.sector === id ? 'active' : ''}">
         <span>${escapeHtml(sectorName(id))}</span><span class="count">${counts[id] || 0}</span>
       </button>`).join('')}`;
 }
 
 function renderActiveFilters() {
   const chips = [];
-  if (filters.company) chips.push(['company', 'Company: ' + companyName(board.companies[filters.company] || { id: filters.company })]);
-  if (filters.role) chips.push(['role', 'Role: ' + roleName(filters.role)]);
-  if (filters.sector) chips.push(['sector', 'Industry: ' + sectorName(filters.sector)]);
-  if (filters.region) chips.push(['region', 'Area: ' + REGIONS[filters.region]]);
-  if (filters.q) chips.push(['q', 'Search: ' + filters.q]);
+  if (filters.company) chips.push(['company', t('Company') + ': ' + companyName(board.companies[filters.company] || { id: filters.company })]);
+  if (filters.role) chips.push(['role', t('Role') + ': ' + roleName(filters.role)]);
+  if (filters.sector) chips.push(['sector', t('Industry') + ': ' + sectorName(filters.sector)]);
+  if (filters.region) chips.push(['region', t('Area') + ': ' + t(REGIONS[filters.region])]);
+  if (filters.q) chips.push(['q', t('Search') + ': ' + filters.q]);
   document.getElementById('activeFilters').innerHTML = chips
-    .map(([k, label]) => `<button onclick="clearFilter('${k}')" class="chip" aria-label="Remove ${escapeHtml(label)}">${escapeHtml(label)} ${ICON_X}</button>`)
+    .map(([k, label]) => `<button ${act('clearFilter', k)} class="chip" aria-label="${escapeHtml(t('Remove {x}', { x: label }))}">${escapeHtml(label)} ${ICON_X}</button>`)
     .join('');
 }
 
@@ -567,7 +627,7 @@ function renderJobList() {
   const more = document.getElementById('moreJobsBtn');
 
   if (!board.loaded) {
-    count.innerText = 'Loading jobs...';
+    count.innerText = t('Loading jobs...');
     list.innerHTML = '<div class="p-4 space-y-3">' + '<div class="skeleton"></div>'.repeat(4) + '</div>';
     more.classList.add('hidden');
     return;
@@ -576,45 +636,45 @@ function renderJobList() {
   if (board.failed || !board.jobs.length) {
     count.innerText = '';
     more.classList.add('hidden');
-    list.innerHTML = emptyState('Jobs are on their way',
-      "The automatic update hasn't run yet, or there are no student and junior openings right now. Meanwhile, browse the companies and their careers pages.",
-      `<button onclick="showView('companies')" class="btn btn-secondary">See companies</button>`);
+    list.innerHTML = emptyState(t('Jobs are on their way'),
+      t("The automatic update hasn't run yet, or there are no student and junior openings right now."),
+      `<button ${act('showView', 'companies')} class="btn btn-secondary">${t('See companies')}</button>`);
     return;
   }
 
   const jobs = matchingJobs().sort((a, b) => jobDate(b) - jobDate(a));
-  count.innerText = jobs.length ? plural(jobs.length, 'job', 'jobs') : 'No jobs found';
+  count.innerText = jobs.length ? plural(jobs.length, 'job', 'jobs') : t('No jobs found');
 
   if (!jobs.length) {
     more.classList.add('hidden');
-    list.innerHTML = emptyState('No jobs match this search', 'Try removing a filter or searching for another word.',
-      `<button onclick="clearAllFilters()" class="btn btn-secondary">Clear all filters</button>`);
+    list.innerHTML = emptyState(t('No jobs match this search'), t('Try removing a filter or searching for another word.'),
+      `<button ${act('clearAllFilters')} class="btn btn-secondary">${t('Clear all filters')}</button>`);
     return;
   }
 
   list.innerHTML = jobs.slice(0, shownJobs).map(j => jobRow(j)).join('');
   more.classList.toggle('hidden', jobs.length <= shownJobs);
-  more.innerText = `Show more jobs (${jobs.length - Math.min(shownJobs, jobs.length)} left)`;
+  more.innerText = t('Show more jobs ({n} left)', { n: jobs.length - Math.min(shownJobs, jobs.length) });
 }
 
 function jobChips(job) {
   const chips = [];
-  if (LEVELS[job.level]) chips.push(`<span class="tag ${escapeHtml(job.level)}">${LEVELS[job.level]}</span>`);
-  if (isNewSinceVisit(job)) chips.push('<span class="tag new">New</span>');
-  if (noExperience(job)) chips.push('<span class="tag good">No experience needed</span>');
-  else if (job.min_years > 0) chips.push(`<span class="tag info">${job.min_years}+ yr experience</span>`);
+  if (LEVELS[job.level]) chips.push(`<span class="tag ${escapeHtml(job.level)}">${t(LEVELS[job.level])}</span>`);
+  if (isNewSinceVisit(job)) chips.push(`<span class="tag new">${t('New')}</span>`);
+  if (noExperience(job)) chips.push(`<span class="tag good">${t('No experience needed')}</span>`);
+  else if (job.min_years > 0) chips.push(`<span class="tag info">${t('{n}+ yr experience', { n: job.min_years })}</span>`);
   for (const [k, label] of Object.entries(TAGS)) {
-    if (hasTag(job, k) && !(k === 'part_time' && job.level === 'student')) chips.push(`<span class="tag info">${label}</span>`);
+    if (hasTag(job, k) && !(k === 'part_time' && job.level === 'student')) chips.push(`<span class="tag info">${t(label)}</span>`);
   }
-  if (isStale(job)) chips.push('<span class="tag warn" title="The company posted this a while ago. It may already be filled.">Posted 2+ months ago</span>');
+  if (isStale(job)) chips.push(`<span class="tag warn">${t('Posted 2+ months ago')}</span>`);
   return chips.join('');
 }
 
 function closedChip(id) {
   const c = board.closed.get(id);
   return c
-    ? `<span class="tag gone">Closed ${escapeHtml(timeAgo(Date.parse(c.closed_at)))}</span>`
-    : '<span class="tag gone">No longer listed</span>';
+    ? `<span class="tag gone">${escapeHtml(t('Closed {t}', { t: timeAgo(Date.parse(c.closed_at)) }))}</span>`
+    : `<span class="tag gone">${t('No longer listed')}</span>`;
 }
 
 function jobRow(job) {
@@ -624,31 +684,30 @@ function jobRow(job) {
   const name = companyName(c);
   const isSaved = Boolean(saved[job.id]);
   const isApplied = Boolean(applied[job.id]);
-  const id = escapeHtml(job.id);
   const url = escapeHtml(safeUrl(src.url));
   const host = hostOf(src.url);
   const meta = [
-    `<button onclick="filterCompany('${escapeHtml(c.id)}')" class="font-bold text-[#111111] hover:underline">${escapeHtml(name)}</button>`,
+    `<button ${act('filterCompany', c.id)} class="font-bold text-strong hover:underline">${escapeHtml(name)}</button>`,
     escapeHtml(placeText(src)),
     live ? escapeHtml(dateText(live)) : ''
   ].filter(Boolean).join('<span class="sep" aria-hidden="true">·</span>');
 
   return `
     <article class="job-row ${live ? '' : 'is-gone'}">
-      <span class="company-badge" aria-hidden="true">${escapeHtml(name.trim().charAt(0).toUpperCase())}</span>
+      ${logoHtml('companies', c.id, name)}
       <div class="min-w-0 flex-1">
         <div class="flex items-start justify-between gap-3">
-          <h3 class="job-title"><a href="${url}" target="_blank" rel="noopener" dir="auto">${escapeHtml(job.title)}</a></h3>
-          <button onclick="toggleSaveJob('${id}')" class="icon-btn ${isSaved ? 'on' : ''}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Remove from saved' : 'Save job'}" ${live || isSaved ? '' : 'disabled'}>${isSaved ? ICON_HEART_FILLED : ICON_HEART}</button>
+          <h3 class="job-title"><a href="${url}" target="_blank" rel="noopener" dir="auto" ${act('trackApply', job.id)}>${escapeHtml(job.title)}</a></h3>
+          <button ${act('toggleSaveJob', job.id)} class="icon-btn ${isSaved ? 'on' : ''}" aria-pressed="${isSaved}" aria-label="${isSaved ? t('Remove from saved') : t('Save job')}" ${live || isSaved ? '' : 'disabled'}>${isSaved ? ICON_HEART_FILLED : ICON_HEART}</button>
         </div>
         <p class="text-sm muted mt-1">${meta}</p>
         <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
           ${live ? jobChips(live) : closedChip(job.id)}
         </div>
         <div class="flex flex-wrap items-center gap-2 mt-3.5">
-          ${live ? `<a href="${url}" target="_blank" rel="noopener" class="btn btn-primary py-2.5">Apply on company site ${ICON_EXTERNAL}</a>` : ''}
-          <button onclick="toggleApplied('${id}')" class="applied-btn ${isApplied ? 'on' : ''}" aria-pressed="${isApplied}">${isApplied ? ICON_CHECK + ' Applied' : 'Mark as applied'}</button>
-          ${host ? `<span class="source-note" title="Read directly from the company's careers feed">Direct from ${escapeHtml(host)}</span>` : ''}
+          ${live ? `<a href="${url}" target="_blank" rel="noopener" class="btn btn-primary py-2.5" ${act('trackApply', job.id)}>${t('Apply on company site')} ${ICON_EXTERNAL}</a>` : ''}
+          <button ${act('toggleApplied', job.id)} class="applied-btn ${isApplied ? 'on' : ''}" aria-pressed="${isApplied}">${isApplied ? ICON_CHECK + ' ' + t('Applied') : t('Mark as applied')}</button>
+          ${host ? `<span class="source-note" dir="auto">${escapeHtml(t('Direct from {x}', { x: host }))}</span>` : ''}
         </div>
       </div>
     </article>`;
@@ -658,7 +717,7 @@ function jobRow(job) {
 function renderCompanies() {
   const el = document.getElementById('companyList');
   if (!board.companyList.length) {
-    el.innerHTML = `<p class="muted">${board.loaded ? "The company list hasn't been published yet." : 'Loading companies...'}</p>`;
+    el.innerHTML = `<p class="muted">${t('Loading companies...')}</p>`;
     return;
   }
 
@@ -670,7 +729,7 @@ function renderCompanies() {
   const html = sectorIds.map(id => {
     const companies = board.companyList
       .filter(c => c.sector === id && (!q || normalize(c.name_he + ' ' + c.name_en).includes(q)))
-      .sort((a, b) => (jobCounts[b.id] || 0) - (jobCounts[a.id] || 0) || companyName(a).localeCompare(companyName(b), 'en'));
+      .sort((a, b) => (jobCounts[b.id] || 0) - (jobCounts[a.id] || 0) || companyName(a).localeCompare(companyName(b), LANG));
     if (!companies.length) return '';
 
     return `
@@ -682,22 +741,22 @@ function renderCompanies() {
       </div>`;
   }).join('');
 
-  el.innerHTML = html || '<p class="muted">No company by that name.</p>';
+  el.innerHTML = html || `<p class="muted">${t('No company by that name.')}</p>`;
 }
 
 function companyRow(c, count) {
   const auto = sourceTypeOf(c) !== 'link';
   const action = count
-    ? `onclick="filterCompany('${escapeHtml(c.id)}')"`
-    : `onclick="window.open('${escapeHtml(safeUrl(c.careers_url))}', '_blank', 'noopener')"`;
+    ? act('filterCompany', c.id)
+    : act('openExternal', c.careers_url);
 
   return `
     <button ${action} class="company-row">
-      <span class="company-badge" aria-hidden="true">${escapeHtml(companyName(c).trim().charAt(0).toUpperCase())}</span>
+      ${logoHtml('companies', c.id, companyName(c))}
       <span class="min-w-0 flex-1">
         <span class="block font-bold truncate">${escapeHtml(companyName(c))}</span>
-        <span class="block text-[13px] ${count ? 'text-[#C2410C] font-bold' : 'muted'}">${count ? plural(count, 'open job', 'open jobs') : 'No matching jobs now. Open careers page'}</span>
-        <span class="block text-xs ${auto ? 'text-[#C2410C]' : 'muted'}">${auto ? 'Auto-updated' : 'Careers page link'}</span>
+        <span class="block text-[13px] ${count ? 'text-accent font-bold' : 'muted'}">${count ? plural(count, 'open job', 'open jobs') : t('No open jobs now · careers page')}</span>
+        <span class="block text-xs ${auto ? 'text-accent' : 'muted'}">${auto ? t('Auto-updated') : t('Link only')}</span>
       </span>
     </button>`;
 }
@@ -713,9 +772,9 @@ function renderMine() {
   const stats = document.getElementById('mineStats');
   if (!stats) return;
   stats.innerHTML = `
-    <div class="stat"><b>${Object.keys(applied).length}</b><span>Applications</span></div>
-    <div class="stat"><b>${Object.keys(saved).length}</b><span>Saved</span></div>
-    <div class="stat"><b>${alerts.length}</b><span>Searches</span></div>`;
+    <div class="stat"><b>${Object.keys(applied).length}</b><span>${t('Applications')}</span></div>
+    <div class="stat"><b>${Object.keys(saved).length}</b><span>${t('Saved')}</span></div>
+    <div class="stat"><b>${alerts.length}</b><span>${t('Searches')}</span></div>`;
 
   document.getElementById('alertList').innerHTML = alerts.length
     ? alerts.map(a => {
@@ -723,45 +782,45 @@ function renderMine() {
         return `
           <div class="list-row">
             <div class="min-w-0 flex-1">
-              <p class="font-bold">${escapeHtml(a.label)}</p>
-              <p class="text-sm ${fresh ? 'text-[#C2410C] font-bold' : 'muted'}">${fresh ? plural(fresh, 'new job', 'new jobs') + ' since you last looked' : 'Nothing new since you last looked'}</p>
+              <p class="font-bold">${escapeHtml(alertLabel({ ...EMPTY_FILTERS, ...a.filters }))}</p>
+              <p class="text-sm ${fresh ? 'text-accent font-bold' : 'muted'}">${fresh ? t('{n} new since you last looked', { n: fresh }) : t('Nothing new since you last looked')}</p>
             </div>
-            <button onclick="openAlert('${escapeHtml(a.id)}')" class="btn btn-primary py-2">Show jobs</button>
-            <button onclick="deleteAlert('${escapeHtml(a.id)}')" class="btn-ghost text-sm font-bold">Delete</button>
+            <button ${act('openAlert', a.id)} class="btn btn-primary btn-sm">${t('Show jobs')}</button>
+            <button ${act('deleteAlert', a.id)} class="btn-ghost text-sm font-bold">${t('Delete')}</button>
           </div>`;
       }).join('')
-    : '<p class="text-sm muted">No saved searches yet.</p>';
+    : `<p class="text-sm muted">${t('No saved searches yet.')}</p>`;
 
   const savedJobs = Object.values(saved).sort((a, b) => Date.parse(b.savedAt) - Date.parse(a.savedAt));
   document.getElementById('savedList').innerHTML = savedJobs.length
     ? savedJobs.map(j => jobRow(j)).join('')
-    : emptyState('No saved jobs yet', 'Tap the heart on a job and it will wait for you here.', `<button onclick="showView('jobs')" class="btn btn-secondary">Browse jobs</button>`);
+    : emptyState(t('No saved jobs yet'), t('Tap the heart on a job to save it.'), `<button ${act('showView', 'jobs')} class="btn btn-secondary">${t('Browse jobs')}</button>`);
 
   const appliedJobs = Object.values(applied).sort((a, b) => Date.parse(b.appliedAt) - Date.parse(a.appliedAt));
   document.getElementById('appliedList').innerHTML = appliedJobs.length
     ? appliedJobs.map(appliedRow).join('')
-    : '<p class="text-sm muted">No applications yet. Tap "Mark as applied" on a job after you apply.</p>';
+    : `<p class="text-sm muted">${t('No applications yet.')}</p>`;
 }
 
 function appliedRow(j) {
   const days = Math.floor((Date.now() - Date.parse(j.appliedAt)) / 864e5);
   const live = findJob(j.id);
   const nudge = j.status === 'applied' && days >= FOLLOW_UP_DAYS
-    ? `<p class="text-sm text-[#C2410C] font-bold mt-1">No reply after ${days} days? A short follow-up email to the recruiter often helps.</p>`
+    ? `<p class="text-sm text-accent font-bold mt-1">${t('No reply after {n} days? A short follow-up email often helps.', { n: days })}</p>`
     : '';
   const state = live ? '' : ` <span class="sep" aria-hidden="true">·</span> ${closedChip(j.id)}`;
   return `
     <div class="list-row">
       <div class="min-w-0 flex-1">
         <p class="font-bold" dir="auto">${escapeHtml(j.title)}</p>
-        <p class="text-sm muted">${escapeHtml(j.company || '')} <span class="sep" aria-hidden="true">·</span> Applied ${new Date(j.appliedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}${state}</p>
+        <p class="text-sm muted">${escapeHtml(live ? companyName(companyOf(live)) : (j.company || ''))} <span class="sep" aria-hidden="true">·</span> ${t('Applied {d}', { d: new Date(j.appliedAt).toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) })}${state}</p>
         ${nudge}
       </div>
-      <select onchange="setStatus('${escapeHtml(j.id)}', this.value)" class="field w-auto py-2" aria-label="Application status">
-        ${Object.entries(STATUSES).map(([k, label]) => `<option value="${k}" ${j.status === k ? 'selected' : ''}>${label}</option>`).join('')}
+      <select data-change="setStatus" data-arg="${escapeHtml(j.id)}" class="field w-auto py-2" aria-label="${t('Application status')}">
+        ${Object.entries(STATUSES).map(([k, label]) => `<option value="${k}" ${j.status === k ? 'selected' : ''}>${t(label)}</option>`).join('')}
       </select>
-      <a href="${escapeHtml(safeUrl(j.url))}" target="_blank" rel="noopener" class="btn-ghost text-sm font-bold">Open job</a>
-      <button onclick="toggleApplied('${escapeHtml(j.id)}')" class="btn-ghost text-sm font-bold text-[#5F574A]">Remove</button>
+      <a href="${escapeHtml(safeUrl(j.url))}" target="_blank" rel="noopener" class="btn-ghost text-sm font-bold">${t('Open job')}</a>
+      <button ${act('toggleApplied', j.id)} class="btn-ghost text-sm font-bold muted">${t('Remove')}</button>
     </div>`;
 }
 
@@ -783,8 +842,10 @@ function parseQuery(text) {
   const out = { q: '', role: '', level: '' };
   const rest = [];
   for (const word of normalize(text).split(' ').filter(Boolean)) {
-    const level = Object.keys(LEVEL_SHORT).find(k => k === word || k + 's' === word || (k === 'intern' && word === 'internship'));
-    const role = !out.role && board.roles.find(r => r.id !== 'other' && (r.id === word || normalize(r.name_en).split(/[ ,&]+/).includes(word)));
+    const HE_LEVELS = { 'סטודנט': 'student', 'סטודנטית': 'student', 'סטודנטים': 'student', 'התמחות': 'intern', 'מתמחה': 'intern', 'גוניור': 'junior' };
+    const level = HE_LEVELS[word] || Object.keys(LEVEL_SHORT).find(k => k === word || k + 's' === word || (k === 'intern' && word === 'internship'));
+    const role = !out.role && board.roles.find(r => r.id !== 'other' && (r.id === word
+      || normalize(r.name_en).split(/[ ,&]+/).includes(word) || normalize(r.name_he || '').split(/[ ,&]+/).includes(word)));
     if (level && !out.level) out.level = level;
     else if (role) out.role = role.id;
     else rest.push(word);
@@ -795,7 +856,10 @@ function parseQuery(text) {
 
 function heroSearch(event, inputId = 'heroInput') {
   event.preventDefault();
-  goJobs(parseQuery(document.getElementById(inputId).value));
+  const parsed = parseQuery(document.getElementById(inputId).value);
+  // Count which role/level people look for, never the words they typed.
+  analytics.track('Search', { role: parsed.role ? roleName(parsed.role) : '', level: LEVEL_SHORT[parsed.level] || '' });
+  goJobs(parsed);
 }
 
 function roleCounts() {
@@ -810,78 +874,119 @@ function renderHome() {
   const companies = new Set(jobs.map(j => j.company_id)).size;
   const counts = roleCounts();
   const roles = board.roles.filter(r => r.id !== 'other' && counts[r.id]).sort((a, b) => counts[b.id] - counts[a.id]);
+  const num = n => Number(n).toLocaleString(locale());
 
-  document.getElementById('heroCompanies').innerText = String(board.companyList.length || companies);
-
-  // Returning visitors: a reason to look again
+  // Returning visitors: one short line, only when there is something new
   const alertNew = alerts.reduce((sum, a) => sum + newForAlert(a).length, 0);
   const freshSince = jobs.filter(isNewSinceVisit).length;
   const wb = document.getElementById('welcomeBack');
-  const msg = alertNew ? `Welcome back: ${plural(alertNew, 'new job matches', 'new jobs match')} your saved searches.`
-    : freshSince ? `Welcome back: ${plural(freshSince, 'new job', 'new jobs')} since your last visit.` : '';
+  const msg = alertNew ? t('Welcome back: {n} new jobs match your saved searches.', { n: alertNew })
+    : freshSince ? t('Welcome back: {n} new jobs since your last visit.', { n: freshSince }) : '';
   wb.hidden = !msg;
-  wb.innerHTML = msg ? `${escapeHtml(msg)} <button onclick="${alertNew ? "showView('mine')" : "goJobs()"}">Take a look →</button>` : '';
+  wb.innerHTML = msg ? `${escapeHtml(msg)} <button ${alertNew ? act('showView', 'mine') : act('goJobs')}>${t('Take a look →')}</button>` : '';
 
-  document.getElementById('heroRoles').innerHTML = roles.slice(0, 7)
-    .map(r => `<button onclick="goJobs({ role: '${escapeHtml(r.id)}' })">${escapeHtml(r.name_en.split(/[,&]/)[0].trim())}</button>`).join('')
-    + `<button onclick="goJobs({ quick: ['noexp'] })">No experience needed</button>`;
+  // Shortcuts: "for you" first, then the four busiest professions
+  const short = name => name.split(/[,&]/)[0].trim();
+  document.getElementById('heroRoles').innerHTML =
+    (hasJobPrefs()
+      ? `<button class="for-you" ${act('goForYou')}>${t('★ Jobs for you ({n})', { n: jobs.filter(matchesMe).length })}</button>`
+      : `<button class="for-you" ${act('setProfession')}>${t('★ Set your profession')}</button>`)
+    + roles.slice(0, 4).map(r => `<button ${act('goRole', r.id)}>${escapeHtml(short(roleName(r.id)))}</button>`).join('');
 
-  // Floating tiles: real, newest jobs and facts (decorative, hidden from screen readers)
-  const newest = jobs.slice().sort((a, b) => jobDate(b) - jobDate(a));
-  const pick = (i) => newest[i] || newest[0];
-  const tile = (cls, html) => `<div class="tile ${cls}">${html}</div>`;
-  const jobTile = (j) => j ? `<b dir="auto">${escapeHtml(j.title)}</b><span>${escapeHtml(companyName(companyOf(j)))} · ${escapeHtml(placeText(j))}</span>` : '';
-  const host = newest.length ? hostOf(pick(2).url) : '';
-  document.getElementById('heroTiles').innerHTML = [
-    tile('t1', jobTile(pick(0))),
-    tile('t2 dark', `<b class="big">${jobs.filter(j => j.level === 'student').length}</b><span>student jobs open now</span>`),
-    tile('t3 orange', `<b>No experience needed</b><span>${jobs.filter(noExperience).length} jobs say so</span>`),
-    tile('t4', jobTile(pick(1))),
-    tile('t5 dark', `<b>✓ Direct from</b><span>${escapeHtml(host || 'company sites')}</span>`),
-    tile('t6', `<b class="big">${companies}</b><span>companies hiring</span>`)
-  ].join('');
-
-  const fresh = jobs.filter(isFresh).length;
   document.getElementById('bandStats').innerHTML = [
-    [jobs.length, 'open jobs'],
-    [companies, 'companies hiring'],
-    [fresh, 'posted this week'],
-    [0, 'agencies or ads']
-  ].map(([n, label]) => `<div><b>${Number(n).toLocaleString('en')}</b><span>${label}</span></div>`).join('');
+    [jobs.length, t('open jobs')],
+    [companies, t('companies hiring')],
+    [jobs.filter(isFresh).length, t('new this week')]
+  ].map(([n, label]) => `<div><b>${num(n)}</b><span>${label}</span></div>`).join('');
 
-  document.getElementById('roleGrid').innerHTML = roles.map((r, i) => `
-    <button class="role-tile v${i % 4}" onclick="goJobs({ role: '${escapeHtml(r.id)}' })">
+  document.getElementById('roleGrid').innerHTML = roles.map(r => `
+    <button class="role-tile" ${act('goRole', r.id)}>
       <span class="role-icon" aria-hidden="true">${escapeHtml(ROLE_ICONS[r.id] || '•')}</span>
-      <span class="role-name">${escapeHtml(r.name_en)}</span>
-      <span class="role-count">${plural(counts[r.id], 'job', 'jobs')} →</span>
+      <span class="role-name">${escapeHtml(roleName(r.id))}</span>
+      <span class="role-count">${counts[r.id] === 1 ? t('1 job →') : t('{n} jobs →', { n: num(counts[r.id]) })}</span>
     </button>`).join('');
 
-  document.getElementById('freshStrip').innerHTML = newest.slice(0, 12).map(j => `
-    <a class="fresh-card" href="${escapeHtml(safeUrl(j.url))}" target="_blank" rel="noopener">
-      <span class="tag ${escapeHtml(j.level)}">${LEVELS[j.level] || ''}</span>
+  const newest = jobs.slice().sort((a, b) => jobDate(b) - jobDate(a));
+  document.getElementById('freshStrip').innerHTML = newest.slice(0, 10).map(j => `
+    <a class="fresh-card" href="${escapeHtml(safeUrl(j.url))}" target="_blank" rel="noopener" ${act('trackApply', j.id)}>
+      <span class="flex items-center gap-2">${logoHtml('companies', j.company_id, companyName(companyOf(j)), 28)}<span class="tag ${escapeHtml(j.level)}">${t(LEVELS[j.level] || '')}</span></span>
       <b dir="auto">${escapeHtml(j.title)}</b>
       <span class="fresh-meta">${escapeHtml(companyName(companyOf(j)))} · ${escapeHtml(placeText(j))}</span>
       <span class="fresh-date">${escapeHtml(dateText(j))}</span>
     </a>`).join('');
-
-  const sectorCounts = {};
-  jobs.forEach(j => { const s = sectorOf(j); sectorCounts[s] = (sectorCounts[s] || 0) + 1; });
-  const companiesPerSector = {};
-  board.companyList.forEach(c => { companiesPerSector[c.sector] = (companiesPerSector[c.sector] || 0) + 1; });
-  const sorted = board.sectors.slice().sort((a, b) => (sectorCounts[b.id] || 0) - (sectorCounts[a.id] || 0));
-  // 4-column grid: the first tile takes 2x2 and the 6th 2x1, so widen the last
-  // few tiles until the rows close with no gap.
-  const widen = (4 - ((sorted.length + 4) % 4)) % 4;
-  document.getElementById('sectorMosaic').innerHTML = sorted
-    .map((s, i) => `
-      <button class="mosaic-tile m${i % 5} ${i >= sorted.length - widen && i > 5 ? 'wide' : ''}" onclick="${sectorCounts[s.id] ? `goJobs({ sector: '${escapeHtml(s.id)}' })` : `showView('companies')`}">
-        <span class="mosaic-icon" aria-hidden="true">${escapeHtml(s.icon || '')}</span>
-        <span class="mosaic-name">${escapeHtml(s.name_en || s.name_he)}</span>
-        <span class="mosaic-count">${sectorCounts[s.id] ? plural(sectorCounts[s.id], 'job', 'jobs') : plural(companiesPerSector[s.id] || 0, 'company', 'companies')}</span>
-      </button>`).join('');
 }
 
+
+// ---------- For employers ----------
+function contactEmail() {
+  return ((window.WALL_CONFIG || {}).contactEmail || '').trim();
+}
+
+function employerMailto(topic) {
+  const subject = encodeURIComponent(`Wall: ${topic}`);
+  const body = encodeURIComponent('Company name:\nCareers page link:\nWhat we would like:\n');
+  return `mailto:${contactEmail()}?subject=${subject}&body=${body}`;
+}
+
+function contactEmployer(topic) {
+  analytics.track('Employer contact', { topic });
+  if (contactEmail()) {
+    location.href = employerMailto(topic);
+  } else {
+    showToast(t('Contact details are coming soon.'));
+  }
+}
+
+function renderEmployers() {
+  const el = document.getElementById('employerStats');
+  if (!el || !board.loaded) return;
+  const auto = board.companyList.filter(c => sourceTypeOf(c) !== 'link').length;
+  const counts = roleCounts();
+  const topRoles = board.roles.filter(r => r.id !== 'other' && counts[r.id]).sort((a, b) => counts[b.id] - counts[a.id]).slice(0, 4);
+  el.innerHTML = [
+    [board.jobs.length, t('student, intern and junior jobs live now')],
+    [board.companyList.length, t('Israeli companies on Wall')],
+    [auto, t('read automatically')]
+  ].map(([n, label]) => `<div><b>${Number(n).toLocaleString(locale())}</b><span>${label}</span></div>`).join('');
+  document.getElementById('employerRoles').innerText = topRoles.map(r => roleName(r.id)).join(', ');
+  const has = Boolean(contactEmail());
+  document.querySelectorAll('[data-contact-note]').forEach(n => { n.hidden = has; });
+}
+
+// ---------- Language switch: redraw everything scripts render ----------
+function rerenderAll() {
+  renderBoard();
+  renderCompanies();
+  renderMine();
+  renderHome();
+  renderEmployers();
+  renderInstallState();
+  renderAds();
+  if (typeof renderProfileView === 'function') renderProfileView();
+  if (typeof renderAccountButton === 'function') renderAccountButton();
+  const page = document.body.dataset.page;
+  if (page === 'people' && typeof renderPeople === 'function') renderPeople();
+  if (page === 'chat' && typeof renderChat === 'function') renderChat();
+}
+
+// ---------- Click actions (see act() in js/app.js) ----------
+function goRole(role) { goJobs({ role }); }
+function goForYou() { goJobs({ quick: ['foryou'] }); }
+async function setProfession() {
+  showView('profile');
+  await renderProfileView(); // the form is drawn asynchronously
+  const field = document.querySelector('#profileForm select[name="profession"]');
+  if (field) { field.scrollIntoView({ block: 'center' }); field.focus({ preventScroll: true }); }
+}
+function openExternal(url) { window.open(safeUrl(url), '_blank', 'noopener'); }
+
+Object.assign(ACTIONS, {
+  showView, goJobs, goRole, goForYou, openExternal, setProfession, trackApply, toggleSaveJob, toggleApplied, setStatus,
+  setLevel, toggleQuick, setRole, setSector, clearFilter, clearAllFilters, filterCompany, openAlert, deleteAlert
+});
+
 // ---------- Start ----------
+startCommunity();
 readFiltersFromUrl();
 routeFromHash();
 renderInstallState();

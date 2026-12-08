@@ -37,10 +37,13 @@ const rx = (words) =>
 const RULES = [
   ['finance', rx(['finance', 'financial', 'accounting', 'accountant', 'book ?keep', 'controller', 'payroll', 'treasury', 'tax\\b', 'audit', 'fp&a', 'billing', 'כספים', 'חשבונות', 'הנהלת חשבונות', 'חשב', 'מנהלת חשבונות', 'כלכל', 'תמחיר', 'בקרה כלכלית', 'שכר', 'ביקורת', 'מיסים', 'פיננס'])],
   ['qa', rx(['qa\\b', 'quality assurance', 'test(?:er|ing)?\\b', 'automation engineer', 'בודק', 'בדיקות', 'בדיקת תוכנה'])],
-  ['cyber', rx(['cyber', 'security', 'soc\\b', 'penetration', 'pentest', 'סייבר', 'אבטחת מידע', 'מב"ט', 'מאבטח מידע'])],
+  // "SoC" (system on chip) is hardware; only a Security Operations Center job is cyber.
+  ['cyber', rx(['cyber', 'security', 'soc (?:analyst|tier|team|operator|specialist)', 'tier[ -]?\\d+ soc', 'penetration', 'pentest', 'סייבר', 'אבטחת מידע', 'מב"ט', 'מאבטח מידע'])],
+  // Checked before data, whose 'ai' would take "Social Media Specialist AI".
+  ['marketing', rx(['social media', 'copywrit'])],
   ['data', rx(['data', 'analyst', 'analytics', 'bi\\b', 'business intelligence', 'machine learning', 'ml\\b', 'ai\\b', 'algorithm', 'research', 'scientist', 'annotat', 'דאטה', 'אנליסט', 'מנתח', 'נתונים', 'אלגוריתם', 'מחקר', 'חוקר', 'סטטיסט', 'כלכלן'])],
-  ['hardware', rx(['hardware', 'electronic', 'electrical', 'embedded', 'firmware', 'fpga', 'asic', 'vlsi', 'chip', 'silicon', 'verification', 'digital design', 'analog', 'rf\\b', 'pcb', 'board design', 'חומרה', 'אלקטרוני', 'חשמל', 'אמבדד', 'משובץ', 'שבב', 'וריפיקציה', 'מעגלים'])],
-  ['software', rx(['software', 'developer', 'develop(?:ment)? engineer', 'programmer', 'full[ -]?stack', 'back[ -]?end', 'front[ -]?end', 'devops', 'sre\\b', 'cloud engineer', 'mobile', 'android', 'ios\\b', 'web', 'c\\+\\+', 'c#', 'java', 'python', '\\.net', 'php', 'react', 'node', 'rpa', 'uipath', 'crm dynamics', 'מפתח', 'פיתוח תוכנה', 'תוכנה', 'תכנת', 'מתכנת', 'פול ?סטאק', 'דבאופס'])],
+  ['hardware', rx(['hardware', 'electronic', 'electrical', 'embedded', 'firmware', 'fpga', 'asic', 'vlsi', 'chip', 'silicon', 'soc\\b', 'verification', 'digital design', 'physical design', 'layout design', 'analog', 'rf\\b', 'pcb', 'board design', 'חומרה', 'אלקטרוני', 'חשמל', 'אמבדד', 'משובץ', 'שבב', 'וריפיקציה', 'מעגלים'])],
+  ['software', rx(['software', 'sw\\b', 'developer', 'develop(?:ment)? engineer', 'programmer', 'full[ -]?stack', 'back[ -]?end', 'front[ -]?end', 'devops', 'sre\\b', 'cloud engineer', 'mobile', 'android', 'ios\\b', 'web', 'c\\+\\+', 'c#', 'java', 'python', '\\.net', 'php', 'react', 'node', 'rpa', 'uipath', 'crm dynamics', 'מפתח', 'פיתוח תוכנה', 'תוכנה', 'תכנת', 'מתכנת', 'פול ?סטאק', 'דבאופס'])],
   ['it', rx(['it\\b', 'helpdesk', 'help desk', 'technical support', 'tech support', 'support engineer', 'product support', 'system administrator', 'sysadmin', 'network', 'desktop support', 'pc tech', 'tier[ -]?1', 'תמיכה טכנית', 'תומכ', 'טכנאי\\S*\\s+(?:מחשב|מערכות|pc|רשת|it)', 'סיסטם', 'מערכות מידע', 'מחשוב', 'רשתות', 'הלפדסק'])],
   ['product', rx(['product', 'ux\\b', 'ui\\b', 'designer', 'design\\b', 'graphic', 'מוצר', 'מעצב', 'עיצוב', 'גרפיק'])],
   ['sales', rx(['sales', 'account executive', 'account manager', 'business development', 'bdr\\b', 'sdr\\b', 'partnership', 'pre-?sales', 'solutions engineer', 'מכירות', 'מוכרן', 'איש מכירות', 'פיתוח עסקי', 'נציג מכירות', 'קמעונאות', 'סחר'])],

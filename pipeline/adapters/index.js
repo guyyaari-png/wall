@@ -10,9 +10,13 @@ import * as osem from './custom/osem.js';
 import * as iai from './custom/iai.js';
 import * as tower from './custom/tower.js';
 import * as ness from './custom/ness.js';
+import * as amazon from './custom/amazon.js';
+import * as apple from './custom/apple.js';
+import * as beersheva from './custom/beersheva.js';
+import * as datagov from './datagov.js';
 
-export const ADAPTERS = { greenhouse, lever, ashby, smartrecruiters, comeet };
-export const READERS = { rafael, elbit, strauss, osem, iai, tower, ness };
+export const ADAPTERS = { greenhouse, lever, ashby, smartrecruiters, comeet, datagov };
+export const READERS = { rafael, elbit, strauss, osem, iai, tower, ness, amazon, apple, beersheva };
 
 /** Returns the module that reads a company's source, or null for link-only. */
 export function adapterFor(source, { tryReaders = false } = {}) {

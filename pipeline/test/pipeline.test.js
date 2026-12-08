@@ -122,6 +122,22 @@ test('cleanTitle drops requisition codes but keeps real numbers', async () => {
   assert.equal(cleanTitle('Data Analyst - 8213508'), 'Data Analyst');
   assert.equal(cleanTitle('C++ Developer (2026)'), 'C++ Developer (2026)');
   assert.equal(cleanTitle('Tier 1 SOC Analyst'), 'Tier 1 SOC Analyst');
+  // Review R20: a title repeated around a comma is one title.
+  assert.equal(cleanTitle('Chip Design Student, Chip Design Student'), 'Chip Design Student');
+  assert.equal(cleanTitle('Chip Design Student, Graviton Server'), 'Chip Design Student, Graviton Server');
+});
+
+test('elbit: titles the feed cut mid-word are finished from the ad text', async () => {
+  const { fullTitle } = await import('../adapters/custom/elbit.js');
+  assert.equal(fullTitle('Algorithms Student in the fields of Comp',
+    'For our division, we are looking for an Algorithms Student in the fields of Computer Vision and Image Processing\nJoin a team'),
+  'Algorithms Student in the fields of Computer Vision and Image Processing');
+  assert.equal(fullTitle('Flight Software and Embedded Systems Lea',
+    'We are looking for a Flight Software and Embedded Systems Lead to shape mission-critical onboard software architecture for an advanced satellite'),
+  'Flight Software and Embedded Systems Lead');
+  assert.equal(fullTitle('Visual Intelligence Integration Engineer', 'a Visual Intelligence Integration Engineer to join'), 'Visual Intelligence Integration Engineer');
+  assert.equal(fullTitle('סטודנט.ית לתואר מתקדם בפיזיקה פיתוח פו', 'דרוש.ה סטודנט.ית לתואר מתקדם בפיזיקה פיתוח פוטוניקה.\nעוד'), 'סטודנט.ית לתואר מתקדם בפיזיקה פיתוח פוטוניקה');
+  assert.equal(fullTitle('Software Engineer Student', 'nothing related'), 'Software Engineer Student');
 });
 
 test('jobTags reads explicit phrases only', async () => {
@@ -166,6 +182,11 @@ test('a junior ad asking for 3+ years is dropped', () => {
   assert.equal(normalizeJob({ ...base, description: '3+ years of experience with React' }, company, opts), null);
   assert.equal(normalizeJob({ ...base, description: '1-2 years of experience' }, company, opts).min_years, 1);
   assert.equal(normalizeJob({ ...base, title: 'סטודנט/ית', description: '3 שנות ניסיון' }, company, opts).level, 'student');
+  // Review R3: a student or intern job "asking" for 2+ years is a misread (degree years, the team's
+  // experience...), so no experience chip is shown for it.
+  assert.equal(normalizeJob({ ...base, title: 'Software Engineer Student', description: '5+ years of experience' }, company, opts).min_years, null);
+  assert.equal(normalizeJob({ ...base, title: 'Software Engineering student', description: '1 year of experience' }, company, opts).min_years, 1);
+  assert.equal(normalizeJob({ ...base, description: '2 years of experience' }, company, opts).min_years, 2);
 });
 
 test('roleFor maps titles to job functions (English and Hebrew)', async () => {
@@ -192,6 +213,15 @@ test('roleFor maps titles to job functions (English and Hebrew)', async () => {
     'Corporate Counsel': 'legal',
     'Employee Experience Intern': 'hr',
     'Travel Coordinator (Student)': 'admin',
+    // Review 2026-12-02 (R4)
+    'SoC Power Analysis Student, Graviton Server': 'hardware',
+    'Junior Wireless SoC Design Verification Engineer': 'hardware',
+    'SOC Analyst (Student position)': 'cyber',
+    'Physical Design Engineer': 'hardware',
+    'Social Media Specialist AI, Tech & Brand – Student': 'marketing',
+    'Junior SW Engineer - Virtual Platforms': 'software',
+    'SW Automation Student, Annapurna Labs': 'software',
+    'Junior AI Researcher': 'data',
   };
   for (const [title, role] of Object.entries(cases)) assert.equal(roleFor(title), role, title);
   assert.equal(roleFor('Intern', 'Marketing'), 'marketing', 'department is the fallback');

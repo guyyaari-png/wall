@@ -1,6 +1,6 @@
 // Draws the Wall logo mark as PNG app icons (no dependencies).
 // The mark: a black rounded tile with cream bricks stacked as a staircase
-// rising to the right, topped by one orange brick ("your first job").
+// rising to the right, topped by one violet brick ("your first job").
 // Usage: node pipeline/tools/make-icons.js  ->  icon-192.png, icon-512.png, apple-touch-icon.png
 import { writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
@@ -10,16 +10,16 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 // Shapes in a 100x100 design space: [x, y, w, h, radius, rgb]
-export const BLACK = [17, 17, 17];
-export const CREAM = [251, 246, 238];
-export const ORANGE = [234, 88, 12];
+export const BLACK = [20, 24, 56]; // deep-space tile
+export const CREAM = [230, 232, 242]; // silver bricks
+export const ACCENT = [139, 92, 246]; // violet, the job on top
 export const MARK = [
   // bottom row: 3 bricks
   [16, 64, 21, 13, 3, CREAM], [40, 64, 21, 13, 3, CREAM], [64, 64, 21, 13, 3, CREAM],
   // middle row: 2 bricks, offset right
   [40, 47, 21, 13, 3, CREAM], [64, 47, 21, 13, 3, CREAM],
-  // top: the orange brick, the job on top
-  [64, 26, 21, 17, 3, ORANGE],
+  // top: the violet brick, the job on top
+  [64, 26, 21, 17, 3, ACCENT],
 ];
 
 function inRoundRect(px, py, x, y, w, h, r) {

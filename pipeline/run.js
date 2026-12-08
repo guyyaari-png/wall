@@ -53,6 +53,9 @@ export function normalizeJob(raw, company, { now, firstSeen }) {
   // common complaint). Student and intern jobs keep their own rules.
   const years = minYears(raw.description);
   if (level === 'junior' && years != null && years >= 3) return null;
+  // Students and interns are not hired for 2+ years of experience: such a number is
+  // a misread (years of study, the team's experience), so it is not shown.
+  const shownYears = level !== 'junior' && years != null && years >= 2 ? null : years;
   const id = `${company.id}:${raw.source_id}`;
   let region = regionFor(raw.location);
   if (region === 'other') region = regionFor(raw.location_extra);
@@ -68,7 +71,7 @@ export function normalizeJob(raw, company, { now, firstSeen }) {
     url: raw.url,
     posted_at: raw.posted_at || null,
     first_seen_at: firstSeen.get(id) || now,
-    min_years: years,
+    min_years: shownYears,
     tags: jobTags(raw.title, raw.description, { level, remote: raw.remote }),
   };
 }

@@ -1,11 +1,365 @@
 {
-  "updated_at": "2026-11-25T13:26:12.162Z",
+  "updated_at": "2026-12-08T11:45:32.049Z",
   "jobs": [
     {
       "id": "sentinelone:7569175003",
       "company_id": "sentinelone",
       "title": "Employee Experience Intern",
       "closed_at": "2026-11-25T13:07:45.786Z"
+    },
+    {
+      "id": "iai:76049233",
+      "company_id": "iai",
+      "title": "סטודנט/ית מראיינ/ת בארגון הביטחון",
+      "closed_at": "2026-12-01T09:25:02.765Z"
+    },
+    {
+      "id": "ness:43708",
+      "company_id": "ness",
+      "title": "בודק/ת תוכנה צוות צל",
+      "closed_at": "2026-12-01T09:25:02.765Z"
+    },
+    {
+      "id": "wix:744000163091929",
+      "company_id": "wix",
+      "title": "Travel Coordinator (Student)",
+      "closed_at": "2026-12-01T09:25:02.765Z"
+    },
+    {
+      "id": "ness:43666",
+      "company_id": "ness",
+      "title": "בודק/ת תוכנה ג'וניור",
+      "closed_at": "2026-12-01T09:25:02.765Z"
+    },
+    {
+      "id": "elbit:21197",
+      "company_id": "elbit",
+      "title": "PMO JUNIOR",
+      "closed_at": "2026-12-01T09:25:02.765Z"
+    },
+    {
+      "id": "ness:43489",
+      "company_id": "ness",
+      "title": "תומכ/ת פנים ארגוני/ת",
+      "closed_at": "2026-12-01T09:25:02.765Z"
+    },
+    {
+      "id": "osem:1453641933",
+      "company_id": "osem",
+      "title": "סטודנט/ית למחלקת האיכות במפעל מטרנה אסם נסטלה",
+      "closed_at": "2026-12-01T09:25:02.765Z"
+    },
+    {
+      "id": "ness:42786",
+      "company_id": "ness",
+      "title": "Data Annotator",
+      "closed_at": "2026-12-01T09:25:02.765Z"
+    },
+    {
+      "id": "elbit:20628",
+      "company_id": "elbit",
+      "title": "Mechanical Engineering Student",
+      "closed_at": "2026-12-01T09:25:02.765Z"
+    },
+    {
+      "id": "iai:76050135",
+      "company_id": "iai",
+      "title": "סטודנט/ית לאדמיניסטרציה",
+      "closed_at": "2026-12-02T08:48:15.009Z"
+    },
+    {
+      "id": "elbit:20088",
+      "company_id": "elbit",
+      "title": "פלנר.ית - משרת סטודנט.ית",
+      "closed_at": "2026-12-02T08:48:15.009Z"
+    },
+    {
+      "id": "riverside:9E.571",
+      "company_id": "riverside",
+      "title": "Junior Software Engineer",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "iai:76049695",
+      "company_id": "iai",
+      "title": "סטודנט/ית לפיתוח תוכנה",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "wix:744000164124159",
+      "company_id": "wix",
+      "title": "Social Media Specialist AI, Tech & Brand – Student",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "iai:76051128",
+      "company_id": "iai",
+      "title": "מראיינ/ת ביטחונ/ית",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "iai:76047373",
+      "company_id": "iai",
+      "title": "סטודנט/ית במחלקת בטיחות",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "iai:76049457",
+      "company_id": "iai",
+      "title": "סטודנט/ית לתפעול ובקרה - החלפה לחל\"ד",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "tower:9727",
+      "company_id": "tower",
+      "title": "IE Student",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "mentee:1B.470",
+      "company_id": "mentee",
+      "title": "Junior Embedded Software & Integration Engineer",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "wiliot:B8.76A",
+      "company_id": "wiliot",
+      "title": "Hardware Test and Product Engineer",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "elbit:21259",
+      "company_id": "elbit",
+      "title": "PMO Student - AI & Project Controls",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "apple:200696452-0865",
+      "company_id": "apple",
+      "title": "Sourcing student",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "apple:200696452-1451",
+      "company_id": "apple",
+      "title": "Sourcing student",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "mobileye:2aa6daf7-93a0-4053-ae47-6d4d5f6bcebc",
+      "company_id": "mobileye",
+      "title": "NPI Logistic and Operations Student - Radar",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "ness:43530",
+      "company_id": "ness",
+      "title": "רפרנט/ית כספים ובקרה",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "amazon:10594276",
+      "company_id": "amazon",
+      "title": "Junior Verification Engineer",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "moonactive:0c73e027-0efa-4f07-8318-b67661917cce",
+      "company_id": "moonactive",
+      "title": "IP and Brand Protection Specialist - Student Position",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "amazon:10558894",
+      "company_id": "amazon",
+      "title": "Software Development Student",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "amazon:10551712",
+      "company_id": "amazon",
+      "title": "Lab Technician Student, Annapurna Labs",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "elbit:21020",
+      "company_id": "elbit",
+      "title": "Software Engineer Student",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "mobileye:12c753a2-6aea-4528-b700-5c96ec833c35",
+      "company_id": "mobileye",
+      "title": "Operations Control Center Operator - Student Position",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "elbit:20842",
+      "company_id": "elbit",
+      "title": "כבאי.ת / חובש.ת רפואת חירום",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "wedev:4871703101",
+      "company_id": "wedev",
+      "title": "Junior Fullstack Software Developer",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "wedev:4652209101",
+      "company_id": "wedev",
+      "title": "Junior QA Tester",
+      "closed_at": "2026-12-08T11:29:28.721Z"
+    },
+    {
+      "id": "drsrada:6D.C6F",
+      "company_id": "drsrada",
+      "title": "Field Engineer",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "deloitte:19.579",
+      "company_id": "deloitte",
+      "title": "SOX Consultant",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "deloitte:E2.679",
+      "company_id": "deloitte",
+      "title": "יריד תעסוקה אונ' ת\"א 14/12/26",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "deloitte:10.F6C",
+      "company_id": "deloitte",
+      "title": "AI assurance & soc 2 Consultant",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "deloitte:10.F6C-92.301",
+      "company_id": "deloitte",
+      "title": "AI assurance & soc 2 Consultant",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "deloitte:10.F6C-92.303",
+      "company_id": "deloitte",
+      "title": "AI assurance & soc 2 Consultant",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "deloitte:10.F6C-92.309",
+      "company_id": "deloitte",
+      "title": "AI assurance & soc 2 Consultant",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "deloitte:10.F6C-92.30A",
+      "company_id": "deloitte",
+      "title": "AI assurance & soc 2 Consultant",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "deloitte:25.570",
+      "company_id": "deloitte",
+      "title": "Partner Administration",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "deloitte:3A.B61",
+      "company_id": "deloitte",
+      "title": "יריד תעסוקה אוניברסיטת בר אילן 27.5",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "deloitte:75.577",
+      "company_id": "deloitte",
+      "title": "Administrative Assistant",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "deloitte:13.17C",
+      "company_id": "deloitte",
+      "title": "Export US Tax",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "deloitte:4D.378",
+      "company_id": "deloitte",
+      "title": "DevOps engineer",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "deloitte:F3.579",
+      "company_id": "deloitte",
+      "title": "Administrative Assistant - Maternity Leave Cover",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "drsrada:A2.E68",
+      "company_id": "drsrada",
+      "title": "MRO Operator",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "aitech:9A.471",
+      "company_id": "aitech",
+      "title": "Testing Technician",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "abra:6C.474",
+      "company_id": "abra",
+      "title": "IT Support & Deployment Specialist",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "abra:04.C65",
+      "company_id": "abra",
+      "title": "Help Desk",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "abra:59.B6B",
+      "company_id": "abra",
+      "title": "Supply controller",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "eitanmedical:B8.E38",
+      "company_id": "eitanmedical",
+      "title": "עובד.ת יצור",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "infinidat:90.375",
+      "company_id": "infinidat",
+      "title": "Hardware Integration Engineer",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "abra:59.47C",
+      "company_id": "abra",
+      "title": "SDR",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "netafim:42.E64",
+      "company_id": "netafim",
+      "title": "רכז/ת מצוינות תפעולית מפעלית",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "sodastream:5D.040",
+      "company_id": "sodastream",
+      "title": "נציג/ת מכירות",
+      "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "sodastream:4D.04F",
+      "company_id": "sodastream",
+      "title": "נציג/ת שירות לקוחות",
+      "closed_at": "2026-12-08T11:45:32.049Z"
     }
   ]
 }

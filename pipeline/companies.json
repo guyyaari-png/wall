@@ -1,142 +1,1575 @@
 [
-  { "id": "rafael", "name_he": "רפאל", "name_en": "Rafael", "sector": "defense", "careers_url": "https://career.rafael.co.il/search/",
-    "source": { "type": "link", "reader": "rafael", "note": "career.rafael.co.il/api/jobs is behind a Reblaze JS bot challenge (HTTP 247) for non-browser clients. The reader is ready; we do not bypass the challenge." } },
-  { "id": "elbit", "name_he": "אלביט מערכות", "name_en": "Elbit Systems", "sector": "defense", "careers_url": "https://elbitsystemscareer.com/jobs/",
-    "source": { "type": "custom", "reader": "elbit" } },
-  { "id": "iai", "name_he": "התעשייה האווירית", "name_en": "Israel Aerospace Industries", "sector": "defense", "careers_url": "https://jobs.iai.co.il/jobs/",
-    "source": { "type": "custom", "reader": "iai" } },
-
-  { "id": "osem", "name_he": "אסם-נסטלה", "name_en": "Osem-Nestlé", "sector": "food", "careers_url": "https://www.osem-nestle.co.il/career/open-positions",
-    "source": { "type": "custom", "reader": "osem", "note": "osem-nestle.co.il blocks non-browser clients (Akamai 403); its listings come from Nestlé's SuccessFactors site jobdetails.nestle.com, which we read." } },
-  { "id": "strauss", "name_he": "שטראוס", "name_en": "Strauss Group", "sector": "food", "careers_url": "https://www.strauss-group.co.il/career/jobs/",
-    "source": { "type": "custom", "reader": "strauss" } },
-  { "id": "tnuva", "name_he": "תנובה", "name_en": "Tnuva", "sector": "food", "careers_url": "https://www.tnuva.co.il/jobs/",
-    "source": { "type": "link", "note": "tnuva.co.il (including robots.txt) is behind an Incapsula bot challenge for non-browser clients." } },
-
-  { "id": "intel", "name_he": "אינטל ישראל", "name_en": "Intel Israel", "sector": "chips", "careers_url": "https://intel.wd1.myworkdayjobs.com/External?q=israel",
-    "source": { "type": "link", "note": "Workday job API answers curl but returns HTTP 429 to Node's fetch (client fingerprinting); not bypassed." } },
-  { "id": "nvidia", "name_he": "אנבידיה ישראל", "name_en": "Nvidia Israel", "sector": "chips", "careers_url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite?q=israel",
-    "source": { "type": "link", "note": "Workday job API answers curl but returns HTTP 429 to Node's fetch (client fingerprinting); not bypassed." } },
-  { "id": "tower", "name_he": "טאואר", "name_en": "Tower Semiconductor", "sector": "chips", "careers_url": "https://careers.towersemi.com/search-result/?q=&category=&location=ISR",
-    "source": { "type": "custom", "reader": "tower" } },
-
-  { "id": "wix", "name_he": "וויקס", "name_en": "Wix", "sector": "tech", "careers_url": "https://careers.wix.com/positions",
-    "source": { "type": "smartrecruiters", "company": "Wix2" } },
-  { "id": "monday", "name_he": "מאנדיי", "name_en": "monday.com", "sector": "tech", "careers_url": "https://monday.com/careers",
-    "source": { "type": "ashby", "board": "monday.com" } },
-  { "id": "similarweb", "name_he": "סימילרווב", "name_en": "Similarweb", "sector": "tech", "careers_url": "https://www.similarweb.com/corp/careers/",
-    "source": { "type": "greenhouse", "board": "similarweb" } },
-  { "id": "jfrog", "name_he": "ג׳ייפרוג", "name_en": "JFrog", "sector": "tech", "careers_url": "https://join.jfrog.com/",
-    "source": { "type": "greenhouse", "board": "jfrog" } },
-  { "id": "appsflyer", "name_he": "אפספלייר", "name_en": "AppsFlyer", "sector": "tech", "careers_url": "https://careers.appsflyer.com/",
-    "source": { "type": "greenhouse", "board": "appsflyer" } },
-  { "id": "nice", "name_he": "נייס", "name_en": "NICE", "sector": "tech", "careers_url": "https://www.nice.com/careers",
-    "source": { "type": "greenhouse", "board": "nice" } },
-  { "id": "taboola", "name_he": "טאבולה", "name_en": "Taboola", "sector": "tech", "careers_url": "https://www.taboola.com/careers",
-    "source": { "type": "greenhouse", "board": "taboola" } },
-  { "id": "walkme", "name_he": "ווקמי", "name_en": "WalkMe", "sector": "tech", "careers_url": "https://www.walkme.com/careers/",
-    "source": { "type": "lever", "site": "walkme" } },
-  { "id": "yotpo", "name_he": "יוטפו", "name_en": "Yotpo", "sector": "tech", "careers_url": "https://www.yotpo.com/careers/",
-    "source": { "type": "greenhouse", "board": "yotpo" } },
-
-  { "id": "checkpoint", "name_he": "צ׳ק פוינט", "name_en": "Check Point", "sector": "cyber", "careers_url": "https://careers.checkpoint.com/",
-    "source": { "type": "smartrecruiters", "company": "CheckPointSoftwareTechnologies2" } },
-  { "id": "cyberark", "name_he": "סייברארק", "name_en": "CyberArk", "sector": "cyber", "careers_url": "https://careers.cyberark.com/",
-    "source": { "type": "link", "note": "careers.cyberark.com now redirects to Palo Alto Networks (paloaltonetworks.com/idira) after the acquisition; no open feed found." } },
-  { "id": "wiz", "name_he": "וויז", "name_en": "Wiz", "sector": "cyber", "careers_url": "https://www.wiz.io/careers",
-    "source": { "type": "greenhouse", "board": "wizinc" } },
-  { "id": "cato", "name_he": "קאטו נטוורקס", "name_en": "Cato Networks", "sector": "cyber", "careers_url": "https://www.catonetworks.com/careers/",
-    "source": { "type": "greenhouse", "board": "catonetworks" } },
-  { "id": "sentinelone", "name_he": "סנטינל וואן", "name_en": "SentinelOne", "sector": "cyber", "careers_url": "https://www.sentinelone.com/jobs/",
-    "source": { "type": "greenhouse", "board": "sentinellabs" } },
-  { "id": "axonius", "name_he": "אקסוניוס", "name_en": "Axonius", "sector": "cyber", "careers_url": "https://www.axonius.com/company/careers/open-jobs",
-    "source": { "type": "greenhouse", "board": "axonius" } },
-  { "id": "transmit", "name_he": "טרנסמיט סקיוריטי", "name_en": "Transmit Security", "sector": "cyber", "careers_url": "https://transmitsecurity.com/careers",
-    "source": { "type": "greenhouse", "board": "transmitsecurity" } },
-  { "id": "orca", "name_he": "אורקה סקיוריטי", "name_en": "Orca Security", "sector": "cyber", "careers_url": "https://orca.security/about/careers/",
-    "source": { "type": "greenhouse", "board": "orcasecurity" } },
-  { "id": "cyera", "name_he": "סיירה", "name_en": "Cyera", "sector": "cyber", "careers_url": "https://www.cyera.com/careers",
-    "source": { "type": "comeet", "uid": "17.008", "token": "7182A90154871823783FD838C031A802378" } },
-  { "id": "pentera", "name_he": "פנטרה", "name_en": "Pentera", "sector": "cyber", "careers_url": "https://pentera.io/careers/",
-    "source": { "type": "comeet", "uid": "C5.00D", "token": "5CD1D013435289B343501D012E682E68289B" } },
-
-  { "id": "teva", "name_he": "טבע", "name_en": "Teva", "sector": "pharma", "careers_url": "https://www.tevapharm.com/your-career/",
-    "source": { "type": "link", "note": "Careers pages are marketing pages; no job feed was found that a script can read." } },
-
-  { "id": "leumi", "name_he": "בנק לאומי", "name_en": "Bank Leumi", "sector": "finance", "careers_url": "https://www.leumi.co.il/he/about-leumi/Career",
-    "source": { "type": "link", "note": "Job search page renders no jobs in HTML and makes no readable data request." } },
-  { "id": "hapoalim", "name_he": "בנק הפועלים", "name_en": "Bank Hapoalim", "sector": "finance", "careers_url": "https://www.bankhapoalim.co.il/forms/he/jobs-site",
-    "source": { "type": "link", "note": "Jobs site is a client-side form app with no open feed." } },
-  { "id": "payoneer", "name_he": "פיוניר", "name_en": "Payoneer", "sector": "finance", "careers_url": "https://www.payoneer.com/careers/",
-    "source": { "type": "greenhouse", "board": "payoneer" } },
-  { "id": "riskified", "name_he": "ריסקיפייד", "name_en": "Riskified", "sector": "finance", "careers_url": "https://www.riskified.com/careers/",
-    "source": { "type": "greenhouse", "board": "riskified" } },
-  { "id": "lemonade", "name_he": "למונייד", "name_en": "Lemonade", "sector": "finance", "careers_url": "https://makers.lemonade.com/",
-    "source": { "type": "ashby", "board": "lemonade" } },
-
-  { "id": "bezeq", "name_he": "בזק", "name_en": "Bezeq", "sector": "telecom", "careers_url": "https://www.bezeq.co.il/career/",
-    "source": { "type": "link", "note": "Jobs are shown through an embedded Drushim widget; Drushim is an aggregator, which we never scrape." } },
-  { "id": "cellcom", "name_he": "סלקום", "name_en": "Cellcom", "sector": "telecom", "careers_url": "https://www.cellcom.co.il/jobs/Careers/",
-    "source": { "type": "link", "note": "Careers page is a client-side app with no open feed found." } },
-
-  { "id": "iec", "name_he": "חברת החשמל", "name_en": "Israel Electric Corporation", "sector": "energy", "careers_url": "https://www.iec.co.il/careers",
-    "source": { "type": "link", "note": "No open job feed found." } },
-
-  { "id": "datarails", "name_he": "דאטה-ריילס", "name_en": "Datarails", "sector": "startups", "careers_url": "https://www.datarails.com/careers/",
-    "source": { "type": "greenhouse", "board": "datarails" } },
-  { "id": "honeybook", "name_he": "האניבוק", "name_en": "HoneyBook", "sector": "startups", "careers_url": "https://www.honeybook.com/careers",
-    "source": { "type": "ashby", "board": "honeybook" } },
-  { "id": "island", "name_he": "איילנד", "name_en": "Island", "sector": "startups", "careers_url": "https://www.island.io/careers",
-    "source": { "type": "greenhouse", "board": "island" } },
-  { "id": "via", "name_he": "ויה", "name_en": "Via", "sector": "startups", "careers_url": "https://ridewithvia.com/careers",
-    "source": { "type": "greenhouse", "board": "via" } },
-  { "id": "forter", "name_he": "פורטר", "name_en": "Forter", "sector": "startups", "careers_url": "https://www.forter.com/careers/",
-    "source": { "type": "greenhouse", "board": "forter" } },
-  { "id": "cloudinary", "name_he": "קלאודינרי", "name_en": "Cloudinary", "sector": "startups", "careers_url": "https://cloudinary.com/careers",
-    "source": { "type": "lever", "site": "cloudinary" } },
-  { "id": "applied", "name_he": "אפלייד מטיריאלס", "name_en": "Applied Materials", "sector": "chips", "careers_url": "https://www.appliedmaterials.com/us/en/careers.html",
-    "source": { "type": "link", "note": "Jobs sit on a Workday-style career site; no feed readable by script was found." } },
-  { "id": "cisco", "name_he": "סיסקו", "name_en": "Cisco", "sector": "tech", "careers_url": "https://careers.cisco.com/global/en",
-    "source": { "type": "link", "note": "Phenom career site (client-side app); no open feed." } },
-  { "id": "infineon", "name_he": "אינפיניאון", "name_en": "Infineon Technologies", "sector": "chips", "careers_url": "https://jobs.infineon.com/careers",
-    "source": { "type": "link", "note": "Eightfold career site (client-side app); no open feed." } },
-  { "id": "ceva", "name_he": "סיווה", "name_en": "Ceva", "sector": "chips", "careers_url": "https://www.ceva-ip.com/career/",
-    "source": { "type": "link", "note": "Careers page lists no jobs in HTML and loads no job feed." } },
-  { "id": "mentee", "name_he": "מנטי רובוטיקס", "name_en": "Mentee Robotics", "sector": "startups", "careers_url": "https://www.menteebot.com/careers/",
-    "source": { "type": "comeet", "uid": "6A.002", "token": "A6248AE298853101F2614C45D7214C433EA5310" } },
-  { "id": "solaredge", "name_he": "סולאראדג׳", "name_en": "SolarEdge", "sector": "energy", "careers_url": "https://www.solaredge.com/en/careers",
-    "source": { "type": "link", "note": "Careers page returns 403 Access denied to scripts and to the browser pane." } },
-  { "id": "vast", "name_he": "VAST Data", "name_en": "VAST Data", "sector": "tech", "careers_url": "https://www.vastdata.com/careers",
-    "source": { "type": "comeet", "uid": "43.001", "token": "34110453411D4968234168209C31D49" } },
-  { "id": "rad", "name_he": "רד", "name_en": "RAD", "sector": "telecom", "careers_url": "https://www.rad.com/career/",
-    "source": { "type": "link", "note": "Careers page lists no jobs in HTML and loads no job feed." } },
-  { "id": "zoll", "name_he": "זול מדיקל", "name_en": "ZOLL Medical", "sector": "pharma", "careers_url": "https://careers.zoll.com/",
-    "source": { "type": "link", "note": "Workday (zoll.wd5); Workday answers Node's fetch with HTTP 429, not bypassed." } },
-  { "id": "drsrada", "name_he": "DRS RADA", "name_en": "DRS RADA Technologies", "sector": "defense", "careers_url": "https://www.drsrada.com/careers",
-    "source": { "type": "link", "note": "Careers page returns 403 to scripts; no open feed found." } },
-  { "id": "moonactive", "name_he": "מון אקטיב", "name_en": "Moon Active", "sector": "tech", "careers_url": "https://jobs.ashbyhq.com/moonactive",
-    "source": { "type": "ashby", "board": "moonactive" } },
-  { "id": "parallelwireless", "name_he": "פרלל ווירלס", "name_en": "Parallel Wireless", "sector": "telecom", "careers_url": "https://jobs.lever.co/parallelwireless",
-    "source": { "type": "lever", "site": "parallelwireless" } },
-  { "id": "supercom", "name_he": "סופרקום", "name_en": "SuperCom", "sector": "tech", "careers_url": "https://www.comeet.com/jobs/supercom/46.00A",
-    "source": { "type": "comeet", "uid": "46.00A", "token": "64A25BC64A12DEC943250389A64A64A12DE" } },
-  { "id": "exodigo", "name_he": "אקסודיגו", "name_en": "Exodigo", "sector": "startups", "careers_url": "https://www.exodigo.com/careers",
-    "source": { "type": "link", "note": "Careers page loads no job feed that a script can read." } },
-  { "id": "tcs", "name_he": "טאטא קונסלטנסי", "name_en": "Tata Consultancy Services", "sector": "cyber", "careers_url": "https://www.tcs.com/careers",
-    "source": { "type": "link", "note": "Global careers site with no open feed found." } },
-  { "id": "inmanage", "name_he": "אינמנג׳", "name_en": "inManage", "sector": "tech", "careers_url": "https://www.inmanage.co.il/careers",
-    "source": { "type": "link", "note": "Careers page with no job feed found." } },
-  { "id": "wedev", "name_he": "ווידב", "name_en": "WeDev Technologies", "sector": "tech", "careers_url": "https://job-boards.eu.greenhouse.io/wedev",
-    "source": { "type": "greenhouse", "board": "wedev" } },
-  { "id": "qualityai", "name_he": "QualityAI", "name_en": "QualityAI", "sector": "chips", "careers_url": "https://qualityai.ai/careers",
-    "source": { "type": "link", "note": "Careers page with no job feed found." } },
-  { "id": "ness", "name_he": "נס טכנולוגיות", "name_en": "Ness Technologies", "sector": "tech", "careers_url": "https://www.ness-tech.co.il/careers/",
-    "source": { "type": "custom", "reader": "ness" } },
-  { "id": "storenext", "name_he": "סטורנקסט", "name_en": "StoreNext", "sector": "tech", "careers_url": "https://www.storenext.co.il/about/career/",
-    "source": { "type": "comeet", "uid": "1B.00B", "token": "B1B4DBD4DBD2C6C63F3378737873787378742A2" } },
-
-  { "id": "civil-service", "name_he": "שירות המדינה – משרות פטורות ממכרז", "name_en": "Civil Service (tender-exempt jobs)", "sector": "government", "careers_url": "https://www.gov.il/he/collectors/publications?Type=0ec5a7ef-977c-459f-8c0a-dcfbe35c8164&drushimStatusType=1",
-    "source": { "type": "link", "note": "gov.il lists ~340 open government positions exempt from tender (where many student jobs appear). Its data API (openapi-gc.digital.gov.il) rejects requests from outside the gov.il page; not bypassed." } },
-  { "id": "civil-service-tenders", "name_he": "שירות המדינה – מכרזים", "name_en": "Civil Service tenders", "sector": "government", "careers_url": "https://merkava.mrp.gov.il/giusp/index.html",
-    "source": { "type": "link", "note": "Civil Service Commission tender system (SAP app); no open feed." } }
+  {
+    "id": "rafael",
+    "name_he": "רפאל",
+    "name_en": "Rafael",
+    "sector": "defense",
+    "careers_url": "https://career.rafael.co.il/search/",
+    "source": {
+      "type": "link",
+      "reader": "rafael",
+      "note": "career.rafael.co.il/api/jobs is behind a Reblaze JS bot challenge (HTTP 247) for non-browser clients. The reader is ready; we do not bypass the challenge."
+    }
+  },
+  {
+    "id": "elbit",
+    "name_he": "אלביט מערכות",
+    "name_en": "Elbit Systems",
+    "sector": "defense",
+    "careers_url": "https://elbitsystemscareer.com/jobs/",
+    "source": {
+      "type": "custom",
+      "reader": "elbit"
+    }
+  },
+  {
+    "id": "iai",
+    "name_he": "התעשייה האווירית",
+    "name_en": "Israel Aerospace Industries",
+    "sector": "defense",
+    "careers_url": "https://jobs.iai.co.il/jobs/",
+    "source": {
+      "type": "custom",
+      "reader": "iai"
+    }
+  },
+  {
+    "id": "osem",
+    "name_he": "אסם-נסטלה",
+    "name_en": "Osem-Nestlé",
+    "sector": "food",
+    "careers_url": "https://www.osem-nestle.co.il/career/open-positions",
+    "source": {
+      "type": "custom",
+      "reader": "osem",
+      "note": "osem-nestle.co.il blocks non-browser clients (Akamai 403); its listings come from Nestlé's SuccessFactors site jobdetails.nestle.com, which we read."
+    }
+  },
+  {
+    "id": "strauss",
+    "name_he": "שטראוס",
+    "name_en": "Strauss Group",
+    "sector": "food",
+    "careers_url": "https://www.strauss-group.co.il/career/jobs/",
+    "source": {
+      "type": "custom",
+      "reader": "strauss"
+    }
+  },
+  {
+    "id": "tnuva",
+    "name_he": "תנובה",
+    "name_en": "Tnuva",
+    "sector": "food",
+    "careers_url": "https://www.tnuva.co.il/jobs/",
+    "source": {
+      "type": "link",
+      "note": "tnuva.co.il (including robots.txt) is behind an Incapsula bot challenge for non-browser clients."
+    }
+  },
+  {
+    "id": "intel",
+    "name_he": "אינטל ישראל",
+    "name_en": "Intel Israel",
+    "sector": "chips",
+    "careers_url": "https://intel.wd1.myworkdayjobs.com/External?q=israel",
+    "source": {
+      "type": "link",
+      "note": "Workday job API answers curl but returns HTTP 429 to Node's fetch (client fingerprinting); not bypassed."
+    }
+  },
+  {
+    "id": "nvidia",
+    "name_he": "אנבידיה ישראל",
+    "name_en": "Nvidia Israel",
+    "sector": "chips",
+    "careers_url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite?q=israel",
+    "source": {
+      "type": "link",
+      "note": "Workday job API answers curl but returns HTTP 429 to Node's fetch (client fingerprinting); not bypassed."
+    }
+  },
+  {
+    "id": "tower",
+    "name_he": "טאואר",
+    "name_en": "Tower Semiconductor",
+    "sector": "chips",
+    "careers_url": "https://careers.towersemi.com/search-result/?q=&category=&location=ISR",
+    "source": {
+      "type": "custom",
+      "reader": "tower"
+    }
+  },
+  {
+    "id": "wix",
+    "name_he": "וויקס",
+    "name_en": "Wix",
+    "sector": "tech",
+    "careers_url": "https://careers.wix.com/positions",
+    "source": {
+      "type": "smartrecruiters",
+      "company": "Wix2"
+    }
+  },
+  {
+    "id": "monday",
+    "name_he": "מאנדיי",
+    "name_en": "monday.com",
+    "sector": "tech",
+    "careers_url": "https://monday.com/careers",
+    "source": {
+      "type": "ashby",
+      "board": "monday.com"
+    }
+  },
+  {
+    "id": "similarweb",
+    "name_he": "סימילרווב",
+    "name_en": "Similarweb",
+    "sector": "tech",
+    "careers_url": "https://www.similarweb.com/corp/careers/",
+    "source": {
+      "type": "greenhouse",
+      "board": "similarweb"
+    }
+  },
+  {
+    "id": "jfrog",
+    "name_he": "ג׳ייפרוג",
+    "name_en": "JFrog",
+    "sector": "tech",
+    "careers_url": "https://join.jfrog.com/",
+    "source": {
+      "type": "greenhouse",
+      "board": "jfrog"
+    }
+  },
+  {
+    "id": "appsflyer",
+    "name_he": "אפספלייר",
+    "name_en": "AppsFlyer",
+    "sector": "tech",
+    "careers_url": "https://careers.appsflyer.com/",
+    "source": {
+      "type": "greenhouse",
+      "board": "appsflyer"
+    }
+  },
+  {
+    "id": "nice",
+    "name_he": "נייס",
+    "name_en": "NICE",
+    "sector": "tech",
+    "careers_url": "https://www.nice.com/careers",
+    "source": {
+      "type": "greenhouse",
+      "board": "nice"
+    }
+  },
+  {
+    "id": "taboola",
+    "name_he": "טאבולה",
+    "name_en": "Taboola",
+    "sector": "tech",
+    "careers_url": "https://www.taboola.com/careers",
+    "source": {
+      "type": "greenhouse",
+      "board": "taboola"
+    }
+  },
+  {
+    "id": "walkme",
+    "name_he": "ווקמי",
+    "name_en": "WalkMe",
+    "sector": "tech",
+    "careers_url": "https://www.walkme.com/careers/",
+    "source": {
+      "type": "lever",
+      "site": "walkme"
+    }
+  },
+  {
+    "id": "yotpo",
+    "name_he": "יוטפו",
+    "name_en": "Yotpo",
+    "sector": "tech",
+    "careers_url": "https://www.yotpo.com/careers/",
+    "source": {
+      "type": "greenhouse",
+      "board": "yotpo"
+    }
+  },
+  {
+    "id": "checkpoint",
+    "name_he": "צ׳ק פוינט",
+    "name_en": "Check Point",
+    "sector": "cyber",
+    "careers_url": "https://careers.checkpoint.com/",
+    "source": {
+      "type": "smartrecruiters",
+      "company": "CheckPointSoftwareTechnologies2"
+    }
+  },
+  {
+    "id": "cyberark",
+    "name_he": "סייברארק",
+    "name_en": "CyberArk",
+    "sector": "cyber",
+    "careers_url": "https://careers.cyberark.com/",
+    "source": {
+      "type": "link",
+      "note": "careers.cyberark.com now redirects to Palo Alto Networks (paloaltonetworks.com/idira) after the acquisition; no open feed found."
+    }
+  },
+  {
+    "id": "wiz",
+    "name_he": "וויז",
+    "name_en": "Wiz",
+    "sector": "cyber",
+    "careers_url": "https://www.wiz.io/careers",
+    "source": {
+      "type": "greenhouse",
+      "board": "wizinc"
+    }
+  },
+  {
+    "id": "cato",
+    "name_he": "קאטו נטוורקס",
+    "name_en": "Cato Networks",
+    "sector": "cyber",
+    "careers_url": "https://www.catonetworks.com/careers/",
+    "source": {
+      "type": "greenhouse",
+      "board": "catonetworks"
+    }
+  },
+  {
+    "id": "sentinelone",
+    "name_he": "סנטינל וואן",
+    "name_en": "SentinelOne",
+    "sector": "cyber",
+    "careers_url": "https://www.sentinelone.com/jobs/",
+    "source": {
+      "type": "greenhouse",
+      "board": "sentinellabs"
+    }
+  },
+  {
+    "id": "axonius",
+    "name_he": "אקסוניוס",
+    "name_en": "Axonius",
+    "sector": "cyber",
+    "careers_url": "https://www.axonius.com/company/careers/open-jobs",
+    "source": {
+      "type": "greenhouse",
+      "board": "axonius"
+    }
+  },
+  {
+    "id": "transmit",
+    "name_he": "טרנסמיט סקיוריטי",
+    "name_en": "Transmit Security",
+    "sector": "cyber",
+    "careers_url": "https://transmitsecurity.com/careers",
+    "source": {
+      "type": "greenhouse",
+      "board": "transmitsecurity"
+    }
+  },
+  {
+    "id": "orca",
+    "name_he": "אורקה סקיוריטי",
+    "name_en": "Orca Security",
+    "sector": "cyber",
+    "careers_url": "https://orca.security/about/careers/",
+    "source": {
+      "type": "greenhouse",
+      "board": "orcasecurity"
+    }
+  },
+  {
+    "id": "cyera",
+    "name_he": "סיירה",
+    "name_en": "Cyera",
+    "sector": "cyber",
+    "careers_url": "https://www.cyera.com/careers",
+    "source": {
+      "type": "comeet",
+      "uid": "17.008",
+      "token": "7182A90154871823783FD838C031A802378"
+    }
+  },
+  {
+    "id": "pentera",
+    "name_he": "פנטרה",
+    "name_en": "Pentera",
+    "sector": "cyber",
+    "careers_url": "https://pentera.io/careers/",
+    "source": {
+      "type": "comeet",
+      "uid": "C5.00D",
+      "token": "5CD1D013435289B343501D012E682E68289B"
+    }
+  },
+  {
+    "id": "teva",
+    "name_he": "טבע",
+    "name_en": "Teva",
+    "sector": "pharma",
+    "careers_url": "https://www.tevapharm.com/your-career/",
+    "source": {
+      "type": "link",
+      "note": "Careers pages are marketing pages; no job feed was found that a script can read."
+    }
+  },
+  {
+    "id": "leumi",
+    "name_he": "בנק לאומי",
+    "name_en": "Bank Leumi",
+    "sector": "finance",
+    "careers_url": "https://www.leumi.co.il/he/about-leumi/Career",
+    "source": {
+      "type": "link",
+      "note": "Job search page renders no jobs in HTML and makes no readable data request."
+    }
+  },
+  {
+    "id": "hapoalim",
+    "name_he": "בנק הפועלים",
+    "name_en": "Bank Hapoalim",
+    "sector": "finance",
+    "careers_url": "https://www.bankhapoalim.co.il/forms/he/jobs-site",
+    "source": {
+      "type": "link",
+      "note": "Jobs site is a client-side form app with no open feed."
+    }
+  },
+  {
+    "id": "payoneer",
+    "name_he": "פיוניר",
+    "name_en": "Payoneer",
+    "sector": "finance",
+    "careers_url": "https://www.payoneer.com/careers/",
+    "source": {
+      "type": "greenhouse",
+      "board": "payoneer"
+    }
+  },
+  {
+    "id": "riskified",
+    "name_he": "ריסקיפייד",
+    "name_en": "Riskified",
+    "sector": "finance",
+    "careers_url": "https://www.riskified.com/careers/",
+    "source": {
+      "type": "greenhouse",
+      "board": "riskified"
+    }
+  },
+  {
+    "id": "lemonade",
+    "name_he": "למונייד",
+    "name_en": "Lemonade",
+    "sector": "finance",
+    "careers_url": "https://makers.lemonade.com/",
+    "source": {
+      "type": "ashby",
+      "board": "lemonade"
+    }
+  },
+  {
+    "id": "bezeq",
+    "name_he": "בזק",
+    "name_en": "Bezeq",
+    "sector": "telecom",
+    "careers_url": "https://www.bezeq.co.il/career/",
+    "source": {
+      "type": "link",
+      "note": "Jobs are shown through an embedded Drushim widget; Drushim is an aggregator, which we never scrape."
+    }
+  },
+  {
+    "id": "cellcom",
+    "name_he": "סלקום",
+    "name_en": "Cellcom",
+    "sector": "telecom",
+    "careers_url": "https://www.cellcom.co.il/jobs/Careers/",
+    "source": {
+      "type": "link",
+      "note": "Careers page is a client-side app with no open feed found."
+    }
+  },
+  {
+    "id": "iec",
+    "name_he": "חברת החשמל",
+    "name_en": "Israel Electric Corporation",
+    "sector": "energy",
+    "careers_url": "https://www.iec.co.il/careers",
+    "source": {
+      "type": "link",
+      "note": "No open job feed found."
+    }
+  },
+  {
+    "id": "datarails",
+    "name_he": "דאטה-ריילס",
+    "name_en": "Datarails",
+    "sector": "startups",
+    "careers_url": "https://www.datarails.com/careers/",
+    "source": {
+      "type": "greenhouse",
+      "board": "datarails"
+    }
+  },
+  {
+    "id": "honeybook",
+    "name_he": "האניבוק",
+    "name_en": "HoneyBook",
+    "sector": "startups",
+    "careers_url": "https://www.honeybook.com/careers",
+    "source": {
+      "type": "ashby",
+      "board": "honeybook"
+    }
+  },
+  {
+    "id": "island",
+    "name_he": "איילנד",
+    "name_en": "Island",
+    "sector": "startups",
+    "careers_url": "https://www.island.io/careers",
+    "source": {
+      "type": "greenhouse",
+      "board": "island"
+    }
+  },
+  {
+    "id": "via",
+    "name_he": "ויה",
+    "name_en": "Via",
+    "sector": "startups",
+    "careers_url": "https://ridewithvia.com/careers",
+    "source": {
+      "type": "greenhouse",
+      "board": "via"
+    }
+  },
+  {
+    "id": "forter",
+    "name_he": "פורטר",
+    "name_en": "Forter",
+    "sector": "startups",
+    "careers_url": "https://www.forter.com/careers/",
+    "source": {
+      "type": "greenhouse",
+      "board": "forter"
+    }
+  },
+  {
+    "id": "cloudinary",
+    "name_he": "קלאודינרי",
+    "name_en": "Cloudinary",
+    "sector": "startups",
+    "careers_url": "https://cloudinary.com/careers",
+    "source": {
+      "type": "lever",
+      "site": "cloudinary"
+    }
+  },
+  {
+    "id": "applied",
+    "name_he": "אפלייד מטיריאלס",
+    "name_en": "Applied Materials",
+    "sector": "chips",
+    "careers_url": "https://www.appliedmaterials.com/us/en/careers.html",
+    "source": {
+      "type": "link",
+      "note": "Jobs sit on a Workday-style career site; no feed readable by script was found."
+    }
+  },
+  {
+    "id": "cisco",
+    "name_he": "סיסקו",
+    "name_en": "Cisco",
+    "sector": "tech",
+    "careers_url": "https://careers.cisco.com/global/en",
+    "source": {
+      "type": "link",
+      "note": "Phenom career site (client-side app); no open feed."
+    }
+  },
+  {
+    "id": "infineon",
+    "name_he": "אינפיניאון",
+    "name_en": "Infineon Technologies",
+    "sector": "chips",
+    "careers_url": "https://jobs.infineon.com/careers",
+    "source": {
+      "type": "link",
+      "note": "Eightfold career site (client-side app); no open feed."
+    }
+  },
+  {
+    "id": "ceva",
+    "name_he": "סיווה",
+    "name_en": "Ceva",
+    "sector": "chips",
+    "careers_url": "https://www.ceva-ip.com/career/",
+    "source": {
+      "type": "link",
+      "note": "Careers page lists no jobs in HTML and loads no job feed."
+    }
+  },
+  {
+    "id": "mentee",
+    "name_he": "מנטי רובוטיקס",
+    "name_en": "Mentee Robotics",
+    "sector": "startups",
+    "careers_url": "https://www.menteebot.com/careers/",
+    "source": {
+      "type": "comeet",
+      "uid": "6A.002",
+      "token": "A6248AE298853101F2614C45D7214C433EA5310"
+    }
+  },
+  {
+    "id": "solaredge",
+    "name_he": "סולאראדג׳",
+    "name_en": "SolarEdge",
+    "sector": "energy",
+    "careers_url": "https://www.solaredge.com/en/careers",
+    "source": {
+      "type": "link",
+      "note": "Careers page returns 403 Access denied to scripts and to the browser pane."
+    }
+  },
+  {
+    "id": "vast",
+    "name_he": "VAST Data",
+    "name_en": "VAST Data",
+    "sector": "tech",
+    "careers_url": "https://www.vastdata.com/careers",
+    "source": {
+      "type": "comeet",
+      "uid": "43.001",
+      "token": "34110453411D4968234168209C31D49"
+    }
+  },
+  {
+    "id": "rad",
+    "name_he": "רד",
+    "name_en": "RAD",
+    "sector": "telecom",
+    "careers_url": "https://www.rad.com/career/",
+    "source": {
+      "type": "link",
+      "note": "Careers page lists no jobs in HTML and loads no job feed."
+    }
+  },
+  {
+    "id": "zoll",
+    "name_he": "זול מדיקל",
+    "name_en": "ZOLL Medical",
+    "sector": "pharma",
+    "careers_url": "https://careers.zoll.com/",
+    "source": {
+      "type": "link",
+      "note": "Workday (zoll.wd5); Workday answers Node's fetch with HTTP 429, not bypassed."
+    }
+  },
+  {
+    "id": "drsrada",
+    "name_he": "DRS RADA",
+    "name_en": "DRS RADA Technologies",
+    "sector": "defense",
+    "careers_url": "https://www.drsrada.com/careers",
+    "source": {
+      "type": "comeet",
+      "uid": "73.009",
+      "token": "379115D6F21BC81F411F41A6BDE46F2A6B",
+      "level_hints": false
+    }
+  },
+  {
+    "id": "moonactive",
+    "name_he": "מון אקטיב",
+    "name_en": "Moon Active",
+    "sector": "tech",
+    "careers_url": "https://jobs.ashbyhq.com/moonactive",
+    "source": {
+      "type": "ashby",
+      "board": "moonactive"
+    }
+  },
+  {
+    "id": "parallelwireless",
+    "name_he": "פרלל ווירלס",
+    "name_en": "Parallel Wireless",
+    "sector": "telecom",
+    "careers_url": "https://jobs.lever.co/parallelwireless",
+    "source": {
+      "type": "lever",
+      "site": "parallelwireless"
+    }
+  },
+  {
+    "id": "supercom",
+    "name_he": "סופרקום",
+    "name_en": "SuperCom",
+    "sector": "tech",
+    "careers_url": "https://www.comeet.com/jobs/supercom/46.00A",
+    "source": {
+      "type": "comeet",
+      "uid": "46.00A",
+      "token": "64A25BC64A12DEC943250389A64A64A12DE"
+    }
+  },
+  {
+    "id": "exodigo",
+    "name_he": "אקסודיגו",
+    "name_en": "Exodigo",
+    "sector": "startups",
+    "careers_url": "https://www.exodigo.com/careers",
+    "source": {
+      "type": "link",
+      "note": "Careers page loads no job feed that a script can read."
+    }
+  },
+  {
+    "id": "tcs",
+    "name_he": "טאטא קונסלטנסי",
+    "name_en": "Tata Consultancy Services",
+    "sector": "cyber",
+    "careers_url": "https://www.tcs.com/careers",
+    "source": {
+      "type": "link",
+      "note": "Global careers site with no open feed found."
+    }
+  },
+  {
+    "id": "inmanage",
+    "name_he": "אינמנג׳",
+    "name_en": "inManage",
+    "sector": "tech",
+    "careers_url": "https://www.inmanage.co.il/careers",
+    "source": {
+      "type": "link",
+      "note": "Careers page with no job feed found."
+    }
+  },
+  {
+    "id": "wedev",
+    "name_he": "ווידב",
+    "name_en": "WeDev Technologies",
+    "sector": "tech",
+    "careers_url": "https://job-boards.eu.greenhouse.io/wedev",
+    "source": {
+      "type": "greenhouse",
+      "board": "wedev"
+    }
+  },
+  {
+    "id": "qualityai",
+    "name_he": "QualityAI",
+    "name_en": "QualityAI",
+    "sector": "chips",
+    "careers_url": "https://qualityai.ai/careers",
+    "source": {
+      "type": "link",
+      "note": "Careers page with no job feed found."
+    }
+  },
+  {
+    "id": "ness",
+    "name_he": "נס טכנולוגיות",
+    "name_en": "Ness Technologies",
+    "sector": "tech",
+    "careers_url": "https://www.ness-tech.co.il/careers/",
+    "source": {
+      "type": "custom",
+      "reader": "ness"
+    }
+  },
+  {
+    "id": "storenext",
+    "name_he": "סטורנקסט",
+    "name_en": "StoreNext",
+    "sector": "tech",
+    "careers_url": "https://www.storenext.co.il/about/career/",
+    "source": {
+      "type": "comeet",
+      "uid": "1B.00B",
+      "token": "B1B4DBD4DBD2C6C63F3378737873787378742A2"
+    }
+  },
+  {
+    "id": "civil-service",
+    "name_he": "שירות המדינה – משרות פטורות ממכרז",
+    "name_en": "Civil Service (tender-exempt jobs)",
+    "sector": "government",
+    "careers_url": "https://www.gov.il/he/collectors/publications?Type=0ec5a7ef-977c-459f-8c0a-dcfbe35c8164&drushimStatusType=1",
+    "source": {
+      "type": "link",
+      "note": "gov.il lists ~340 open government positions exempt from tender (where many student jobs appear). Its data API (openapi-gc.digital.gov.il) rejects requests from outside the gov.il page; not bypassed."
+    }
+  },
+  {
+    "id": "civil-service-tenders",
+    "name_he": "שירות המדינה – מכרזים",
+    "name_en": "Civil Service tenders",
+    "sector": "government",
+    "careers_url": "https://merkava.mrp.gov.il/giusp/index.html",
+    "source": {
+      "type": "link",
+      "note": "Civil Service Commission tender system (SAP app); no open feed."
+    }
+  },
+  {
+    "id": "digital-agency",
+    "name_he": "מערך הדיגיטל הלאומי",
+    "name_en": "National Digital Agency (DIGIJOB)",
+    "sector": "government",
+    "careers_url": "https://govextra.gov.il/national-digital-agency/jobs/home/",
+    "source": {
+      "type": "link",
+      "note": "Government digital agency job board with student positions (checked 2026-12-02). Its jobs load from an internal govextra.gov.il content API; not read automatically (same policy as gov.il)."
+    }
+  },
+  {
+    "id": "amazon",
+    "name_he": "אמזון",
+    "name_en": "Amazon (AWS, Annapurna Labs)",
+    "sector": "tech",
+    "careers_url": "https://www.amazon.jobs/en/search?normalized_country_code%5B%5D=ISR",
+    "source": {
+      "type": "custom",
+      "reader": "amazon"
+    }
+  },
+  {
+    "id": "apple",
+    "name_he": "אפל",
+    "name_en": "Apple",
+    "sector": "chips",
+    "careers_url": "https://jobs.apple.com/en-il/search?location=israel-ISR",
+    "source": {
+      "type": "custom",
+      "reader": "apple"
+    }
+  },
+  {
+    "id": "microsoft",
+    "name_he": "מיקרוסופט",
+    "name_en": "Microsoft",
+    "sector": "tech",
+    "careers_url": "https://apply.careers.microsoft.com/careers?lc=Israel",
+    "source": {
+      "type": "link",
+      "note": "robots.txt on apply.careers.microsoft.com disallows everything except /careers and /api/apply, so its job search data is not read."
+    }
+  },
+  {
+    "id": "mobileye",
+    "name_he": "מובילאיי",
+    "name_en": "Mobileye",
+    "sector": "tech",
+    "careers_url": "https://careers.mobileye.com/jobs",
+    "source": {
+      "type": "lever",
+      "site": "mobileye",
+      "region": "eu"
+    }
+  },
+  {
+    "id": "gong",
+    "name_he": "גונג",
+    "name_en": "Gong",
+    "sector": "tech",
+    "careers_url": "https://www.gong.io/careers/",
+    "source": {
+      "type": "greenhouse",
+      "board": "gongio"
+    }
+  },
+  {
+    "id": "coralogix",
+    "name_he": "קורלוג׳יקס",
+    "name_en": "Coralogix",
+    "sector": "tech",
+    "careers_url": "https://coralogix.com/careers/",
+    "source": {
+      "type": "comeet",
+      "uid": "06.004",
+      "token": "604241801E141E1460430200604604"
+    }
+  },
+  {
+    "id": "moovit",
+    "name_he": "מוביט",
+    "name_en": "Moovit",
+    "sector": "tech",
+    "careers_url": "https://moovit.com/careers/",
+    "source": {
+      "type": "comeet",
+      "uid": "63.007",
+      "token": "36711036CE11031E9F146A1B38367A356CE"
+    }
+  },
+  {
+    "id": "upwind",
+    "name_he": "אפווינד",
+    "name_en": "Upwind",
+    "sector": "cyber",
+    "careers_url": "https://www.upwind.io/careers",
+    "source": {
+      "type": "comeet",
+      "uid": "49.004",
+      "token": "94440DC0944094401BCC12882510"
+    }
+  },
+  {
+    "id": "silverfort",
+    "name_he": "סילברפורט",
+    "name_en": "Silverfort",
+    "sector": "cyber",
+    "careers_url": "https://www.silverfort.com/careers/",
+    "source": {
+      "type": "comeet",
+      "uid": "54.007",
+      "token": "45715B315B38AE22B8D051A0A457D051E61"
+    }
+  },
+  {
+    "id": "semperis",
+    "name_he": "סמפריס",
+    "name_en": "Semperis",
+    "sector": "cyber",
+    "careers_url": "https://jobs.ashbyhq.com/semperis",
+    "source": {
+      "type": "ashby",
+      "board": "semperis"
+    }
+  },
+  {
+    "id": "safebreach",
+    "name_he": "סייפבריץ׳",
+    "name_en": "SafeBreach",
+    "sector": "cyber",
+    "careers_url": "https://job-boards.greenhouse.io/safebreach",
+    "source": {
+      "type": "greenhouse",
+      "board": "safebreach"
+    }
+  },
+  {
+    "id": "armis",
+    "name_he": "ארמיס",
+    "name_en": "Armis",
+    "sector": "cyber",
+    "careers_url": "https://www.armis.com/careers/",
+    "source": {
+      "type": "smartrecruiters",
+      "company": "armis"
+    }
+  },
+  {
+    "id": "nanox",
+    "name_he": "ננוקס",
+    "name_en": "Nanox",
+    "sector": "pharma",
+    "careers_url": "https://www.nanox.vision/careers",
+    "source": {
+      "type": "comeet",
+      "uid": "43.00F",
+      "token": "34F108B69E34F108B13DA17299ED13DAD3C"
+    }
+  },
+  {
+    "id": "riverside",
+    "name_he": "ריברסייד",
+    "name_en": "Riverside",
+    "sector": "startups",
+    "careers_url": "https://riverside.fm/careers",
+    "source": {
+      "type": "comeet",
+      "uid": "66.009",
+      "token": "66926766692CDF00669CD22CDF133B"
+    }
+  },
+  {
+    "id": "bluevine",
+    "name_he": "בלובין",
+    "name_en": "Bluevine",
+    "sector": "finance",
+    "careers_url": "https://job-boards.greenhouse.io/bluevineisrael",
+    "source": {
+      "type": "greenhouse",
+      "board": "bluevineisrael"
+    }
+  },
+  {
+    "id": "sisense",
+    "name_he": "סייסנס",
+    "name_en": "Sisense",
+    "sector": "tech",
+    "careers_url": "https://jobs.ashbyhq.com/sisense",
+    "source": {
+      "type": "ashby",
+      "board": "sisense"
+    }
+  },
+  {
+    "id": "kaltura",
+    "name_he": "קלטורה",
+    "name_en": "Kaltura",
+    "sector": "tech",
+    "careers_url": "https://careers.smartrecruiters.com/KalturaInc",
+    "source": {
+      "type": "smartrecruiters",
+      "company": "kalturainc"
+    }
+  },
+  {
+    "id": "zscaler",
+    "name_he": "זיסקיילר",
+    "name_en": "Zscaler",
+    "sector": "cyber",
+    "careers_url": "https://job-boards.greenhouse.io/zscaler",
+    "source": {
+      "type": "greenhouse",
+      "board": "zscaler"
+    }
+  },
+  {
+    "id": "cymulate",
+    "name_he": "סימולייט",
+    "name_en": "Cymulate",
+    "sector": "cyber",
+    "careers_url": "https://job-boards.greenhouse.io/cymulate",
+    "source": {
+      "type": "greenhouse",
+      "board": "cymulate"
+    }
+  },
+  {
+    "id": "apiiro",
+    "name_he": "אפירו",
+    "name_en": "Apiiro",
+    "sector": "cyber",
+    "careers_url": "https://job-boards.greenhouse.io/apiiro",
+    "source": {
+      "type": "greenhouse",
+      "board": "apiiro"
+    }
+  },
+  {
+    "id": "saltsecurity",
+    "name_he": "סולט סקיוריטי",
+    "name_en": "Salt Security",
+    "sector": "cyber",
+    "careers_url": "https://salt.security/job-board",
+    "source": {
+      "type": "greenhouse",
+      "board": "saltsecurity"
+    }
+  },
+  {
+    "id": "tokensecurity",
+    "name_he": "טוקן סקיוריטי",
+    "name_en": "Token Security",
+    "sector": "cyber",
+    "careers_url": "https://job-boards.greenhouse.io/tokensecurity",
+    "source": {
+      "type": "greenhouse",
+      "board": "tokensecurity"
+    }
+  },
+  {
+    "id": "nexar",
+    "name_he": "נקסר",
+    "name_en": "Nexar",
+    "sector": "startups",
+    "careers_url": "https://careers.smartrecruiters.com/NexarInc",
+    "source": {
+      "type": "smartrecruiters",
+      "company": "nexarinc"
+    }
+  },
+  {
+    "id": "redis",
+    "name_he": "רדיס",
+    "name_en": "Redis",
+    "sector": "tech",
+    "careers_url": "https://jobs.ashbyhq.com/redis",
+    "source": {
+      "type": "ashby",
+      "board": "redis"
+    }
+  },
+  {
+    "id": "finout",
+    "name_he": "פיינאאוט",
+    "name_en": "Finout",
+    "sector": "startups",
+    "careers_url": "https://jobs.ashbyhq.com/finout",
+    "source": {
+      "type": "ashby",
+      "board": "finout"
+    }
+  },
+  {
+    "id": "eleos",
+    "name_he": "אלאוס הלת׳",
+    "name_en": "Eleos Health",
+    "sector": "pharma",
+    "careers_url": "https://job-boards.greenhouse.io/eleoshealth",
+    "source": {
+      "type": "greenhouse",
+      "board": "eleoshealth"
+    }
+  },
+  {
+    "id": "electreon",
+    "name_he": "אלקטריון",
+    "name_en": "Electreon",
+    "sector": "energy",
+    "careers_url": "https://electreon.com/about-us/careers/",
+    "source": {
+      "type": "greenhouse",
+      "board": "electreon"
+    }
+  },
+  {
+    "id": "cognyte",
+    "name_he": "קוגנייט",
+    "name_en": "Cognyte",
+    "sector": "tech",
+    "careers_url": "https://www.cognyte.com/careers/",
+    "source": {
+      "type": "comeet",
+      "uid": "F2.009",
+      "token": "2F9EDD2F92F911D61AC12F914CF11D62F9"
+    }
+  },
+  {
+    "id": "aqua",
+    "name_he": "אקווה סקיוריטי",
+    "name_en": "Aqua Security",
+    "sector": "cyber",
+    "careers_url": "https://www.aquasec.com/careers/",
+    "source": {
+      "type": "comeet",
+      "uid": "91.001",
+      "token": "191644966966644E194B3191644644"
+    }
+  },
+  {
+    "id": "legit",
+    "name_he": "לג׳יט סקיוריטי",
+    "name_en": "Legit Security",
+    "sector": "cyber",
+    "careers_url": "https://www.legitsecurity.com/careers",
+    "source": {
+      "type": "comeet",
+      "uid": "37.004",
+      "token": "7342B38159C159C40D41CD0073440D42404"
+    }
+  },
+  {
+    "id": "checkmarx",
+    "name_he": "צ׳קמרקס",
+    "name_en": "Checkmarx",
+    "sector": "cyber",
+    "careers_url": "https://www.comeet.com/jobs/checkmarx/C0.008",
+    "source": {
+      "type": "comeet",
+      "uid": "C0.008",
+      "token": "C8320190002581902584B0708"
+    }
+  },
+  {
+    "id": "wiliot",
+    "name_he": "ווליוט",
+    "name_en": "Wiliot",
+    "sector": "chips",
+    "careers_url": "https://www.wiliot.com/careers",
+    "source": {
+      "type": "comeet",
+      "uid": "F6.003",
+      "token": "6F329B2DE6379829B229B2037983E8B3E8B"
+    }
+  },
+  {
+    "id": "retym",
+    "name_he": "רטים",
+    "name_en": "Retym",
+    "sector": "chips",
+    "careers_url": "https://retym.com/careers-2/",
+    "source": {
+      "type": "comeet",
+      "uid": "C6.003",
+      "token": "6C32892D861B0C1B0C28926C336183CDB3618"
+    }
+  },
+  {
+    "id": "insightec",
+    "name_he": "אינסייטק",
+    "name_en": "Insightec",
+    "sector": "pharma",
+    "careers_url": "https://insightec.com/cultures-careers/",
+    "source": {
+      "type": "comeet",
+      "uid": "4A.004",
+      "token": "A4447DC2910A44148829105C6452201ECC3354"
+    }
+  },
+  {
+    "id": "taro",
+    "name_he": "טארו",
+    "name_en": "Taro Pharmaceutical",
+    "sector": "pharma",
+    "careers_url": "https://www.comeet.com/jobs/taropharmaceuticalindustries/9A.00A",
+    "source": {
+      "type": "comeet",
+      "uid": "9A.00A",
+      "token": "A9A4A3635024A362A6854D015342A6835022A68"
+    }
+  },
+  {
+    "id": "radcom",
+    "name_he": "רדקום",
+    "name_en": "RADCOM",
+    "sector": "telecom",
+    "careers_url": "https://radcom.com/careers/",
+    "source": {
+      "type": "comeet",
+      "uid": "1A.003",
+      "token": "A1346851E393C7203C72284C284C14263C72"
+    }
+  },
+  {
+    "id": "ceragon",
+    "name_he": "סרגון",
+    "name_en": "Ceragon",
+    "sector": "telecom",
+    "careers_url": "https://www.ceragon.com/about-ceragon/careers",
+    "source": {
+      "type": "comeet",
+      "uid": "D3.003",
+      "token": "3D3131FF4C01AC57A61AC51E98131FF4C"
+    }
+  },
+  {
+    "id": "papaya",
+    "name_he": "פפאיה גלובל",
+    "name_en": "Papaya Global",
+    "sector": "finance",
+    "careers_url": "https://www.papaya.com/careers",
+    "source": {
+      "type": "comeet",
+      "uid": "46.00B",
+      "token": "64B25C264B12E112E102C0D2C0D64B25C2"
+    }
+  },
+  {
+    "id": "percepto",
+    "name_he": "פרספטו",
+    "name_en": "Percepto",
+    "sector": "startups",
+    "careers_url": "https://percepto.com/careers/",
+    "source": {
+      "type": "comeet",
+      "uid": "44.000",
+      "token": "440154015404400088019802640880"
+    }
+  },
+  {
+    "id": "taranis",
+    "name_he": "טרניס",
+    "name_en": "Taranis",
+    "sector": "startups",
+    "careers_url": "https://www.taranis.com/careers/",
+    "source": {
+      "type": "comeet",
+      "uid": "34.003",
+      "token": "43314FF14FF043314FF10CC10CC25CB866"
+    }
+  },
+  {
+    "id": "beer-sheva-municipality",
+    "name_he": "עיריית באר שבע",
+    "name_en": "Be'er Sheva Municipality",
+    "sector": "government",
+    "careers_url": "https://www.beer-sheva.muni.il/City/FreeInfo/Pages/Careers.aspx",
+    "source": {
+      "type": "custom",
+      "reader": "beersheva"
+    }
+  },
+  {
+    "id": "allot",
+    "name_he": "אלוט",
+    "name_en": "Allot",
+    "sector": "telecom",
+    "careers_url": "https://www.allot.com/careers/",
+    "source": {
+      "type": "link",
+      "note": "Careers page builds its job list with client-side scripts; no open job feed was found."
+    }
+  },
+  {
+    "id": "audiocodes",
+    "name_he": "אודיוקודס",
+    "name_en": "AudioCodes",
+    "sector": "telecom",
+    "careers_url": "https://www.audiocodes.com/careers",
+    "source": {
+      "type": "link",
+      "note": "Careers page builds its job list with client-side scripts; no open job feed was found."
+    }
+  },
+  {
+    "id": "compugen",
+    "name_he": "קומפיוג׳ן",
+    "name_en": "Compugen",
+    "sector": "pharma",
+    "careers_url": "https://www.compugen.com/en-ca/careers",
+    "source": {
+      "type": "link",
+      "note": "Careers page builds its job list with client-side scripts; no open job feed was found."
+    }
+  },
+  {
+    "id": "nayax",
+    "name_he": "נאייקס",
+    "name_en": "Nayax",
+    "sector": "tech",
+    "careers_url": "https://www.nayax.co.il/il_he/join-us",
+    "source": {
+      "type": "comeet",
+      "uid": "13.009",
+      "token": "319F7D319C641BE11BE131963231915AF",
+      "level_hints": false
+    }
+  },
+  {
+    "id": "netafim",
+    "name_he": "נטפים",
+    "name_en": "Netafim",
+    "sector": "energy",
+    "careers_url": "https://careers.netafim.com/",
+    "source": {
+      "type": "comeet",
+      "uid": "B7.002",
+      "token": "7B22E2C1EC81716017167B27B22E2C1EC8",
+      "level_hints": false
+    }
+  },
+  {
+    "id": "zim",
+    "name_he": "צים",
+    "name_en": "ZIM",
+    "sector": "energy",
+    "careers_url": "https://www.zim.com/careers",
+    "source": {
+      "type": "link",
+      "note": "Careers page builds its job list with client-side scripts; no open job feed was found."
+    }
+  },
+  {
+    "id": "ashtrom",
+    "name_he": "אשטרום",
+    "name_en": "Ashtrom Group",
+    "sector": "energy",
+    "careers_url": "https://www.ashtrom.co.il/career",
+    "source": {
+      "type": "link",
+      "note": "Careers page builds its job list with client-side scripts; no open job feed was found."
+    }
+  },
+  {
+    "id": "isracard",
+    "name_he": "ישראכרט",
+    "name_en": "Isracard",
+    "sector": "finance",
+    "careers_url": "https://www.isracard.co.il/career",
+    "source": {
+      "type": "link",
+      "note": "Careers page builds its job list with client-side scripts; no open job feed was found."
+    }
+  },
+  {
+    "id": "discount",
+    "name_he": "בנק דיסקונט",
+    "name_en": "Discount Bank",
+    "sector": "finance",
+    "careers_url": "https://www.discountbank.co.il/career",
+    "source": {
+      "type": "link",
+      "note": "Careers page builds its job list with client-side scripts; no open job feed was found."
+    }
+  },
+  {
+    "id": "shufersal",
+    "name_he": "שופרסל",
+    "name_en": "Shufersal",
+    "sector": "food",
+    "careers_url": "https://www.shufersal.co.il/career",
+    "source": {
+      "type": "link",
+      "note": "Careers page builds its job list with client-side scripts; no open job feed was found."
+    }
+  },
+  {
+    "id": "castro",
+    "name_he": "קסטרו",
+    "name_en": "Castro",
+    "sector": "food",
+    "careers_url": "https://www.castro.com/jobs",
+    "source": {
+      "type": "link",
+      "note": "Careers page builds its job list with client-side scripts; no open job feed was found."
+    }
+  },
+  {
+    "id": "cbc",
+    "name_he": "החברה המרכזית למשקאות (קוקה-קולה)",
+    "name_en": "Central Bottling Company (Coca-Cola Israel)",
+    "sector": "food",
+    "careers_url": "https://www.cbccom.com/career/coca-cola-jobs.html",
+    "source": {
+      "type": "link",
+      "note": "Careers page builds its job list with client-side scripts; no open job feed was found."
+    }
+  },
+  {
+    "id": "sheba",
+    "name_he": "המרכז הרפואי שיבא",
+    "name_en": "Sheba Medical Center",
+    "sector": "pharma",
+    "careers_url": "https://www.sheba.co.il/careers",
+    "source": {
+      "type": "link",
+      "note": "Careers page builds its job list with client-side scripts; no open job feed was found."
+    }
+  },
+  {
+    "id": "xsight",
+    "name_he": "אקסייט לאבס",
+    "name_en": "Xsight Labs",
+    "sector": "chips",
+    "careers_url": "https://www.comeet.com/jobs/xsightlabs/46.00C",
+    "source": {
+      "type": "comeet",
+      "uid": "46.00C",
+      "token": "64C25C864C12E41930326064C25C801930"
+    }
+  },
+  {
+    "id": "globale",
+    "name_he": "גלובל-אי",
+    "name_en": "Global-e",
+    "sector": "tech",
+    "careers_url": "https://www.comeet.com/jobs/global-e/62.002",
+    "source": {
+      "type": "comeet",
+      "uid": "62.002",
+      "token": "262988131015727264C41572E4C10AE10AE"
+    }
+  },
+  {
+    "id": "deloitte",
+    "name_he": "דלויט",
+    "name_en": "Deloitte",
+    "sector": "finance",
+    "careers_url": "https://www.comeet.com/jobs/deloitte/F7.00B",
+    "source": {
+      "type": "comeet",
+      "uid": "F7.00B",
+      "token": "7FB2FE21FEC3FD847D33FD8FF603FD81FEC",
+      "level_hints": false
+    }
+  },
+  {
+    "id": "abra",
+    "name_he": "אברא",
+    "name_en": "abra",
+    "sector": "tech",
+    "careers_url": "https://www.comeet.com/jobs/abra_rnd/15.007",
+    "source": {
+      "type": "comeet",
+      "uid": "15.007",
+      "token": "517197323A1A2E1973A2E145CA2E0A2E",
+      "level_hints": false
+    }
+  },
+  {
+    "id": "samsung",
+    "name_he": "סמסונג",
+    "name_en": "Samsung R&D Israel",
+    "sector": "chips",
+    "careers_url": "https://www.comeet.com/jobs/samsung/D4.005",
+    "source": {
+      "type": "comeet",
+      "uid": "D4.005",
+      "token": "4D518291CFE13540135413544D518291CFE"
+    }
+  },
+  {
+    "id": "aitech",
+    "name_he": "אייטק",
+    "name_en": "Aitech Systems",
+    "sector": "defense",
+    "careers_url": "https://www.comeet.com/jobs/aitechsystems/88.004",
+    "source": {
+      "type": "comeet",
+      "uid": "88.004",
+      "token": "88433183B9C110844204CA43318033180",
+      "level_hints": false
+    }
+  },
+  {
+    "id": "infinidat",
+    "name_he": "אינפינידט",
+    "name_en": "Infinidat",
+    "sector": "tech",
+    "careers_url": "https://www.comeet.com/jobs/infinidat/D6.003",
+    "source": {
+      "type": "comeet",
+      "uid": "D6.003",
+      "token": "6D328F2DA6221F221F221F221F002FC5",
+      "level_hints": false
+    }
+  },
+  {
+    "id": "quantummachines",
+    "name_he": "קוונטום משינס",
+    "name_en": "Quantum Machines",
+    "sector": "chips",
+    "careers_url": "https://www.comeet.com/jobs/quantummachines/D6.000",
+    "source": {
+      "type": "comeet",
+      "uid": "D6.000",
+      "token": "6D028E0DA022106D01470221036803D502210"
+    }
+  },
+  {
+    "id": "liveu",
+    "name_he": "לייב-יו",
+    "name_en": "LiveU",
+    "sector": "telecom",
+    "careers_url": "https://www.comeet.com/jobs/liveu/90.00C",
+    "source": {
+      "type": "comeet",
+      "uid": "90.00C",
+      "token": "9C2709C1D43A827030C3A82709C"
+    }
+  },
+  {
+    "id": "enlight",
+    "name_he": "אנלייט",
+    "name_en": "Enlight",
+    "sector": "energy",
+    "careers_url": "https://www.comeet.com/jobs/enlightenergy/99.006",
+    "source": {
+      "type": "comeet",
+      "uid": "99.006",
+      "token": "996431A9961CC2398456465646132C2FEE996"
+    }
+  },
+  {
+    "id": "landa",
+    "name_he": "לנדא",
+    "name_en": "Landa",
+    "sector": "chips",
+    "careers_url": "https://www.comeet.com/jobs/landacorp/A4.000",
+    "source": {
+      "type": "comeet",
+      "uid": "A4.000",
+      "token": "4A017201720250012802060DE0DE002060"
+    }
+  },
+  {
+    "id": "eitanmedical",
+    "name_he": "איתן מדיקל",
+    "name_en": "Eitan Medical",
+    "sector": "pharma",
+    "careers_url": "https://www.comeet.com/jobs/eitanmedical/C6.00F",
+    "source": {
+      "type": "comeet",
+      "uid": "C6.00F",
+      "token": "6CF28DAD9E220B6CFD9E220B2FA901B3C",
+      "level_hints": false
+    }
+  },
+  {
+    "id": "tipa",
+    "name_he": "טיפה",
+    "name_en": "TIPA",
+    "sector": "food",
+    "careers_url": "https://www.comeet.com/jobs/tipa/87.008",
+    "source": {
+      "type": "comeet",
+      "uid": "87.008",
+      "token": "7882D30169843C843C81698025A81E2043C8"
+    }
+  },
+  {
+    "id": "crossriver",
+    "name_he": "קרוס ריבר",
+    "name_en": "Cross River",
+    "sector": "finance",
+    "careers_url": "https://www.comeet.com/jobs/crossriver/C7.00F",
+    "source": {
+      "type": "comeet",
+      "uid": "C7.00F",
+      "token": "7CF2EDA1F3C270B1F3CF9E4647270B4647270B"
+    }
+  },
+  {
+    "id": "sodastream",
+    "name_he": "סודהסטרים",
+    "name_en": "SodaStream",
+    "sector": "food",
+    "careers_url": "https://www.comeet.com/jobs/sodastream/40.008",
+    "source": {
+      "type": "comeet",
+      "uid": "40.008",
+      "token": "48120048048240481B0120",
+      "level_hints": false
+    }
+  },
+  {
+    "id": "augury",
+    "name_he": "אוגורי",
+    "name_en": "Augury",
+    "sector": "tech",
+    "careers_url": "https://www.augury.com/careers/",
+    "source": {
+      "type": "greenhouse",
+      "board": "augury"
+    }
+  },
+  {
+    "id": "connecteam",
+    "name_he": "קונקטים",
+    "name_en": "Connecteam",
+    "sector": "tech",
+    "careers_url": "https://connecteam.com/careers/",
+    "source": {
+      "type": "greenhouse",
+      "board": "connecteam"
+    }
+  },
+  {
+    "id": "nexxen",
+    "name_he": "נקסן",
+    "name_en": "Nexxen",
+    "sector": "tech",
+    "careers_url": "https://nexxen.com/careers/",
+    "source": {
+      "type": "ashby",
+      "board": "nexxen"
+    }
+  }
 ]

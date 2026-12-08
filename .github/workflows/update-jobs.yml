@@ -43,12 +43,18 @@ jobs:
           WALL_CONTACT_URL: ${{ github.server_url }}/${{ github.repository }}
         run: node pipeline/run.js
 
+      - name: Publish suggestion lists and fetch missing logos
+        if: github.event_name != 'push'
+        run: |
+          node pipeline/tools/publish-lists.js
+          node pipeline/tools/fetch-logos.js || echo "logo fetch had problems; keeping existing logos"
+
       - name: Commit data/ if it changed
         if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add data/ logos/
           if git diff --cached --quiet; then
             echo "No data changes."
           else
@@ -59,7 +65,7 @@ jobs:
       - name: Build site folder
         run: |
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'pipeline' --exclude 'node_modules' --exclude '_site' ./ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'pipeline' --exclude 'node_modules' --exclude '_site' --exclude '.claude' --exclude 'supabase' --exclude 'dev' ./ _site/
 
       - uses: actions/configure-pages@v5
 

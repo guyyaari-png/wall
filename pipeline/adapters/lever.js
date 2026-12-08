@@ -2,7 +2,9 @@
 // GET https://api.lever.co/v0/postings/{site}?mode=json
 import { toIso, cleanTitle } from '../lib/normalize.js';
 
-export const apiUrl = (site) => `https://api.lever.co/v0/postings/${encodeURIComponent(site)}?mode=json`;
+// Lever has a separate EU region (api.eu.lever.co) — set `region: "eu"` in companies.json.
+export const apiUrl = (site, region = '') =>
+  `https://api.${region === 'eu' ? 'eu.' : ''}lever.co/v0/postings/${encodeURIComponent(site)}?mode=json`;
 
 function levelHint(commitment = '') {
   if (/intern/i.test(commitment)) return 'intern';
@@ -32,5 +34,5 @@ export function parse(data) {
 }
 
 export async function fetchJobs(source, http) {
-  return parse(await http.fetchJson(apiUrl(source.site)), source);
+  return parse(await http.fetchJson(apiUrl(source.site, source.region)), source);
 }

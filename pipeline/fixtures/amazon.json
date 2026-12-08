@@ -1,0 +1,80 @@
+{
+ "hits": 5,
+ "jobs": [
+  {
+   "id": "e592535d-9c5f-4aae-af70-e2f13a986dc6",
+   "id_icims": "10612746",
+   "title": "Verification student",
+   "normalized_location": "Haifa, Haifa, ISR",
+   "location": "IL, Haifa",
+   "job_path": "/en/jobs/10612746/verification-student",
+   "posted_date": "November 26, 2026",
+   "basic_qualifications": "- BSc student of Computer Engineering/Electrical Engineering (Undergrad with at least 3 semesters left before graduation). <br/>- Available to work from the office for the required 2–3 days per week.<br/>-Please send your resume and grade sheet combined in one single PDF doc format. Include your stream (e.g., Electrical, Computer Science etc.), year of graduation, university name, and details of any university projects.",
+   "description_short": "  AnnapurnaLabs as part of AWS, is looking for talented student engineers to help us develop the semiconductor platform which is based on revolutionary architecture. Take part in the development of products",
+   "job_category": "Software Development",
+   "job_family": "Software Development",
+   "is_intern": null,
+   "university_job": null
+  },
+  {
+   "id": "5b8f07ff-53e5-454a-9d12-9f9c6d35edf7",
+   "id_icims": "10611002",
+   "title": "Verification Student, Nitro Team ",
+   "normalized_location": "Tel Aviv-Yafo, Tel Aviv, ISR",
+   "location": "IL, Tel Aviv",
+   "job_path": "/en/jobs/10611002/verification-student-nitro-team",
+   "posted_date": "November 25, 2026",
+   "basic_qualifications": "- B.Sc student of Computer Engineering/Electrical Engineering (with at least 3 semesters left before graduation). <br/>- Open to working from the office location 2–3 days per week.<br/>-Please submit your application in Resume+Gradesheet as one PDF doc format. Include your course completion year, stream, and relevant university projects on your resume.<br/>",
+   "description_short": "Annapurna Labs is looking for talented student to help us develop the semiconductor platform which is based on revolutionary architecture.Take part in the development of products within disruptive system",
+   "job_category": "Software Development",
+   "job_family": "Software Development",
+   "is_intern": null,
+   "university_job": null
+  },
+  {
+   "id": "b1708430-2fce-4932-b6e1-d15e313fcb18",
+   "id_icims": "10599709",
+   "title": "Chip Design Student, Graviton Server",
+   "normalized_location": "Haifa, Haifa, ISR",
+   "location": "IL, Haifa",
+   "job_path": "/en/jobs/10599709/chip-design-student-graviton-server",
+   "posted_date": "November 16, 2026",
+   "basic_qualifications": "- BSc. undergrad student in Electrical Engineering / Computer Engineering. <br/>-Please include your CV and a grade sheet in a single PDF doc format file. Mention course completion date & GPA.",
+   "description_short": "Annapurna Labs, an Amazon team, designs and delivers high-end, custom silicon at the heart of AWS. Our chips don't just support the cloud; they define it. From Trainium, the purpose-built ML accelerator",
+   "job_category": "Software Development",
+   "job_family": "Software Development",
+   "is_intern": null,
+   "university_job": null
+  },
+  {
+   "id": "8c1ad771-773d-46cd-967b-4f5a8153ef9a",
+   "id_icims": "10617052",
+   "title": "Data Scientist, Prime Video Sports",
+   "normalized_location": "Tel Aviv-Yafo, Tel Aviv, ISR",
+   "location": "IL, Tel Aviv",
+   "job_path": "/en/jobs/10617052/data-scientist-prime-video-sports",
+   "posted_date": "November 30, 2026",
+   "basic_qualifications": "- Experience working as a Data Scientist<br/>- Experience with data scripting languages (e.g. SQL, Python, R etc.) or statistical/mathematical software (e.g. R, SAS, or Matlab)<br/>- Experience with machine learning/statistical modeling data analysis tools and techniques, and parameters that affect their performance<br/>- Experience applying theoretical models in an applied environment",
+   "description_short": "Come build the future of entertainment with us. Are you interested in helping shape the future of movies and television? Do you want to help define the next generation of how and what Amazon customers",
+   "job_category": "Data Science",
+   "job_family": "Science",
+   "is_intern": null,
+   "university_job": null
+  },
+  {
+   "id": "a75f3a79-f134-4695-980c-61d1f11f1b0b",
+   "id_icims": "10615294",
+   "title": "Sr. Technical Account Manager (Israel), EMEA Israel",
+   "normalized_location": "Tel Aviv-Yafo, Tel Aviv, ISR",
+   "location": "IL, Tel Aviv",
+   "job_path": "/en/jobs/10615294/sr-technical-account-manager-israel-emea-israel",
+   "posted_date": "November 30, 2026",
+   "basic_qualifications": "- 5+ years of technology domain areas (e.g., software development, cloud computing, AI/ML, systems engineering, infrastructure, security, networking, data & analytics) experience<br/>- Experience as a technical account nanager, consultant, solutions architect, platform engineer, systems engineer, cloud architect or in a similar role<br/>- Experience with operational parameters and troubleshooting for three (3) of the following: compute/storage/networking/CDN/databases/DevOps/big aata and analyti",
+   "description_short": "AWS Enterprise Support helps our most strategic customers build, run and grow on AWS with confidence. In Israel, our Technical Account Managers work with some of the country's best-known companies: fast-growing",
+   "job_category": "Solutions Architect",
+   "job_family": "Solution Architect",
+   "is_intern": null,
+   "university_job": null
+  }
+ ]
+}

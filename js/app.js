@@ -28,6 +28,43 @@ function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// ---------- Safe click handling ----------
+// Never build JavaScript inside an HTML attribute from data (an inline handler that calls fn with an id): the browser decodes
+// &#39; back to a quote before it runs the code, so data could break out. Instead, buttons carry
+// data-act="name" plus plain-text arguments (data-arg, data-arg2), and one listener calls
+// the named function from this allowlist. Each script registers its own actions.
+const ACTIONS = Object.create(null);
+
+function act(name, ...args) {
+  return `data-act="${escapeHtml(name)}"` + args.map((a, i) => ` data-arg${i ? i + 1 : ''}="${escapeHtml(a == null ? '' : a)}"`).join('');
+}
+
+function actArgs(el) {
+  const out = [];
+  for (let i = 1; ('arg' + (i > 1 ? i : '')) in el.dataset; i++) out.push(el.dataset['arg' + (i > 1 ? i : '')]);
+  return out;
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest && e.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  const fn = ACTIONS[el.dataset.act];
+  if (typeof fn === 'function') fn(...actArgs(el));
+});
+
+// <select data-change="name" data-arg="id">: calls name(id, value)
+document.addEventListener('change', e => {
+  const el = e.target.closest && e.target.closest('[data-change]');
+  if (!el) return;
+  const fn = ACTIONS[el.dataset.change];
+  if (typeof fn === 'function') fn(...actArgs(el), el.value);
+});
+
+// Ids that come from outside (an imported file) must look like ids.
+function isSafeId(id) {
+  return typeof id === 'string' && /^[\w:.-]{1,80}$/.test(id);
+}
+
 let toastTimer = null;
 
 function showToast(msg) {
@@ -62,7 +99,7 @@ window.addEventListener('beforeinstallprompt', e => {
 
 window.addEventListener('appinstalled', () => {
   document.getElementById('installBtn').classList.add('hidden');
-  showToast('Wall was added to your home screen');
+  showToast(t('Install Wall') + ' ✓');
 });
 
 async function installApp() {
@@ -75,7 +112,9 @@ async function installApp() {
 
 function renderInstallState() {
   const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-  document.getElementById('installedNote').classList.toggle('hidden', !standalone);
+  const note = document.getElementById('installedNote');
+  note.classList.toggle('hidden', !standalone);
+  note.innerText = standalone ? '✓ ' + t('Install Wall') : '';
   const ua = navigator.userAgent;
   document.getElementById('iosCard').classList.toggle('highlight', /iPhone|iPad|iPod/i.test(ua));
   document.getElementById('androidCard').classList.toggle('highlight', /Android/i.test(ua));

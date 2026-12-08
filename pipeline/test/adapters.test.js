@@ -161,7 +161,60 @@ test('ness: parses the careers API without recruiter fields', () => {
   assert.equal(j.title, "בודק/ת תוכנה ג'וניור");
   assert.equal(j.location, 'המרכז');
   assert.equal(j.posted_at, '2026-11-24T00:00:00.000Z');
-  assert.equal(j.url, 'https://www.ness-tech.co.il/careers/');
+  assert.equal(j.url, `https://www.ness-tech.co.il/careers/job/${j.source_id}`);
+  // Every job links to its own page, not to the generic careers page (review R2).
+  assert.equal(new Set(jobs.map((x) => x.url)).size, jobs.length);
   assert.equal(byId(jobs, '43693').location, 'השרון');
   assert.ok(!JSON.stringify(jobs).includes('@'), 'no emails copied');
+});
+
+test('amazon: parses search.json for Israel', async () => {
+  const amazon = await import('../adapters/custom/amazon.js');
+  const jobs = amazon.parse(json('amazon.json'));
+  assertShape(jobs);
+  const j = byId(jobs, '10612746');
+  assert.equal(j.title, 'Verification student');
+  assert.match(j.url, /^https:\/\/www\.amazon\.jobs\/en\/jobs\/10612746\//);
+  assert.doesNotMatch(j.location, /ISR$/);
+  assert.match(amazon.searchUrl(100), /normalized_country_code\[\]=ISR.*offset=100/);
+});
+
+test('apple: reads the hydration JSON embedded in the search page', async () => {
+  const apple = await import('../adapters/custom/apple.js');
+  const { jobs, total } = apple.parse(fx('apple.html'));
+  assertShape(jobs);
+  assert.equal(total, jobs.length);
+  const j = byId(jobs, '200697196-0865');
+  assert.equal(j.title, 'Camera System Student');
+  assert.equal(j.location, 'Herzliya');
+  assert.equal(j.url, 'https://jobs.apple.com/en-il/details/200697196-0865');
+  assert.throws(() => apple.parse('<html>no data</html>'), /not found/);
+});
+
+test('lever: EU region uses api.eu.lever.co', () => {
+  assert.equal(lever.apiUrl('mobileye', 'eu'), 'https://api.eu.lever.co/v0/postings/mobileye?mode=json');
+  assert.equal(lever.apiUrl('walkme'), 'https://api.lever.co/v0/postings/walkme?mode=json');
+});
+
+test("beersheva: reads open notices from the municipality's jobs page", async () => {
+  const beersheva = await import('../adapters/custom/beersheva.js');
+  const jobs = beersheva.parse(fx('beersheva.html'), new Date('2026-12-01T10:00:00Z'));
+  assertShape(jobs);
+  assert.equal(jobs.length, 2, 'the closed notice (deadline 2020) is dropped');
+  const j = byId(jobs, '1210');
+  assert.equal(j.title, 'מנהל/ת המוקד העירוני באגף השירות העירוני');
+  assert.equal(j.url, 'https://www.beer-sheva.muni.il/City/FreeInfo/Lists/List6/DispForm.aspx?ID=1210');
+  assert.equal(j.location, 'באר שבע');
+  assert.equal(j.posted_at.slice(0, 10), '2026-11-23');
+});
+
+test('datagov: maps fields and drops notices whose deadline passed', async () => {
+  const datagov = await import('../adapters/datagov.js');
+  const source = { resource: 'x', location: 'באר שבע', fields: { title: 'שם מכרז', id: 'מספר מכרז', deadline: 'תאריך אחרון להגשה', updated: 'תאריך עדכון', url: 'URL' } };
+  const jobs = datagov.parse(json('datagov.json'), source, new Date('2026-12-01T10:00:00Z'));
+  assertShape(jobs);
+  assert.deepEqual(jobs.map(j => j.source_id).sort(), ['57/2026', '80/2026']);
+  assert.equal(byId(jobs, '80/2026').title, 'סטודנט/ית לאגף החדשנות');
+  assert.equal(datagov.parseDate('10/12/2026 16:00:00').toISOString(), '2026-12-10T16:00:00.000Z');
+  assert.match(datagov.apiUrl('abc', 500), /resource_id=abc&limit=500&offset=500$/);
 });

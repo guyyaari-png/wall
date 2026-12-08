@@ -96,5 +96,7 @@ export function cleanTitle(t = '') {
     // Internal requisition codes: "… [76044504]", "… (Req 12345)", "… - 8213508"
     .replace(/\s*[[(](?:(?:req(?:uisition)?\.?\s*#?\s*|מס['׳]?\s*משרה\s*:?\s*)\d{3,}|\d{5,})[\])]\s*$/i, '')
     .replace(/\s+[-–]\s*\d{5,}\s*$/, '')
-    .trim();
+    .trim()
+    // "Chip Design Student, Chip Design Student" -> "Chip Design Student"
+    .replace(/^(.{4,}?)\s*,\s*\1$/iu, '$1');
 }

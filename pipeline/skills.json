@@ -1,0 +1,752 @@
+[
+ {
+  "en": "Python",
+  "he": "פייתון",
+  "group": "Programming"
+ },
+ {
+  "en": "Java",
+  "he": "ג׳אווה",
+  "group": "Programming"
+ },
+ {
+  "en": "JavaScript",
+  "he": "ג׳אווהסקריפט",
+  "group": "Programming"
+ },
+ {
+  "en": "TypeScript",
+  "he": "טייפסקריפט",
+  "group": "Programming"
+ },
+ {
+  "en": "C",
+  "he": "C",
+  "group": "Programming"
+ },
+ {
+  "en": "C++",
+  "he": "C++",
+  "group": "Programming"
+ },
+ {
+  "en": "C#",
+  "he": "C#",
+  "group": "Programming"
+ },
+ {
+  "en": "Go",
+  "he": "Go",
+  "group": "Programming"
+ },
+ {
+  "en": "Rust",
+  "he": "Rust",
+  "group": "Programming"
+ },
+ {
+  "en": "Kotlin",
+  "he": "Kotlin",
+  "group": "Programming"
+ },
+ {
+  "en": "Swift",
+  "he": "Swift",
+  "group": "Programming"
+ },
+ {
+  "en": "PHP",
+  "he": "PHP",
+  "group": "Programming"
+ },
+ {
+  "en": "Ruby",
+  "he": "Ruby",
+  "group": "Programming"
+ },
+ {
+  "en": "Scala",
+  "he": "Scala",
+  "group": "Programming"
+ },
+ {
+  "en": "MATLAB",
+  "he": "מטלאב",
+  "group": "Programming"
+ },
+ {
+  "en": "R",
+  "he": "R",
+  "group": "Programming"
+ },
+ {
+  "en": "Bash",
+  "he": "Bash",
+  "group": "Programming"
+ },
+ {
+  "en": "SQL",
+  "he": "SQL",
+  "group": "Programming"
+ },
+ {
+  "en": "React",
+  "he": "React",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "Angular",
+  "he": "Angular",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "Vue",
+  "he": "Vue",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "Node.js",
+  "he": "Node.js",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "Next.js",
+  "he": "Next.js",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "HTML",
+  "he": "HTML",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "CSS",
+  "he": "CSS",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "Tailwind CSS",
+  "he": "Tailwind CSS",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "Django",
+  "he": "Django",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "Flask",
+  "he": "Flask",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "Spring",
+  "he": "Spring",
+  "group": "Web & mobile"
+ },
+ {
+  "en": ".NET",
+  "he": ".NET",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "Android",
+  "he": "אנדרואיד",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "iOS",
+  "he": "iOS",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "React Native",
+  "he": "React Native",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "Flutter",
+  "he": "Flutter",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "REST APIs",
+  "he": "REST APIs",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "GraphQL",
+  "he": "GraphQL",
+  "group": "Web & mobile"
+ },
+ {
+  "en": "Machine Learning",
+  "he": "למידת מכונה",
+  "group": "Data & AI"
+ },
+ {
+  "en": "Deep Learning",
+  "he": "למידה עמוקה",
+  "group": "Data & AI"
+ },
+ {
+  "en": "Computer Vision",
+  "he": "ראייה ממוחשבת",
+  "group": "Data & AI"
+ },
+ {
+  "en": "NLP",
+  "he": "עיבוד שפה טבעית",
+  "group": "Data & AI"
+ },
+ {
+  "en": "LLMs",
+  "he": "מודלי שפה גדולים",
+  "group": "Data & AI"
+ },
+ {
+  "en": "PyTorch",
+  "he": "PyTorch",
+  "group": "Data & AI"
+ },
+ {
+  "en": "TensorFlow",
+  "he": "TensorFlow",
+  "group": "Data & AI"
+ },
+ {
+  "en": "Pandas",
+  "he": "Pandas",
+  "group": "Data & AI"
+ },
+ {
+  "en": "NumPy",
+  "he": "NumPy",
+  "group": "Data & AI"
+ },
+ {
+  "en": "Data Analysis",
+  "he": "ניתוח נתונים",
+  "group": "Data & AI"
+ },
+ {
+  "en": "Statistics",
+  "he": "סטטיסטיקה",
+  "group": "Data & AI"
+ },
+ {
+  "en": "Excel",
+  "he": "אקסל",
+  "group": "Data & AI"
+ },
+ {
+  "en": "Power BI",
+  "he": "Power BI",
+  "group": "Data & AI"
+ },
+ {
+  "en": "Tableau",
+  "he": "Tableau",
+  "group": "Data & AI"
+ },
+ {
+  "en": "Spark",
+  "he": "Spark",
+  "group": "Data & AI"
+ },
+ {
+  "en": "Algorithms",
+  "he": "אלגוריתמים",
+  "group": "Data & AI"
+ },
+ {
+  "en": "Signal Processing",
+  "he": "עיבוד אותות",
+  "group": "Data & AI"
+ },
+ {
+  "en": "AWS",
+  "he": "AWS",
+  "group": "Cloud & DevOps"
+ },
+ {
+  "en": "Azure",
+  "he": "Azure",
+  "group": "Cloud & DevOps"
+ },
+ {
+  "en": "Google Cloud",
+  "he": "Google Cloud",
+  "group": "Cloud & DevOps"
+ },
+ {
+  "en": "Docker",
+  "he": "Docker",
+  "group": "Cloud & DevOps"
+ },
+ {
+  "en": "Kubernetes",
+  "he": "Kubernetes",
+  "group": "Cloud & DevOps"
+ },
+ {
+  "en": "Linux",
+  "he": "לינוקס",
+  "group": "Cloud & DevOps"
+ },
+ {
+  "en": "Git",
+  "he": "Git",
+  "group": "Cloud & DevOps"
+ },
+ {
+  "en": "CI/CD",
+  "he": "CI/CD",
+  "group": "Cloud & DevOps"
+ },
+ {
+  "en": "Terraform",
+  "he": "Terraform",
+  "group": "Cloud & DevOps"
+ },
+ {
+  "en": "Jenkins",
+  "he": "Jenkins",
+  "group": "Cloud & DevOps"
+ },
+ {
+  "en": "Networking",
+  "he": "רשתות תקשורת",
+  "group": "Cloud & DevOps"
+ },
+ {
+  "en": "Manual Testing",
+  "he": "בדיקות ידניות",
+  "group": "QA"
+ },
+ {
+  "en": "Test Automation",
+  "he": "אוטומציה לבדיקות",
+  "group": "QA"
+ },
+ {
+  "en": "Selenium",
+  "he": "Selenium",
+  "group": "QA"
+ },
+ {
+  "en": "Playwright",
+  "he": "Playwright",
+  "group": "QA"
+ },
+ {
+  "en": "Cypress",
+  "he": "Cypress",
+  "group": "QA"
+ },
+ {
+  "en": "Appium",
+  "he": "Appium",
+  "group": "QA"
+ },
+ {
+  "en": "Postman",
+  "he": "Postman",
+  "group": "QA"
+ },
+ {
+  "en": "Jira",
+  "he": "Jira",
+  "group": "QA"
+ },
+ {
+  "en": "Embedded C",
+  "he": "Embedded C",
+  "group": "Hardware & embedded"
+ },
+ {
+  "en": "Verilog",
+  "he": "Verilog",
+  "group": "Hardware & embedded"
+ },
+ {
+  "en": "VHDL",
+  "he": "VHDL",
+  "group": "Hardware & embedded"
+ },
+ {
+  "en": "SystemVerilog",
+  "he": "SystemVerilog",
+  "group": "Hardware & embedded"
+ },
+ {
+  "en": "FPGA",
+  "he": "FPGA",
+  "group": "Hardware & embedded"
+ },
+ {
+  "en": "PCB Design",
+  "he": "תכנון כרטיסים (PCB)",
+  "group": "Hardware & embedded"
+ },
+ {
+  "en": "Analog Design",
+  "he": "תכנון אנלוגי",
+  "group": "Hardware & embedded"
+ },
+ {
+  "en": "RF",
+  "he": "RF",
+  "group": "Hardware & embedded"
+ },
+ {
+  "en": "Verification",
+  "he": "וריפיקציה",
+  "group": "Hardware & embedded"
+ },
+ {
+  "en": "RTOS",
+  "he": "RTOS",
+  "group": "Hardware & embedded"
+ },
+ {
+  "en": "Lab Equipment",
+  "he": "ציוד מעבדה",
+  "group": "Hardware & embedded"
+ },
+ {
+  "en": "Electronics",
+  "he": "אלקטרוניקה",
+  "group": "Hardware & embedded"
+ },
+ {
+  "en": "SolidWorks",
+  "he": "SolidWorks",
+  "group": "Engineering"
+ },
+ {
+  "en": "AutoCAD",
+  "he": "AutoCAD",
+  "group": "Engineering"
+ },
+ {
+  "en": "CATIA",
+  "he": "CATIA",
+  "group": "Engineering"
+ },
+ {
+  "en": "ANSYS",
+  "he": "ANSYS",
+  "group": "Engineering"
+ },
+ {
+  "en": "Mechanical Design",
+  "he": "תכן מכני",
+  "group": "Engineering"
+ },
+ {
+  "en": "Industrial Engineering",
+  "he": "הנדסת תעשייה וניהול",
+  "group": "Engineering"
+ },
+ {
+  "en": "Project Management",
+  "he": "ניהול פרויקטים",
+  "group": "Engineering"
+ },
+ {
+  "en": "Quality Assurance (manufacturing)",
+  "he": "הבטחת איכות בייצור",
+  "group": "Engineering"
+ },
+ {
+  "en": "Six Sigma",
+  "he": "Six Sigma",
+  "group": "Engineering"
+ },
+ {
+  "en": "BIM",
+  "he": "BIM",
+  "group": "Engineering"
+ },
+ {
+  "en": "Network Security",
+  "he": "אבטחת רשתות",
+  "group": "Cyber"
+ },
+ {
+  "en": "Penetration Testing",
+  "he": "בדיקות חדירה",
+  "group": "Cyber"
+ },
+ {
+  "en": "SOC",
+  "he": "SOC",
+  "group": "Cyber"
+ },
+ {
+  "en": "SIEM",
+  "he": "SIEM",
+  "group": "Cyber"
+ },
+ {
+  "en": "Reverse Engineering",
+  "he": "הנדסה לאחור",
+  "group": "Cyber"
+ },
+ {
+  "en": "Malware Analysis",
+  "he": "ניתוח נוזקות",
+  "group": "Cyber"
+ },
+ {
+  "en": "Cloud Security",
+  "he": "אבטחת ענן",
+  "group": "Cyber"
+ },
+ {
+  "en": "Cryptography",
+  "he": "קריפטוגרפיה",
+  "group": "Cyber"
+ },
+ {
+  "en": "Figma",
+  "he": "Figma",
+  "group": "Product & design"
+ },
+ {
+  "en": "UX Design",
+  "he": "עיצוב חוויית משתמש",
+  "group": "Product & design"
+ },
+ {
+  "en": "UI Design",
+  "he": "עיצוב ממשק",
+  "group": "Product & design"
+ },
+ {
+  "en": "Product Management",
+  "he": "ניהול מוצר",
+  "group": "Product & design"
+ },
+ {
+  "en": "User Research",
+  "he": "מחקר משתמשים",
+  "group": "Product & design"
+ },
+ {
+  "en": "Adobe Photoshop",
+  "he": "פוטושופ",
+  "group": "Product & design"
+ },
+ {
+  "en": "Adobe Illustrator",
+  "he": "אילוסטרייטור",
+  "group": "Product & design"
+ },
+ {
+  "en": "Video Editing",
+  "he": "עריכת וידאו",
+  "group": "Product & design"
+ },
+ {
+  "en": "Sales",
+  "he": "מכירות",
+  "group": "Business"
+ },
+ {
+  "en": "Business Development",
+  "he": "פיתוח עסקי",
+  "group": "Business"
+ },
+ {
+  "en": "Customer Service",
+  "he": "שירות לקוחות",
+  "group": "Business"
+ },
+ {
+  "en": "Customer Success",
+  "he": "הצלחת לקוחות",
+  "group": "Business"
+ },
+ {
+  "en": "Digital Marketing",
+  "he": "שיווק דיגיטלי",
+  "group": "Business"
+ },
+ {
+  "en": "SEO",
+  "he": "SEO",
+  "group": "Business"
+ },
+ {
+  "en": "Social Media",
+  "he": "רשתות חברתיות",
+  "group": "Business"
+ },
+ {
+  "en": "Content Writing",
+  "he": "כתיבת תוכן",
+  "group": "Business"
+ },
+ {
+  "en": "Copywriting",
+  "he": "קופירייטינג",
+  "group": "Business"
+ },
+ {
+  "en": "Google Ads",
+  "he": "Google Ads",
+  "group": "Business"
+ },
+ {
+  "en": "CRM",
+  "he": "CRM",
+  "group": "Business"
+ },
+ {
+  "en": "Salesforce",
+  "he": "Salesforce",
+  "group": "Business"
+ },
+ {
+  "en": "Accounting",
+  "he": "הנהלת חשבונות",
+  "group": "Finance & admin"
+ },
+ {
+  "en": "Bookkeeping",
+  "he": "הנהלת חשבונות סוג 2",
+  "group": "Finance & admin"
+ },
+ {
+  "en": "Financial Analysis",
+  "he": "ניתוח פיננסי",
+  "group": "Finance & admin"
+ },
+ {
+  "en": "Economics",
+  "he": "כלכלה",
+  "group": "Finance & admin"
+ },
+ {
+  "en": "Payroll",
+  "he": "שכר",
+  "group": "Finance & admin"
+ },
+ {
+  "en": "Procurement",
+  "he": "רכש",
+  "group": "Finance & admin"
+ },
+ {
+  "en": "Logistics",
+  "he": "לוגיסטיקה",
+  "group": "Finance & admin"
+ },
+ {
+  "en": "Supply Chain",
+  "he": "שרשרת אספקה",
+  "group": "Finance & admin"
+ },
+ {
+  "en": "SAP",
+  "he": "SAP",
+  "group": "Finance & admin"
+ },
+ {
+  "en": "Priority",
+  "he": "פריוריטי",
+  "group": "Finance & admin"
+ },
+ {
+  "en": "Office Administration",
+  "he": "אדמיניסטרציה",
+  "group": "Finance & admin"
+ },
+ {
+  "en": "Recruiting",
+  "he": "גיוס עובדים",
+  "group": "Finance & admin"
+ },
+ {
+  "en": "HR",
+  "he": "משאבי אנוש",
+  "group": "Finance & admin"
+ },
+ {
+  "en": "Hebrew",
+  "he": "עברית",
+  "group": "Languages"
+ },
+ {
+  "en": "English",
+  "he": "אנגלית",
+  "group": "Languages"
+ },
+ {
+  "en": "Arabic",
+  "he": "ערבית",
+  "group": "Languages"
+ },
+ {
+  "en": "Russian",
+  "he": "רוסית",
+  "group": "Languages"
+ },
+ {
+  "en": "French",
+  "he": "צרפתית",
+  "group": "Languages"
+ },
+ {
+  "en": "Spanish",
+  "he": "ספרדית",
+  "group": "Languages"
+ },
+ {
+  "en": "Amharic",
+  "he": "אמהרית",
+  "group": "Languages"
+ },
+ {
+  "en": "German",
+  "he": "גרמנית",
+  "group": "Languages"
+ },
+ {
+  "en": "Teamwork",
+  "he": "עבודת צוות",
+  "group": "Soft skills"
+ },
+ {
+  "en": "Communication",
+  "he": "תקשורת בין־אישית",
+  "group": "Soft skills"
+ },
+ {
+  "en": "Leadership",
+  "he": "מנהיגות",
+  "group": "Soft skills"
+ },
+ {
+  "en": "Problem Solving",
+  "he": "פתרון בעיות",
+  "group": "Soft skills"
+ },
+ {
+  "en": "Time Management",
+  "he": "ניהול זמן",
+  "group": "Soft skills"
+ },
+ {
+  "en": "Self-learning",
+  "he": "למידה עצמית",
+  "group": "Soft skills"
+ },
+ {
+  "en": "Presentation",
+  "he": "הצגה ופרזנטציה",
+  "group": "Soft skills"
+ }
+]
