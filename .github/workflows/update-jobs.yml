@@ -35,7 +35,7 @@ jobs:
         run: npm ci --prefix pipeline
 
       - name: Test
-        run: node --test pipeline/
+        run: npm test --prefix pipeline
 
       - name: Fetch jobs
         if: github.event_name != 'push'
