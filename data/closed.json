@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T11:45:32.049Z",
+  "updated_at": "2026-12-23T12:58:21.425Z",
   "jobs": [
     {
       "id": "sentinelone:7569175003",
@@ -360,6 +360,222 @@
       "company_id": "sodastream",
       "title": "נציג/ת שירות לקוחות",
       "closed_at": "2026-12-08T11:45:32.049Z"
+    },
+    {
+      "id": "deloitte:75.476",
+      "company_id": "deloitte",
+      "title": "כלכלן/ית | מינהלת הגמלאות, אגף החשב הכללי",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "deloitte:39.471",
+      "company_id": "deloitte",
+      "title": "Auditor / CPA – Audit & Assurance",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "pentera:EE.47F",
+      "company_id": "pentera",
+      "title": "Technical Support - Tier 1",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "xsight:A6.07A",
+      "company_id": "xsight",
+      "title": "Student Verification Engineer",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "upwind:93.57F",
+      "company_id": "upwind",
+      "title": "Technical Support Engineer- Student",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "abra:03.672",
+      "company_id": "abra",
+      "title": "AI & Automation Implementer – Student Position",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "amazon:10622283",
+      "company_id": "amazon",
+      "title": "Software Engineer Student, Virtual Platforms, Annapurna Labs",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "nanox:7D.270",
+      "company_id": "nanox",
+      "title": "DevOps Engineer",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "drsrada:B4.47C",
+      "company_id": "drsrada",
+      "title": "PMO Student - Temporary position",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "elbit:21270",
+      "company_id": "elbit",
+      "title": "Supply Chain Student",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "samsung:AE.47A",
+      "company_id": "samsung",
+      "title": "Computer Vision and 3D Imaging Algorithm Student",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "supercom:53.27A",
+      "company_id": "supercom",
+      "title": "Junior Product Designer",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "supercom:96.47E",
+      "company_id": "supercom",
+      "title": "Junior QA Automation Engineer",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "amazon:10612746",
+      "company_id": "amazon",
+      "title": "Verification student",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "iai:76046824",
+      "company_id": "iai",
+      "title": "סטודנט/ית לאדמיניסטרציה",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "iai:76047802",
+      "company_id": "iai",
+      "title": "סטודנט/ית לשיווק ותמיכה באדמיניסטרציה בלשכת מנהל המפעל",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "iai:76048424",
+      "company_id": "iai",
+      "title": "סטודנט/ית מזכיר/ת ראש מנהל",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "iai:76048490",
+      "company_id": "iai",
+      "title": "סטודנט/ית לכלכלה",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "iai:76049244",
+      "company_id": "iai",
+      "title": "סטודנט.ית לכלכלה",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "iai:76050120",
+      "company_id": "iai",
+      "title": "סטודנט/ית לניהול ספקים בתחום התחבורה",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "ness:43561",
+      "company_id": "ness",
+      "title": "בודק/ת תוכנה ג'וניור",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "ness:43715",
+      "company_id": "ness",
+      "title": "בודק/ת מתחיל/ה צוות דיגיטל",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "abra:68.37B",
+      "company_id": "abra",
+      "title": "AWS reselling SDR",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "augury:8929757002",
+      "company_id": "augury",
+      "title": "Hardware Validation & Automation Student",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "mobileye:fa8e04f5-58b3-49be-87a3-5dcc561fd48c",
+      "company_id": "mobileye",
+      "title": "SOC Analyst (Student position)",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "amazon:10582342",
+      "company_id": "amazon",
+      "title": "Junior SW Engineer - Virtual Platforms",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "amazon:10582178",
+      "company_id": "amazon",
+      "title": "Software Automation Student , Annapurna Labs",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "amazon:10579756",
+      "company_id": "amazon",
+      "title": "Junior Formal Verification Engineer, Annapurna Labs",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "connecteam:6192755004",
+      "company_id": "connecteam",
+      "title": "Junior Platform Engineer",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "amazon:10530739",
+      "company_id": "amazon",
+      "title": "Physical Design Engineer",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "riskified:8653104002",
+      "company_id": "riskified",
+      "title": "Junior Data Scientist",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "elbit:20898",
+      "company_id": "elbit",
+      "title": "סטודנט.ית לשיווק",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "elbit:20460",
+      "company_id": "elbit",
+      "title": "Avionics Systems Engineering Student",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "elbit:20104",
+      "company_id": "elbit",
+      "title": "Quality Engineering Student",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "parallelwireless:56786ab6-bdb3-41f2-b749-b77b7c834ef2",
+      "company_id": "parallelwireless",
+      "title": "Junior System Integration Engineer",
+      "closed_at": "2026-12-23T12:25:26.710Z"
+    },
+    {
+      "id": "netafim:A8.E69",
+      "company_id": "netafim",
+      "title": "Quality Control-Injection",
+      "closed_at": "2026-12-23T12:33:38.744Z"
     }
   ]
 }

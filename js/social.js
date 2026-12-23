@@ -70,6 +70,7 @@ async function signInWithGoogle() {
 
 async function signOut() {
   if (!COMMUNITY.enabled) return;
+  markProfileDirty(false);
   await COMMUNITY.sb.auth.signOut();
   showToast(t('Signed out'));
 }
@@ -83,6 +84,7 @@ async function onSession(session) {
   } else {
     leaveChannel();
   }
+  watchInbox();
   renderAccountButton();
   renderProfileView();
   refreshForYou();
@@ -241,6 +243,7 @@ function addSkill(text) {
 function removeSkill(value) {
   if (!draftSkills) return;
   draftSkills = draftSkills.filter(s => s !== value);
+  markProfileDirty();
   document.getElementById('skillChips').innerHTML = skillChipsHtml(draftSkills);
 }
 
@@ -263,6 +266,25 @@ function onSkillInput(event) {
   }
 }
 
+// Unsaved edits: the form is redrawn on every visit, language switch and photo change,
+// so what was typed is carried over until it is saved.
+let profileDirty = false;
+
+function markProfileDirty(on = true) {
+  profileDirty = on;
+  const note = document.getElementById('unsavedNote');
+  if (note) note.hidden = !on;
+}
+
+for (const type of ['input', 'change']) {
+  document.addEventListener(type, e => {
+    const el = e.target;
+    if (el.type !== 'file' && el.closest && el.closest('#profileForm')) markProfileDirty();
+  });
+}
+
+window.addEventListener('beforeunload', e => { if (profileDirty) e.preventDefault(); });
+
 function profileFormValues() {
   const f = document.getElementById('profileForm');
   const val = name => (f.elements[name] ? String(f.elements[name].value || '').trim() : '');
@@ -272,7 +294,8 @@ function profileFormValues() {
     about: val('about').slice(0, 1500),
     city: val('city').slice(0, 60),
     region: val('region'),
-    profession: val('profession'),
+    // Until roles.json has loaded the list is empty: keep the saved choice
+    profession: f.elements.profession.options.length > 1 ? val('profession') : myProfile().profession,
     looking_for: val('looking_for'),
     visibility: f.elements.visibility && f.elements.visibility.checked ? 'hidden' : 'members',
     open_to_work: Boolean(f.elements.open_to_work && f.elements.open_to_work.checked),
@@ -306,6 +329,7 @@ async function saveProfileFields(fields, message) {
     COMMUNITY.profile = { ...EMPTY_PROFILE, ...data };
     showToast(message || t('Profile saved'));
   }
+  if ('headline' in fields) markProfileDirty(false); // the whole form was saved, not just a photo or CV
   renderProfileView();
   renderAccountButton();
   refreshForYou();
@@ -322,6 +346,7 @@ function addListEntry(key) {
 }
 
 function removeListEntry(btn) {
+  markProfileDirty();
   btn.closest('.entry').remove();
 }
 
@@ -361,7 +386,8 @@ async function avatarHtml(p, size = 96, userId = '') {
 async function renderProfileView() {
   const el = document.getElementById('profileBody');
   if (!el) return;
-  const p = myProfile();
+  const p = { ...myProfile(), ...(profileDirty && document.getElementById('profileForm') ? profileFormValues() : {}) };
+  const openSections = new Set([...el.querySelectorAll('details[open]')].map(d => d.dataset.section));
   const account = signedIn()
     ? `<div class="notice"><b>${escapeHtml(t('Signed in as {x}.', { x: COMMUNITY.user.email || '' }))}</b> ${p.visibility === 'hidden' ? t('Hidden from others.') : t('Visible to members and recruiters.')} <button type="button" class="btn-ghost font-bold" onclick="signOut()">${t('Sign out')}</button></div>`
     : `<div class="notice"><b>${t('Saved on this device only.')}</b> ${COMMUNITY.enabled ? t('Sign in to share your profile and CV with recruiters and join the chat.') : t('Accounts, CV sharing and chat are coming soon.')} ${COMMUNITY.enabled ? `<button type="button" class="btn btn-primary btn-sm" onclick="openSignIn()">${t('Sign in')}</button>` : ''}</div>`;
@@ -400,11 +426,11 @@ async function renderProfileView() {
       </section>
 
       ${Object.entries(LIST_FIELDS).map(([key, def]) => `
-        <section class="panel p-5 sm:p-7">
-          <div class="flex items-center justify-between gap-3 mb-3"><h2 class="text-lg font-bold">${t(def.title)}</h2>
-            <button type="button" class="btn btn-secondary btn-sm" ${act('addListEntry', key)}>+ ${t(def.add)}</button></div>
+        <details class="panel profile-section" data-section="${key}" ${(p[key] && p[key].length) || openSections.has(key) ? 'open' : ''}>
+          <summary><h2 class="text-lg font-bold">${t(def.title)}</h2></summary>
           <div data-list="${key}" class="space-y-3">${(p[key] && p[key].length ? p[key] : [{}]).map(item => listEntryHtml(key, item)).join('')}</div>
-        </section>`).join('')}
+          <button type="button" class="btn btn-secondary btn-sm mt-3" ${act('addListEntry', key)}>+ ${t(def.add)}</button>
+        </details>`).join('')}
 
       ${COMMUNITY.enabled ? `<section class="panel p-5 sm:p-7">
         <h2 class="text-lg font-bold mb-1">${t('CV')}</h2>
@@ -425,9 +451,9 @@ async function renderProfileView() {
       </section>` : ''}
 
       <div class="profile-save">
+        <span id="unsavedNote" class="unsaved-note" role="status" ${profileDirty ? '' : 'hidden'}>${t('Unsaved changes')}</span>
         <button type="submit" class="btn btn-primary">${t('Save profile')}</button>
         <button type="button" class="btn btn-secondary" ${act('previewMyProfile')}>${t('Preview')}</button>
-        <button type="button" class="btn btn-secondary" onclick="showView('mine')">${t('My jobs')}</button>
       </div>
     </form>`;
 }
@@ -443,6 +469,7 @@ async function deleteMyAccount() {
   const { error } = await COMMUNITY.sb.rpc('delete_my_account');
   if (error) return showToast(t('Could not delete the account: {x}', { x: error.message }));
   await COMMUNITY.sb.auth.signOut();
+  markProfileDirty(false);
   localProfile = { ...EMPTY_PROFILE };
   persist('profile', localProfile);
   showToast(t('Your account was deleted'));
@@ -458,8 +485,8 @@ function hasJobPrefs() {
 function matchesMe(job) {
   const p = myProfile();
   if (p.profession && (job.role || 'other') !== p.profession) return false;
-  if (p.region && p.region !== 'remote' && job.region !== p.region && job.region !== 'remote') return false;
-  if (p.region === 'remote' && job.region !== 'remote') return false;
+  if (p.region && p.region !== 'remote' && job.region !== p.region && !isRemote(job)) return false;
+  if (p.region === 'remote' && !isRemote(job)) return false;
   if (p.looking_for && job.level !== p.looking_for) return false;
   return true;
 }
@@ -542,7 +569,7 @@ async function renderPeople() {
     COMMUNITY.names.set(p.id, p.full_name);
     const school = (p.education || [])[0];
     return `
-      <button class="person-card" ${act('openPerson', p.id)}>
+      <div class="person-cell"><button class="person-card" ${act('openPerson', p.id)}>
         ${await avatarHtml(p, 56)}
         <span class="min-w-0 flex-1">
           <span class="block font-bold truncate" dir="auto">${escapeHtml(p.full_name || t('Wall member'))}</span>
@@ -550,7 +577,7 @@ async function renderPeople() {
           <span class="block text-xs text-subtle truncate" dir="auto">${[p.profession ? roleName(p.profession) : '', p.city, school && school.school].filter(Boolean).map(escapeHtml).join(' · ')}</span>
         </span>
         ${p.cv_path ? '<span class="tag info">CV</span>' : ''}
-      </button>`;
+      </button><button class="btn-ghost text-sm person-dm" ${act('messagePerson', p.id)}>${t('Message')}</button></div>`;
   }));
   el.innerHTML = `<div class="people-grid">${cards.join('')}</div>`;
 }
@@ -669,177 +696,26 @@ async function reportItem(type, id) {
 
 async function blockPerson(id) {
   if (COMMUNITY.blocks.has(id)) {
-    await COMMUNITY.sb.from('blocks').delete().eq('blocker', COMMUNITY.user.id).eq('blocked', id);
+    const { error } = await COMMUNITY.sb.from('blocks').delete().eq('blocker', COMMUNITY.user.id).eq('blocked', id);
+    if (error) return showToast(t('That did not work. Try again.'));
     COMMUNITY.blocks.delete(id);
     showToast(t('Unblocked'));
   } else {
     if (!window.confirm(t('Block this person? You will not see their messages and they cannot message you.'))) return;
-    await COMMUNITY.sb.from('blocks').insert({ blocker: COMMUNITY.user.id, blocked: id });
+    const { error } = await COMMUNITY.sb.from('blocks').insert({ blocker: COMMUNITY.user.id, blocked: id });
+    if (error) return showToast(t('That did not work. Try again.'));
     COMMUNITY.blocks.add(id);
     showToast(t('Blocked'));
   }
   openPerson(id);
 }
 
-// ---------- Chat ----------
-async function messagePerson(id) {
-  const me = COMMUNITY.user.id;
-  const [a, b] = me < id ? [me, id] : [id, me];
-  let { data } = await COMMUNITY.sb.from('conversations').select('*').eq('user_a', a).eq('user_b', b).maybeSingle();
-  if (!data) {
-    const res = await COMMUNITY.sb.from('conversations').insert({ user_a: a, user_b: b }).select().single();
-    if (res.error) return showToast(t('Could not start the chat: {x}', { x: res.error.message }));
-    data = res.data;
-  }
-  COMMUNITY.chat = { kind: 'dm', id: data.id, other: id };
-  showView('chat');
-}
-
-function openRoom(id) {
-  COMMUNITY.chat = { kind: 'room', id };
-  renderChat();
-}
-
-function openConversation(id, other) {
-  COMMUNITY.chat = { kind: 'dm', id, other };
-  renderChat();
-}
-
-function leaveChannel() {
-  if (COMMUNITY.channel) {
-    COMMUNITY.sb.removeChannel(COMMUNITY.channel);
-    COMMUNITY.channel = null;
-  }
-}
-
-async function namesFor(ids) {
-  const missing = [...new Set(ids)].filter(id => !COMMUNITY.names.has(id));
-  if (missing.length) {
-    const { data } = await COMMUNITY.sb.from('profiles').select('id, full_name').in('id', missing);
-    for (const p of data || []) COMMUNITY.names.set(p.id, p.full_name || t('Wall member'));
-    for (const id of missing) if (!COMMUNITY.names.has(id)) COMMUNITY.names.set(id, t('Wall member'));
-  }
-}
-
-function messageHtml(m) {
-  const mine = m.sender_id === COMMUNITY.user.id;
-  const name = mine ? t('You') : COMMUNITY.names.get(m.sender_id) || t('Wall member');
-  const time = new Date(m.created_at).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
-  return `
-    <div class="msg ${mine ? 'mine' : ''}" data-id="${escapeHtml(String(m.id))}">
-      <div class="msg-meta">${mine ? '' : `<button class="msg-name" ${act('openPerson', m.sender_id)}>${escapeHtml(name)}</button>`}<span>${escapeHtml(time)}</span>
-        ${mine ? '' : `<button class="msg-report" ${act('reportItem', 'message', String(m.id))} aria-label="${escapeHtml(t('Report message'))}">⚑</button>`}</div>
-      <div class="msg-body" dir="auto">${escapeHtml(m.body)}</div>
-    </div>`;
-}
-
-function roomName(r) {
-  if (LANG !== 'he') return r.name;
-  return r.id === 'general' ? 'כללי' : roleName(r.id) || r.name;
-}
-
-async function renderChat() {
-  const el = document.getElementById('chatBody');
-  if (!el) return;
-  if (!signedIn()) {
-    el.innerHTML = signInGate('Sign in to join the chat');
-    return;
-  }
-  const me = COMMUNITY.user.id;
-  const [{ data: rooms }, { data: convs }] = await Promise.all([
-    COMMUNITY.sb.from('rooms').select('*').order('sort'),
-    COMMUNITY.sb.from('conversations').select('*').order('last_at', { ascending: false }).limit(50)
-  ]);
-  const others = (convs || []).map(c => (c.user_a === me ? c.user_b : c.user_a));
-  await namesFor(others);
-  if (!COMMUNITY.chat) {
-    const myRoom = myProfile().profession && (rooms || []).some(r => r.id === myProfile().profession) ? myProfile().profession : 'general';
-    COMMUNITY.chat = { kind: 'room', id: myRoom };
-  }
-  const cur = COMMUNITY.chat;
-  const title = cur.kind === 'room'
-    ? escapeHtml(roomName((rooms || []).find(r => r.id === cur.id) || { name: t('Room') }))
-    : escapeHtml(COMMUNITY.names.get(cur.other) || t('Private chat'));
-
-  el.innerHTML = `
-    <div class="chat">
-      <aside class="chat-side">
-        <p class="chat-label">${t('Rooms')}</p>
-        ${(rooms || []).map(r => `<button class="chat-item ${cur.kind === 'room' && cur.id === r.id ? 'on' : ''}" ${act('openRoom', r.id)}># ${escapeHtml(roomName(r))}</button>`).join('')}
-        <p class="chat-label mt-4">${t('Private messages')}</p>
-        ${(convs || []).length ? (convs || []).map(c => {
-          const other = c.user_a === me ? c.user_b : c.user_a;
-          return `<button class="chat-item ${cur.kind === 'dm' && cur.id === c.id ? 'on' : ''}" ${act('openConversation', c.id, other)}>${escapeHtml(COMMUNITY.names.get(other) || t('Wall member'))}</button>`;
-        }).join('') : `<p class="text-sm text-subtle px-3">${t("Open someone's profile and tap Message.")}</p>`}
-      </aside>
-      <section class="chat-main">
-        <header class="chat-head"><b>${cur.kind === 'room' ? '# ' : ''}${title}</b>${cur.kind === 'dm' ? `<button class="btn-ghost text-sm" ${act('openPerson', cur.other)}>${t('View profile')}</button>` : `<span class="text-sm text-subtle">${t('Be kind. No CVs or phone numbers in public rooms.')}</span>`}</header>
-        <div id="chatMessages" class="chat-messages"><div class="skeleton"></div></div>
-        <form class="chat-compose" onsubmit="sendMessage(event)">
-          <input id="chatInput" class="field" maxlength="2000" placeholder="${t('Write a message')}" autocomplete="off" dir="auto">
-          <button class="btn btn-primary">${t('Send')}</button>
-        </form>
-      </section>
-    </div>`;
-  await loadMessages();
-}
-
-async function loadMessages() {
-  const cur = COMMUNITY.chat;
-  const col = cur.kind === 'room' ? 'room_id' : 'conversation_id';
-  const { data, error } = await COMMUNITY.sb.from('messages').select('*').eq(col, cur.id).order('created_at', { ascending: false }).limit(80);
-  const box = document.getElementById('chatMessages');
-  if (error) {
-    box.innerHTML = `<p class="muted p-4">${escapeHtml(t('Could not load messages: {x}', { x: error.message }))}</p>`;
-    return;
-  }
-  const msgs = (data || []).reverse().filter(m => !COMMUNITY.blocks.has(m.sender_id));
-  await namesFor(msgs.map(m => m.sender_id));
-  box.innerHTML = msgs.length ? msgs.map(messageHtml).join('') : `<p class="muted p-6 text-center">${t('No messages yet. Start the conversation!')}</p>`;
-  box.scrollTop = box.scrollHeight;
-
-  leaveChannel();
-  COMMUNITY.channel = COMMUNITY.sb.channel(`${col}:${cur.id}`)
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `${col}=eq.${cur.id}` }, async payload => {
-      const m = payload.new;
-      if (COMMUNITY.blocks.has(m.sender_id) || document.querySelector(`.msg[data-id="${CSS.escape(String(m.id))}"]`)) return;
-      await namesFor([m.sender_id]);
-      const b = document.getElementById('chatMessages');
-      if (!b) return;
-      if (!b.querySelector('.msg')) b.innerHTML = '';
-      b.insertAdjacentHTML('beforeend', messageHtml(m));
-      b.scrollTop = b.scrollHeight;
-    })
-    .subscribe();
-}
-
-async function sendMessage(event) {
-  event.preventDefault();
-  const input = document.getElementById('chatInput');
-  const body = input.value.trim();
-  if (!body) return;
-  const cur = COMMUNITY.chat;
-  const row = cur.kind === 'room' ? { room_id: cur.id, body } : { conversation_id: cur.id, body };
-  input.value = '';
-  const { data, error } = await COMMUNITY.sb.from('messages').insert(row).select().single();
-  if (error) {
-    input.value = body;
-    return showToast(t('Could not send: {x}', { x: error.message }));
-  }
-  const b = document.getElementById('chatMessages');
-  if (b && !b.querySelector(`.msg[data-id="${CSS.escape(String(data.id))}"]`)) {
-    if (!b.querySelector('.msg')) b.innerHTML = '';
-    b.insertAdjacentHTML('beforeend', messageHtml(data));
-    b.scrollTop = b.scrollHeight;
-  }
-}
-
 // ---------- Click actions (see act() in js/app.js) ----------
 Object.assign(ACTIONS, {
   removeSkill,
   previewMyProfile,
-  addListEntry, openCv, openPerson, requestConnection, acceptConnection, messagePerson,
-  reportItem, blockPerson, openRoom, openConversation
+  addListEntry, openCv, openPerson, requestConnection, acceptConnection,
+  reportItem, blockPerson
 });
 
 // ---------- Start ----------

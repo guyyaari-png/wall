@@ -1,6 +1,6 @@
 // Network first so updates show right away; the cached copy is used when offline
-const CACHE = 'wall-v23';
-const SHELL = ['./', './index.html', './css/app.css?v=23', './js/space.js?v=23', './js/i18n.js?v=23', './js/config.js?v=23', './js/analytics.js?v=23', './js/app.js?v=23', './js/social.js?v=23', './js/ads.js?v=23', './js/suggest.js?v=23', './js/jobs.js?v=23', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'wall-v27';
+const SHELL = ['./', './index.html', './css/app.css?v=27', './css/clean.css?v=27', './js/space.js?v=27', './js/i18n.js?v=27', './js/config.js?v=27', './js/analytics.js?v=27', './js/app.js?v=27', './js/social.js?v=27', './js/chat.js?v=27', './js/ads.js?v=27', './js/suggest.js?v=27', './js/jobs.js?v=27', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();

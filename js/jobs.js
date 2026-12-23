@@ -8,6 +8,8 @@ const STALE_DAYS = 60;
 const FOLLOW_UP_DAYS = 14;
 const VIEWS = ['home', 'jobs', 'companies', 'mine', 'employers', 'profile', 'people', 'person', 'chat'];
 
+const VIEW_TITLES = { jobs: 'Jobs', companies: 'Companies', mine: 'My jobs', employers: 'For employers', profile: 'My profile', people: 'People', person: 'People', chat: 'Chat' };
+
 const LEVELS = { student: 'Student job', intern: 'Internship', junior: 'Junior' };
 const LEVEL_SHORT = { student: 'Student', intern: 'Intern', junior: 'Junior' };
 const REGIONS = { center: 'Center', north: 'North', south: 'South', jerusalem: 'Jerusalem', remote: 'Remote', other: 'Israel' };
@@ -53,6 +55,10 @@ const previousVisit = Date.parse(store('lastVisit', '')) || 0;
 // ---------- Views (tabs) ----------
 function showView(name, opts = {}) {
   if (!VIEWS.includes(name)) name = 'jobs';
+  const from = document.body.dataset.page;
+  const moved = Boolean(from && from !== name);
+  // Remember where the visitor was on the page they leave, so Back returns to the same spot.
+  if (moved && !opts.replace) history.replaceState({ y: window.scrollY, shown: shownJobs }, '');
   // Each page has its own accent colour; every button on it uses that one colour.
   document.body.dataset.page = name;
   window.dispatchEvent(new Event('wall:navigate'));
@@ -63,7 +69,10 @@ function showView(name, opts = {}) {
     if (on) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   });
-  if (location.hash.slice(1) !== name) history.replaceState(null, '', location.search + '#' + name);
+  if (location.hash.slice(1) !== name) {
+    history[moved && !opts.replace ? 'pushState' : 'replaceState'](null, '', location.pathname + location.search + '#' + name);
+  }
+  document.title = VIEW_TITLES[name] ? `${t(VIEW_TITLES[name])} | Wall` : t('Wall | Student and junior jobs in Israel');
   if (name === 'mine') renderMine();
   if (name === 'home') renderHome();
   if (name === 'employers') renderEmployers();
@@ -72,23 +81,40 @@ function showView(name, opts = {}) {
   if (name === 'chat') renderChat();
   if (name !== 'chat' && typeof leaveChannel === 'function' && COMMUNITY.enabled) leaveChannel();
   if (typeof analytics !== 'undefined') analytics.pageview();
+  if (moved) {
+    const view = document.querySelector(`main[data-view="${name}"]`);
+    view.setAttribute('tabindex', '-1');
+    view.focus({ preventScroll: true });
+  }
   if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-function routeFromHash() {
+function routeFromHash(opts = {}) {
   const id = location.hash.slice(1);
-  if (VIEWS.includes(id)) return showView(id);
+  if (VIEWS.includes(id)) return showView(id, opts);
   if (id && document.getElementById(id)) return scrollToSection(id);
   // A shared search link opens straight on the results.
-  showView(hasFilters() ? 'jobs' : 'home');
+  showView(hasFilters() ? 'jobs' : 'home', opts);
 }
 
-window.addEventListener('hashchange', routeFromHash);
+// Back / Forward (and a hash typed by hand): restore the filters, the view and the scroll position.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('popstate', e => {
+  const state = e.state || {};
+  clearTimeout(searchTimer);
+  readFiltersFromUrl();
+  shownJobs = state.shown || PAGE_SIZE;
+  document.getElementById('jobSearch').value = filters.q;
+  renderBoard();
+  routeFromHash({ replace: true });
+  if (state.y) window.scrollTo({ top: state.y, behavior: 'instant' });
+});
 
 // ---------- Filters in the URL (shareable searches) ----------
 function readFiltersFromUrl() {
-  for (const key of ['q', 'role', 'sector', 'level', 'region', 'company']) filters[key] = PARAMS.get(key) || '';
-  filters.quick = (PARAMS.get('only') || '').split(',').filter(k => QUICK[k]);
+  const params = new URLSearchParams(location.search);
+  for (const key of ['q', 'role', 'sector', 'level', 'region', 'company']) filters[key] = params.get(key) || '';
+  filters.quick = (params.get('only') || '').split(',').filter(k => QUICK[k]);
 }
 
 function searchUrl(f = filters) {
@@ -285,12 +311,21 @@ function dateText(job) {
   return '';
 }
 
-// In English, Hebrew place names become the area name; in Hebrew, place names stay as written.
+function isRemote(job) {
+  return job.region === 'remote' || hasTag(job, 'remote');
+}
+
+function inRegion(job, region) {
+  return region === 'remote' ? isRemote(job) : job.region === region;
+}
+
+// Known place names are shown in the interface language (placeIn, js/i18n.js).
+// An unknown Hebrew name becomes the area name in English.
 function placeText(job) {
   const parts = String(job.location || '')
     .replace(/\bisrael\s*[-–]\s*/gi, '')
     .split(/\s*[,|]\s*/)
-    .map(p => p.trim())
+    .map(p => placeIn(p.trim(), LANG))
     .filter(p => p && !/^(israel|il|isr)$/i.test(p) && !/district$/i.test(p));
   // Drop parts already contained in an earlier one ("Tel Aviv-Yafo, Tel Aviv").
   const loc = parts
@@ -316,19 +351,37 @@ function findJob(id) {
 }
 
 // ---------- Filtering ----------
+// Everything a job can be found by, in English and Hebrew whatever the interface language is.
+const searchText = new WeakMap();
+function searchTextOf(j) {
+  if (!searchText.has(j)) {
+    const c = companyOf(j);
+    const s = board.sectors.find(x => x.id === sectorOf(j)) || {};
+    const r = board.roles.find(x => x.id === (j.role || 'other')) || {};
+    const both = text => [text, HE[text]];
+    const places = String(j.location || '').split(/\s*[,|]\s*/).flatMap(p => [p, placeIn(p, 'en'), placeIn(p, 'he')]);
+    const text = normalize([j.title, ...places, ...both(REGIONS[j.region]), c.name_he, c.name_en, s.name_en, s.name_he, r.name_en, r.name_he,
+      ...both(LEVEL_SHORT[j.level]), ...(isRemote(j) ? both('Remote') : [])].join(' '));
+    searchText.set(j, text + ' ' + text.replace(/-/g, ' '));
+  }
+  return searchText.get(j);
+}
+
+// Other forms of the same word
+const SEARCH_ALIASES = { 'סטודנטית': 'סטודנט', 'סטודנטים': 'סטודנט', 'מתמחה': 'התמחות', internship: 'intern', students: 'student' };
+
 function matchingJobs(f = filters, ignore = '') {
   const terms = normalize(f.q).split(' ').filter(Boolean);
   return board.jobs.filter(j => {
-    const c = companyOf(j);
     if (ignore !== 'sector' && f.sector && sectorOf(j) !== f.sector) return false;
     if (ignore !== 'level' && f.level && j.level !== f.level) return false;
     if (ignore !== 'role' && f.role && (j.role || 'other') !== f.role) return false;
-    if (f.region && j.region !== f.region) return false;
+    if (ignore !== 'region' && f.region && !inRegion(j, f.region)) return false;
     if (f.company && j.company_id !== f.company) return false;
     for (const k of f.quick || []) if (ignore !== k && QUICK[k] && !QUICK[k].test(j)) return false;
     if (terms.length) {
-      const hay = normalize([j.title, j.location, REGIONS[j.region], c.name_he, c.name_en, sectorName(sectorOf(j)), roleName(j.role), LEVEL_SHORT[j.level]].join(' '));
-      if (!terms.every(t => hay.includes(t))) return false;
+      const hay = searchTextOf(j);
+      if (!terms.every(w => hay.includes(w) || (SEARCH_ALIASES[w] && hay.includes(SEARCH_ALIASES[w])))) return false;
     }
     return true;
   });
@@ -339,6 +392,7 @@ function hasFilters(f = filters) {
 }
 
 function update(changes) {
+  clearTimeout(searchTimer); // a search still waiting to run must not undo this change
   Object.assign(filters, changes);
   shownJobs = PAGE_SIZE;
   writeFiltersToUrl();
@@ -360,8 +414,10 @@ function toggleQuick(key) {
 }
 
 function filterCompany(id) {
+  // Start clean: a filter left over from earlier could hide the jobs the company card promised.
+  document.getElementById('jobSearch').value = '';
   showView('jobs', { keepScroll: true });
-  update({ company: id });
+  update({ ...EMPTY_FILTERS, quick: [], company: id });
   document.getElementById('board').scrollIntoView({ behavior: 'smooth' });
 }
 
@@ -397,7 +453,9 @@ function trackApply(id) {
 // ---------- Saved and applied ----------
 function toggleSaveJob(id) {
   if (saved[id]) {
+    const before = saved[id];
     delete saved[id];
+    showToast(t('Removed from saved'), () => { saved[id] = before; persist('saved', saved); refreshAfterChange(); });
   } else {
     const job = findJob(id);
     if (!job) return;
@@ -411,7 +469,9 @@ function toggleSaveJob(id) {
 
 function toggleApplied(id) {
   if (applied[id]) {
+    const before = applied[id];
     delete applied[id];
+    showToast(t('Application removed'), () => { applied[id] = before; persist('applied', applied); refreshAfterChange(); });
   } else {
     const job = findJob(id) || saved[id];
     if (!job) return;
@@ -488,7 +548,11 @@ function openAlert(id) {
 }
 
 function deleteAlert(id) {
+  const at = alerts.findIndex(a => a.id === id);
+  if (at < 0) return;
+  const before = alerts[at];
   alerts = alerts.filter(a => a.id !== id);
+  showToast(t('Search deleted'), () => { alerts.splice(at, 0, before); persist('alerts', alerts); renderMine(); });
   persist('alerts', alerts);
   renderMine();
 }
@@ -542,6 +606,7 @@ function renderBoard() {
   renderJobList();
   const search = document.getElementById('jobSearch');
   if (document.activeElement !== search) search.value = filters.q;
+  renderRegionCounts();
   document.getElementById('regionFilter').value = filters.region;
   document.getElementById('clearAllBtn').classList.toggle('hidden', !hasFilters());
   const more = [filters.sector, filters.region].filter(Boolean).length;
@@ -551,6 +616,15 @@ function renderBoard() {
 function renderTrust() {
   const el = document.getElementById('checkedAt');
   el.innerText = board.updatedAt ? t('Checked {t}', { t: timeAgo(Date.parse(board.updatedAt)) }) : '';
+}
+
+function renderRegionCounts() {
+  if (!board.loaded) return;
+  const pool = matchingJobs(filters, 'region');
+  for (const o of document.getElementById('regionFilter').options) {
+    const n = o.value ? pool.filter(j => inRegion(j, o.value)).length : pool.length;
+    o.textContent = `${t(o.dataset.en)} (${n})`;
+  }
 }
 
 function renderLevelFilter() {
@@ -584,6 +658,13 @@ function renderRoleChips() {
     `<button ${act('setRole', '')} class="role-chip ${filters.role ? '' : 'on'}" aria-pressed="${!filters.role}">${t('All roles')} <span>${pool.length}</span></button>`,
     ...ids.map(id => `<button ${act('setRole', id)} class="role-chip ${filters.role === id ? 'on' : ''}" aria-pressed="${filters.role === id}">${escapeHtml(roleName(id))} <span>${counts[id] || 0}</span></button>`)
   ].join('');
+  // A role chosen elsewhere (Home, suggestions) may sit outside the visible part of the row.
+  const row = document.getElementById('roleChips');
+  const on = row.querySelector('.role-chip.on');
+  if (filters.role && on) {
+    const a = row.getBoundingClientRect(), b = on.getBoundingClientRect();
+    if (b.left < a.left || b.right > a.right) row.scrollLeft += b.left - a.left - (a.width - b.width) / 2;
+  }
 }
 
 function renderSectorList() {
@@ -593,23 +674,37 @@ function renderSectorList() {
   const ids = (board.sectors.length ? board.sectors.map(s => s.id) : Object.keys(counts)).filter(id => counts[id] || filters.sector === id);
 
   document.getElementById('sectorList').innerHTML = `
-    <button ${act('setSector', '')} class="sector-option ${filters.sector ? '' : 'active'}"><span>${t('All industries')}</span><span class="count">${pool.length}</span></button>
+    <button ${act('setSector', '')} aria-pressed="${!filters.sector}" class="sector-option ${filters.sector ? '' : 'active'}"><span>${t('All industries')}</span><span class="count">${pool.length}</span></button>
     ${ids.map(id => `
-      <button ${act('setSector', id)} class="sector-option ${filters.sector === id ? 'active' : ''}">
+      <button ${act('setSector', id)} aria-pressed="${filters.sector === id}" class="sector-option ${filters.sector === id ? 'active' : ''}">
         <span>${escapeHtml(sectorName(id))}</span><span class="count">${counts[id] || 0}</span>
       </button>`).join('')}`;
 }
 
-function renderActiveFilters() {
+function activeFilterLabels() {
   const chips = [];
   if (filters.company) chips.push(['company', t('Company') + ': ' + companyName(board.companies[filters.company] || { id: filters.company })]);
   if (filters.role) chips.push(['role', t('Role') + ': ' + roleName(filters.role)]);
   if (filters.sector) chips.push(['sector', t('Industry') + ': ' + sectorName(filters.sector)]);
   if (filters.region) chips.push(['region', t('Area') + ': ' + t(REGIONS[filters.region])]);
   if (filters.q) chips.push(['q', t('Search') + ': ' + filters.q]);
-  document.getElementById('activeFilters').innerHTML = chips
+  return chips;
+}
+
+function renderActiveFilters() {
+  document.getElementById('activeFilters').innerHTML = activeFilterLabels()
     .map(([k, label]) => `<button ${act('clearFilter', k)} class="chip" aria-label="${escapeHtml(t('Remove {x}', { x: label }))}">${escapeHtml(label)} ${ICON_X}</button>`)
     .join('');
+}
+
+// No results: which single filter could be dropped, and how many jobs that would give.
+function dropOneFilter() {
+  const options = activeFilterLabels().map(([key, label]) => ({ key, label, f: { ...filters, [key]: '' }, action: act('clearFilter', key) }));
+  if (filters.level) options.push({ label: t(LEVEL_SHORT[filters.level]), f: { ...filters, level: '' }, action: act('clearFilter', 'level') });
+  for (const k of filters.quick) options.push({ label: t(QUICK[k].label), f: { ...filters, quick: filters.quick.filter(x => x !== k) }, action: act('toggleQuick', k) });
+  if (options.length < 2) return '';
+  return options.map(o => ({ ...o, n: matchingJobs(o.f).length })).filter(o => o.n)
+    .map(o => `<button ${o.action} class="pill">${escapeHtml(t('Without {x} ({n})', { x: o.label, n: o.n }))}</button>`).join('');
 }
 
 function emptyState(title, text, action) {
@@ -647,8 +742,9 @@ function renderJobList() {
 
   if (!jobs.length) {
     more.classList.add('hidden');
-    list.innerHTML = emptyState(t('No jobs match this search'), t('Try removing a filter or searching for another word.'),
-      `<button ${act('clearAllFilters')} class="btn btn-secondary">${t('Clear all filters')}</button>`);
+    const drop = dropOneFilter();
+    list.innerHTML = emptyState(t('No jobs match this search'), t(drop ? 'Together, these filters hide everything. Drop one:' : 'Try removing a filter or searching for another word.'),
+      `${drop ? `<div class="flex flex-wrap justify-center gap-2 mb-4">${drop}</div>` : ''}<button ${act('clearAllFilters')} class="btn btn-secondary">${t('Clear all filters')}</button>`);
     return;
   }
 
@@ -698,14 +794,14 @@ function jobRow(job) {
       <div class="min-w-0 flex-1">
         <div class="flex items-start justify-between gap-3">
           <h3 class="job-title"><a href="${url}" target="_blank" rel="noopener" dir="auto" ${act('trackApply', job.id)}>${escapeHtml(job.title)}</a></h3>
-          <button ${act('toggleSaveJob', job.id)} class="icon-btn ${isSaved ? 'on' : ''}" aria-pressed="${isSaved}" aria-label="${isSaved ? t('Remove from saved') : t('Save job')}" ${live || isSaved ? '' : 'disabled'}>${isSaved ? ICON_HEART_FILLED : ICON_HEART}</button>
+          <button ${act('toggleSaveJob', job.id)} class="icon-btn ${isSaved ? 'on' : ''}" aria-pressed="${isSaved}" aria-label="${escapeHtml((isSaved ? t('Remove from saved') : t('Save job')) + ': ' + src.title)}" ${live || isSaved ? '' : 'disabled'}>${isSaved ? ICON_HEART_FILLED : ICON_HEART}</button>
         </div>
         <p class="text-sm muted mt-1">${meta}</p>
         <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
           ${live ? jobChips(live) : closedChip(job.id)}
         </div>
         <div class="flex flex-wrap items-center gap-2 mt-3.5">
-          ${live ? `<a href="${url}" target="_blank" rel="noopener" class="btn btn-primary py-2.5" ${act('trackApply', job.id)}>${t('Apply on company site')} ${ICON_EXTERNAL}</a>` : ''}
+          ${live ? `<a href="${url}" target="_blank" rel="noopener" class="btn btn-primary py-2.5" ${act('trackApply', job.id)}><span class="label-long">${t('Apply on company site')}</span><span class="label-short">${t('Apply')}</span> ${ICON_EXTERNAL}</a>` : ''}
           <button ${act('toggleApplied', job.id)} class="applied-btn ${isApplied ? 'on' : ''}" aria-pressed="${isApplied}">${isApplied ? ICON_CHECK + ' ' + t('Applied') : t('Mark as applied')}</button>
           ${host ? `<span class="source-note" dir="auto">${escapeHtml(t('Direct from {x}', { x: host }))}</span>` : ''}
         </div>
@@ -714,6 +810,12 @@ function jobRow(job) {
 }
 
 // ---------- Rendering: companies ----------
+let showAllCompanies = false;
+function setCompanyScope(scope) {
+  showAllCompanies = scope === 'all';
+  renderCompanies();
+}
+
 function renderCompanies() {
   const el = document.getElementById('companyList');
   if (!board.companyList.length) {
@@ -725,10 +827,17 @@ function renderCompanies() {
   const jobCounts = {};
   board.jobs.forEach(j => { jobCounts[j.company_id] = (jobCounts[j.company_id] || 0) + 1; });
 
+  // Hiring companies first; a search always looks through all of them.
+  const hiring = board.companyList.filter(c => jobCounts[c.id]).length;
+  const all = showAllCompanies || !hiring || Boolean(q);
+  document.getElementById('companyScope').innerHTML = !hiring ? '' : [['hiring', t('Hiring now'), hiring, !all], ['all', t('All'), board.companyList.length, all]]
+    .map(([k, label, n, on]) => `<button ${act('setCompanyScope', k)} class="${on ? 'active' : ''}" aria-pressed="${on}">${label} <span class="seg-count">${n}</span></button>`).join('');
+  document.getElementById('companyScope').hidden = !hiring || Boolean(q);
+
   const sectorIds = board.sectors.length ? board.sectors.map(s => s.id) : [...new Set(board.companyList.map(c => c.sector))];
   const html = sectorIds.map(id => {
     const companies = board.companyList
-      .filter(c => c.sector === id && (!q || normalize(c.name_he + ' ' + c.name_en).includes(q)))
+      .filter(c => c.sector === id && (all || jobCounts[c.id]) && (!q || normalize(c.name_he + ' ' + c.name_en).includes(q)))
       .sort((a, b) => (jobCounts[b.id] || 0) - (jobCounts[a.id] || 0) || companyName(a).localeCompare(companyName(b), LANG));
     if (!companies.length) return '';
 
@@ -745,7 +854,6 @@ function renderCompanies() {
 }
 
 function companyRow(c, count) {
-  const auto = sourceTypeOf(c) !== 'link';
   const action = count
     ? act('filterCompany', c.id)
     : act('openExternal', c.careers_url);
@@ -756,8 +864,8 @@ function companyRow(c, count) {
       <span class="min-w-0 flex-1">
         <span class="block font-bold truncate">${escapeHtml(companyName(c))}</span>
         <span class="block text-[13px] ${count ? 'text-accent font-bold' : 'muted'}">${count ? plural(count, 'open job', 'open jobs') : t('No open jobs now · careers page')}</span>
-        <span class="block text-xs ${auto ? 'text-accent' : 'muted'}">${auto ? t('Auto-updated') : t('Link only')}</span>
       </span>
+      ${count ? '' : `<span class="muted">${ICON_EXTERNAL}</span>`}
     </button>`;
 }
 
@@ -816,7 +924,7 @@ function appliedRow(j) {
         <p class="text-sm muted">${escapeHtml(live ? companyName(companyOf(live)) : (j.company || ''))} <span class="sep" aria-hidden="true">·</span> ${t('Applied {d}', { d: new Date(j.appliedAt).toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) })}${state}</p>
         ${nudge}
       </div>
-      <select data-change="setStatus" data-arg="${escapeHtml(j.id)}" class="field w-auto py-2" aria-label="${t('Application status')}">
+      <select data-change="setStatus" data-arg="${escapeHtml(j.id)}" class="field w-auto py-2" aria-label="${escapeHtml(t('Application status') + ': ' + j.title)}">
         ${Object.entries(STATUSES).map(([k, label]) => `<option value="${k}" ${j.status === k ? 'selected' : ''}>${t(label)}</option>`).join('')}
       </select>
       <a href="${escapeHtml(safeUrl(j.url))}" target="_blank" rel="noopener" class="btn-ghost text-sm font-bold">${t('Open job')}</a>
@@ -880,8 +988,8 @@ function renderHome() {
   const alertNew = alerts.reduce((sum, a) => sum + newForAlert(a).length, 0);
   const freshSince = jobs.filter(isNewSinceVisit).length;
   const wb = document.getElementById('welcomeBack');
-  const msg = alertNew ? t('Welcome back: {n} new jobs match your saved searches.', { n: alertNew })
-    : freshSince ? t('Welcome back: {n} new jobs since your last visit.', { n: freshSince }) : '';
+  const msg = alertNew ? t(alertNew === 1 ? 'Welcome back: 1 new job matches your saved searches.' : 'Welcome back: {n} new jobs match your saved searches.', { n: alertNew })
+    : freshSince ? t(freshSince === 1 ? 'Welcome back: 1 new job since your last visit.' : 'Welcome back: {n} new jobs since your last visit.', { n: freshSince }) : '';
   wb.hidden = !msg;
   wb.innerHTML = msg ? `${escapeHtml(msg)} <button ${alertNew ? act('showView', 'mine') : act('goJobs')}>${t('Take a look →')}</button>` : '';
 
@@ -965,6 +1073,7 @@ function rerenderAll() {
   if (typeof renderProfileView === 'function') renderProfileView();
   if (typeof renderAccountButton === 'function') renderAccountButton();
   const page = document.body.dataset.page;
+  document.title = VIEW_TITLES[page] ? `${t(VIEW_TITLES[page])} | Wall` : t('Wall | Student and junior jobs in Israel');
   if (page === 'people' && typeof renderPeople === 'function') renderPeople();
   if (page === 'chat' && typeof renderChat === 'function') renderChat();
 }
@@ -982,7 +1091,7 @@ function openExternal(url) { window.open(safeUrl(url), '_blank', 'noopener'); }
 
 Object.assign(ACTIONS, {
   showView, goJobs, goRole, goForYou, openExternal, setProfession, trackApply, toggleSaveJob, toggleApplied, setStatus,
-  setLevel, toggleQuick, setRole, setSector, clearFilter, clearAllFilters, filterCompany, openAlert, deleteAlert
+  setLevel, toggleQuick, setRole, setSector, clearFilter, clearAllFilters, filterCompany, setCompanyScope, openAlert, deleteAlert
 });
 
 // ---------- Start ----------

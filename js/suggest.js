@@ -66,12 +66,14 @@ function closeSuggest() {
   if (SUGGEST.open) {
     SUGGEST.open.box.hidden = true;
     SUGGEST.open.input.setAttribute('aria-expanded', 'false');
+    SUGGEST.open.input.removeAttribute('aria-activedescendant');
     SUGGEST.open = null;
   }
 }
 
 function renderSuggest(input, box) {
   const items = suggestionsFor(input.value);
+  input.removeAttribute('aria-activedescendant');
   if (!items.length) {
     box.hidden = true;
     input.setAttribute('aria-expanded', 'false');
@@ -80,7 +82,7 @@ function renderSuggest(input, box) {
   }
   SUGGEST.open = { input, box, items, active: -1 };
   box.innerHTML = items.map((it, i) => `
-    <li role="option" id="${box.id}-${i}" class="suggest-item" data-i="${i}">
+    <li role="option" aria-selected="false" id="${box.id}-${i}" class="suggest-item" data-i="${i}">
       ${it.type === 'company' ? logoHtml('companies', it.id, suggestLabel(it), 26) : `<span class="suggest-icon" aria-hidden="true">${{ role: '◆', level: '★', region: '⌖', skill: '⌕' }[it.type] || '•'}</span>`}
       <span class="suggest-text" dir="auto">${escapeHtml(suggestLabel(it))}</span>
       <span class="suggest-kind">${escapeHtml(t(SUGGEST_KIND[it.type]))}${it.n ? ' · ' + it.n : ''}</span>
@@ -92,8 +94,11 @@ function renderSuggest(input, box) {
 function moveSuggest(step) {
   const o = SUGGEST.open;
   if (!o) return;
-  o.active = (o.active + step + o.items.length) % o.items.length;
-  o.box.querySelectorAll('.suggest-item').forEach((el, i) => el.classList.toggle('on', i === o.active));
+  o.active = o.active < 0 && step < 0 ? o.items.length - 1 : (o.active + step + o.items.length) % o.items.length;
+  o.box.querySelectorAll('.suggest-item').forEach((el, i) => {
+    el.classList.toggle('on', i === o.active);
+    el.setAttribute('aria-selected', String(i === o.active));
+  });
   o.input.setAttribute('aria-activedescendant', `${o.box.id}-${o.active}`);
 }
 
@@ -139,6 +144,7 @@ function attachSuggest(inputId) {
     else if (e.key === 'ArrowUp') { e.preventDefault(); moveSuggest(-1); }
     else if (e.key === 'Escape') closeSuggest();
     else if (e.key === 'Enter' && SUGGEST.open.active >= 0) { e.preventDefault(); pickSuggest(SUGGEST.open.active); }
+    else if (e.key === 'Enter') closeSuggest(); // plain search: show the results, not the box
   });
   // pointerdown fires before the input loses focus
   box.addEventListener('pointerdown', e => {
@@ -149,6 +155,8 @@ function attachSuggest(inputId) {
   });
   input.addEventListener('blur', () => setTimeout(() => { if (SUGGEST.open && SUGGEST.open.input === input) closeSuggest(); }, 120));
 }
+
+window.addEventListener('wall:navigate', closeSuggest);
 
 function startSuggest() {
   buildSuggestIndex();

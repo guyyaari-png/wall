@@ -49,8 +49,24 @@ document.addEventListener('click', e => {
   const el = e.target.closest && e.target.closest('[data-act]');
   if (!el || el.disabled) return;
   const fn = ACTIONS[el.dataset.act];
-  if (typeof fn === 'function') fn(...actArgs(el));
+  if (typeof fn !== 'function') return;
+  const hadFocus = document.activeElement === el;
+  const box = hadFocus && el.parentElement ? el.parentElement.closest('[id]') : null;
+  fn(...actArgs(el));
+  if (box) keepFocus(el, box);
 });
+
+// Lists are redrawn after most actions. Put keyboard focus back on the same button,
+// or on the list around it when the button is gone.
+function keepFocus(el, box) {
+  const shown = x => x.isConnected && x.getClientRects().length > 0;
+  if (document.activeElement !== document.body && document.activeElement !== el) return;
+  if (shown(el) || !shown(box)) return;
+  const twin = [...box.querySelectorAll('[data-act]')].find(b =>
+    b.dataset.act === el.dataset.act && b.dataset.arg === el.dataset.arg && b.dataset.arg2 === el.dataset.arg2 && shown(b));
+  if (!twin && !box.hasAttribute('tabindex')) box.setAttribute('tabindex', '-1');
+  (twin || box).focus({ preventScroll: true });
+}
 
 // <select data-change="name" data-arg="id">: calls name(id, value)
 document.addEventListener('change', e => {
@@ -67,15 +83,32 @@ function isSafeId(id) {
 
 let toastTimer = null;
 
-function showToast(msg) {
+// undo (optional): a function that reverses what just happened; adds an Undo button
+let toastUndo = null;
+
+function showToast(msg, undo = null) {
   const toast = document.getElementById('toast');
   document.getElementById('toastText').innerText = msg;
+  toastUndo = undo;
+  document.getElementById('toastUndo').hidden = !undo;
   toast.classList.remove('hidden');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(hideToast, 4000);
+  toastTimer = setTimeout(hideToast, undo ? 8000 : 4000);
+}
+
+function undoToast() {
+  const undo = toastUndo;
+  hideToast();
+  if (undo) undo();
+}
+
+function skipToContent() {
+  const view = document.querySelector('main[data-view]:not([hidden])');
+  if (view) { view.setAttribute('tabindex', '-1'); view.focus(); }
 }
 
 function hideToast() {
+  toastUndo = null;
   document.getElementById('toast').classList.add('hidden');
 }
 

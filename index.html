@@ -13,15 +13,24 @@
   <title>Wall | Student and junior jobs in Israel</title>
   <script>
     // Set the language before first paint so Hebrew visitors never see a flash of English layout.
+    // Design option: ?design=clean or ?design=classic, remembered on this device. Classic is the default.
+    try {
+      const asked = new URLSearchParams(location.search).get('design');
+      if (asked === 'clean' || asked === 'classic') localStorage.setItem('wall.design', JSON.stringify(asked));
+      if (localStorage.getItem('wall.design') === '"clean"') document.documentElement.dataset.design = 'clean';
+    } catch (e) {}
     try { if (localStorage.getItem('wall.lang') === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; } } catch (e) {}
   </script>
   <script src="https://cdn.tailwindcss.com/3.4.16"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/app.css?v=23">
+  <link rel="stylesheet" href="css/app.css?v=27">
+  <link rel="stylesheet" href="css/clean.css?v=27">
 </head>
 <body class="min-h-screen pb-20 md:pb-0">
+
+  <button type="button" class="skip-link" onclick="skipToContent()" data-i18n>Skip to content</button>
 
   <!-- Header -->
   <header class="site-header">
@@ -43,7 +52,7 @@
         <button data-tab="jobs" onclick="showView('jobs')" class="main-tab" data-i18n>Jobs</button>
         <button data-tab="companies" onclick="showView('companies')" class="main-tab" data-i18n>Companies</button>
         <button data-tab="people" onclick="showView('people')" class="main-tab" data-i18n>People</button>
-        <button data-tab="chat" onclick="showView('chat')" class="main-tab" data-i18n>Chat</button>
+        <button data-tab="chat" onclick="showView('chat')" class="main-tab"><span data-i18n>Chat</span><i class="tab-badge" data-chat-badge hidden></i></button>
         <button data-tab="mine" onclick="showView('mine')" class="main-tab"><span data-i18n>My jobs</span><i class="tab-badge" data-badge hidden></i></button>
       </nav>
 
@@ -69,13 +78,9 @@
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.7 5 7 5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.3 0 5.4 3.3 4 6.4-2 4.2-9 8.6-9 8.6z"/></svg>
       <span data-i18n>My jobs</span><i class="tab-badge" data-badge hidden></i>
     </button>
-    <button data-tab="people" onclick="showView('people')">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg>
-      <span data-i18n>People</span>
-    </button>
     <button data-tab="chat" onclick="showView('chat')">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
-      <span data-i18n>Chat</span>
+      <span data-i18n>Chat</span><i class="tab-badge" data-chat-badge hidden></i>
     </button>
     <button data-tab="profile" onclick="showView('profile')">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
@@ -86,6 +91,7 @@
   <!-- Toast -->
   <div id="toast" class="hidden toast" role="status">
     <span id="toastText"></span>
+    <button id="toastUndo" onclick="undoToast()" class="text-accent font-bold ms-auto" hidden data-i18n>Undo</button>
     <button onclick="hideToast()" class="text-subtle font-bold" data-i18n>Close</button>
   </div>
 
@@ -160,9 +166,9 @@
     <section id="board" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 scroll-mt-16">
       <div class="flex flex-wrap items-center gap-2 mb-3">
         <div id="levelFilter" class="seg" role="group" aria-label="Job type" data-i18n-aria></div>
-        <div id="quickFilters" class="flex flex-wrap gap-2" role="group"></div>
+        <div id="quickFilters" class="flex flex-wrap gap-2" role="group" aria-label="Quick filters" data-i18n-aria></div>
       </div>
-      <div id="roleChips" class="role-chips mb-5" role="group"></div>
+      <div id="roleChips" class="role-chips mb-5" role="group" aria-label="Role" data-i18n-aria></div>
 
       <div class="grid grid-cols-1 lg:grid-cols-[230px_1fr] gap-6 items-start">
         <aside>
@@ -195,7 +201,7 @@
         <div class="min-w-0">
           <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
             <p><span id="resultCount" class="text-[15px] font-bold" aria-live="polite"></span> <span id="checkedAt" class="text-xs text-subtle ms-2"></span></p>
-            <button id="clearAllBtn" onclick="clearAllFilters()" class="btn-ghost text-sm font-bold hidden" data-i18n>Clear filters</button>
+            <button id="clearAllBtn" data-act="clearAllFilters" class="btn-ghost text-sm font-bold hidden" data-i18n>Clear filters</button>
           </div>
           <div id="activeFilters" class="flex flex-wrap gap-2 mb-3"></div>
           <div id="jobList" class="panel"></div>
@@ -218,6 +224,7 @@
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <input id="companySearch" type="search" placeholder="Search companies" data-i18n-ph oninput="renderCompanies()" autocomplete="off">
         </label>
+        <div id="companyScope" class="seg company-scope mt-4" role="group" aria-label="Companies" data-i18n-aria hidden></div>
       </div>
     </section>
     <section class="max-w-6xl mx-auto px-4 sm:px-6 py-7">
@@ -259,7 +266,7 @@
     <section class="page-head">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-5">
         <h1 class="display-3 mb-2" data-i18n>Chat</h1>
-        <p class="muted" data-i18n>Talk it through: a room for every profession, plus private messages.</p>
+        <p class="muted" data-i18n>One open chat for everyone, a room for every profession, and private messages.</p>
       </div>
     </section>
     <div id="chatBody" class="max-w-6xl mx-auto px-4 sm:px-6 py-6"></div>
@@ -364,7 +371,7 @@
   </dialog>
 
   <!-- Profile preview (how others will see it) -->
-  <dialog id="previewDialog" class="dialog dialog-wide" aria-label="Preview">
+  <dialog id="previewDialog" class="dialog dialog-wide" aria-label="Preview" data-i18n-aria>
     <form method="dialog" class="dialog-close"><button aria-label="Close" data-i18n-aria>✕</button></form>
     <div id="profilePreview" class="space-y-4"></div>
   </dialog>
@@ -391,20 +398,27 @@
     </div>
   </footer>
 
-  <script src="js/space.js?v=23"></script>
-  <script src="js/i18n.js?v=23"></script>
-  <script src="js/config.js?v=23"></script>
-  <script src="js/analytics.js?v=23"></script>
+  <script src="js/space.js?v=27"></script>
+  <script src="js/i18n.js?v=27"></script>
+  <script src="js/config.js?v=27"></script>
+  <script src="js/analytics.js?v=27"></script>
   <script>
     // The accounts library loads only when accounts are configured in js/config.js.
     if (window.WALL_CONFIG && WALL_CONFIG.supabaseUrl && WALL_CONFIG.supabaseAnonKey) {
       document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');
     }
   </script>
-  <script src="js/app.js?v=23"></script>
-  <script src="js/social.js?v=23"></script>
-  <script src="js/ads.js?v=23"></script>
-  <script src="js/suggest.js?v=23"></script>
-  <script src="js/jobs.js?v=23"></script>
+  <script>
+    // ?demo=chat on this computer only: try chat with made-up people before accounts are switched on.
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('demo') === 'chat') {
+      document.write('<script src="dev/chat-demo.js"><\/script>');
+    }
+  </script>
+  <script src="js/app.js?v=27"></script>
+  <script src="js/social.js?v=27"></script>
+  <script src="js/chat.js?v=27"></script>
+  <script src="js/ads.js?v=27"></script>
+  <script src="js/suggest.js?v=27"></script>
+  <script src="js/jobs.js?v=27"></script>
 </body>
 </html>

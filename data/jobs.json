@@ -1,20 +1,265 @@
 {
-  "updated_at": "2026-12-08T11:45:32.049Z",
+  "updated_at": "2026-12-23T12:58:21.425Z",
   "jobs": [
     {
-      "id": "deloitte:75.476",
-      "company_id": "deloitte",
-      "title": "כלכלן/ית | מינהלת הגמלאות, אגף החשב הכללי",
-      "location": "Jerusalem",
-      "region": "jerusalem",
-      "level": "junior",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/75-476-he/",
-      "posted_at": "2026-12-08T12:21:05.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "id": "sano:סטודנט-ית-מעבדה-עמק-חפר-חברת-קוסמופארם",
+      "company_id": "sano",
+      "title": "סטודנט/ית מעבדה",
+      "location": "עמק חפר חברת קוסמופארם",
+      "region": "other",
+      "level": "student",
+      "role": "operations",
+      "url": "https://www.sano.co.il/company/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d-2/",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "sano:קניין-ית-רכש-משרת-סטודנט-ית-הוד-השרון",
+      "company_id": "sano",
+      "title": "קניין/ית רכש - משרת סטודנט/ית",
+      "location": "הוד השרון",
+      "region": "center",
+      "level": "student",
+      "role": "operations",
+      "url": "https://www.sano.co.il/company/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d-2/",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
       "min_years": null,
       "tags": [
-        "remote"
+        "part_time",
+        "no_experience"
+      ]
+    },
+    {
+      "id": "shapir:5848",
+      "company_id": "shapir",
+      "title": "מהנדס.ת ביצוע מתחיל.ה לאזור השרון משרה מס 3621",
+      "location": "אזור השרון",
+      "region": "center",
+      "level": "junior",
+      "role": "engineering",
+      "url": "https://www.shapir.co.il/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d/#job-5848",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "shapir:6012",
+      "company_id": "shapir",
+      "title": "כלכלן.ית מתחיל.ה למחלקת בקרה תקציבית",
+      "location": "אזור השרון",
+      "region": "center",
+      "level": "junior",
+      "role": "finance",
+      "url": "https://www.shapir.co.il/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d/#job-6012",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": [
+        "no_experience"
+      ]
+    },
+    {
+      "id": "shapir:6149",
+      "company_id": "shapir",
+      "title": "מהנדס.ת ביצוע מתחיל.ה - נס ציונה",
+      "location": "שפלה",
+      "region": "center",
+      "level": "junior",
+      "role": "engineering",
+      "url": "https://www.shapir.co.il/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d/#job-6149",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "shapir:6720",
+      "company_id": "shapir",
+      "title": "מהנדס.ת / הנדסאי.ת למרה\"ס מרכז",
+      "location": "שפלה",
+      "region": "center",
+      "level": "junior",
+      "role": "engineering",
+      "url": "https://www.shapir.co.il/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d/#job-6720",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": 1,
+      "tags": [
+        "no_experience"
+      ]
+    },
+    {
+      "id": "shapir:6751",
+      "company_id": "shapir",
+      "title": "בוגר.ת הנדסת תעשייה וניהול לתפקיד בקרה ותפעול בשטח – ללא ניסיון",
+      "location": "אזור השרון",
+      "region": "center",
+      "level": "junior",
+      "role": "engineering",
+      "url": "https://www.shapir.co.il/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d/#job-6751",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": [
+        "no_experience"
+      ]
+    },
+    {
+      "id": "shapir:7043",
+      "company_id": "shapir",
+      "title": "תומכ.ת טכני.ת TIER1-",
+      "location": "אזור מרכז",
+      "region": "center",
+      "level": "junior",
+      "role": "it",
+      "url": "https://www.shapir.co.il/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d/#job-7043",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "shapir:7057",
+      "company_id": "shapir",
+      "title": "מהנדס.ת ביצוע מתחיל.ה במרכז",
+      "location": "אזור מרכז",
+      "region": "center",
+      "level": "junior",
+      "role": "engineering",
+      "url": "https://www.shapir.co.il/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d/#job-7057",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "technion-hr:2605",
+      "company_id": "technion-hr",
+      "title": "בודק/ת תוכנה למערכת מידע מבוססת WEB",
+      "location": "חיפה",
+      "region": "north",
+      "level": "junior",
+      "role": "qa",
+      "url": "https://hr.technion.ac.il/positions/?jobid=2605",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": 1,
+      "tags": [
+        "no_experience"
+      ]
+    },
+    {
+      "id": "tidhar:בקר-ית-איכות-משרה-לסטודנטים-בשנה-ג-אתרי-החברה-השונים",
+      "company_id": "tidhar",
+      "title": "בקר/ית איכות – משרה לסטודנטים בשנה ג",
+      "location": "אתרי החברה השונים",
+      "region": "other",
+      "level": "student",
+      "role": "operations",
+      "url": "https://tidhar.co.il/careers/",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": [
+        "part_time"
+      ]
+    },
+    {
+      "id": "tidhar:בקר-ית-פרוייקטים-תדהר-גמרים-משרדי-החברה-ברעננה",
+      "company_id": "tidhar",
+      "title": "בקר/ית פרוייקטים – תדהר גמרים",
+      "location": "משרדי החברה ברעננה",
+      "region": "center",
+      "level": "junior",
+      "role": "other",
+      "url": "https://tidhar.co.il/careers/",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "tidhar:בקר-ית-תקציב-ופרוייקטים-משרדי-החברה-ברעננה",
+      "company_id": "tidhar",
+      "title": "בקר/ית תקציב ופרוייקטים",
+      "location": "משרדי החברה ברעננה",
+      "region": "center",
+      "level": "student",
+      "role": "other",
+      "url": "https://tidhar.co.il/careers/",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": [
+        "part_time"
+      ]
+    },
+    {
+      "id": "weizmann-institute:64497",
+      "company_id": "weizmann-institute",
+      "title": "Student Position – Document Scanning Coordinator, Suppliers Team (Accounts Payable)",
+      "location": "Rehovot",
+      "region": "center",
+      "level": "student",
+      "role": "admin",
+      "url": "https://www.weizmann.ac.il/career/en/jobs/64497",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": [
+        "part_time"
+      ]
+    },
+    {
+      "id": "weizmann-institute:64517",
+      "company_id": "weizmann-institute",
+      "title": "Student Position – Learning Technology and Organizational Development Coordinator",
+      "location": "Rehovot",
+      "region": "center",
+      "level": "student",
+      "role": "admin",
+      "url": "https://www.weizmann.ac.il/career/en/jobs/64517",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": [
+        "part_time"
+      ]
+    },
+    {
+      "id": "weizmann-institute:64525",
+      "company_id": "weizmann-institute",
+      "title": "Database Coordinator, Media and Public Relations (Student Position)",
+      "location": "Rehovot",
+      "region": "center",
+      "level": "student",
+      "role": "data",
+      "url": "https://www.weizmann.ac.il/career/en/jobs/64525",
+      "posted_at": null,
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": [
+        "part_time"
+      ]
+    },
+    {
+      "id": "moovit:48.47E",
+      "company_id": "moovit",
+      "title": "Front Desk Receptionist (Temporary Part-Time Position)",
+      "location": "Ness Ziona",
+      "region": "center",
+      "level": "junior",
+      "role": "admin",
+      "url": "https://moovit.com/careers/co/ness-ziona-israel/48.47E/front-desk-receptionist-temporary-part-time-position/",
+      "posted_at": "2026-12-23T12:50:26.000Z",
+      "first_seen_at": "2026-12-01T09:25:02.765Z",
+      "min_years": null,
+      "tags": [
+        "part_time"
       ]
     },
     {
@@ -26,7 +271,7 @@
       "level": "junior",
       "role": "finance",
       "url": "https://careers.deloitte.co.il/position/06-d6b-en/",
-      "posted_at": "2026-12-08T12:12:19.000Z",
+      "posted_at": "2026-12-23T12:40:26.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": 2,
       "tags": [
@@ -35,81 +280,78 @@
       ]
     },
     {
-      "id": "deloitte:75.07C",
-      "company_id": "deloitte",
-      "title": "Export Audit",
-      "location": "Tel Aviv",
+      "id": "insightec:72.775",
+      "company_id": "insightec",
+      "title": "Software QA Engineer",
+      "location": "Kiryat Ono",
       "region": "center",
       "level": "junior",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/75-07c-he/",
-      "posted_at": "2026-12-08T11:53:35.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
+      "role": "qa",
+      "url": "https://insightec.com/careers/co/israel-kiryat-ono/72.775/software-qa-engineer/all/",
+      "posted_at": "2026-12-23T12:18:37.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": 0,
       "tags": [
-        "flexible_hours",
-        "hybrid",
         "remote"
       ]
     },
     {
-      "id": "drsrada:12.371",
-      "company_id": "drsrada",
-      "title": "Planner",
-      "location": "Beit Shean",
+      "id": "deloitte:72.751",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Haifa Office",
+      "location": "Haifa",
       "region": "north",
-      "level": "junior",
-      "role": "operations",
-      "url": "https://www.drsrada.com/apply?position=12.371",
-      "posted_at": "2026-12-08T11:48:43.000Z",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/position/72-751-en/",
+      "posted_at": "2026-12-23T11:58:59.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": 0,
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "deloitte:21.F52",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Financial Sector",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/21-f52-he/",
+      "posted_at": "2026-12-23T11:48:29.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "insightec:17.67D",
+      "company_id": "insightec",
+      "title": "SW QA student",
+      "location": "Tirat Carmel",
+      "region": "north",
+      "level": "student",
+      "role": "qa",
+      "url": "https://insightec.com/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
+      "posted_at": "2026-12-23T11:44:03.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
       "tags": []
     },
     {
-      "id": "deloitte:39.471",
+      "id": "deloitte:2A.674",
       "company_id": "deloitte",
-      "title": "Auditor / CPA – Audit & Assurance",
+      "title": "Internal Audit Junior",
       "location": "Tel Aviv",
       "region": "center",
       "level": "junior",
       "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/39-471-he/",
-      "posted_at": "2026-12-08T11:41:47.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "hybrid",
-        "remote"
-      ]
-    },
-    {
-      "id": "pentera:EE.47F",
-      "company_id": "pentera",
-      "title": "Technical Support - Tier 1",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "junior",
-      "role": "it",
-      "url": "https://pentera.io/careers/co/israel/EE.47F/technical-support-tie/",
-      "posted_at": "2026-12-08T11:41:03.000Z",
-      "first_seen_at": "2026-11-25T12:53:28.350Z",
-      "min_years": 1,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "drsrada:CA.37A",
-      "company_id": "drsrada",
-      "title": "Junior Data Analyst",
-      "location": "Netanya",
-      "region": "center",
-      "level": "junior",
-      "role": "data",
-      "url": "https://www.drsrada.com/apply?position=CA.37A",
-      "posted_at": "2026-12-08T11:36:03.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "url": "https://careers.deloitte.co.il/position/2a-674-en/",
+      "posted_at": "2026-12-23T11:39:25.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
     },
@@ -121,8 +363,8 @@
       "region": "center",
       "level": "junior",
       "role": "it",
-      "url": "https://www.storenext.co.il/comeet-inner/co/%D7%A4%D7%AA%D7%97-%D7%AA%D7%A7%D7%95%D7%95%D7%94/1F.A6C/%D7%AA%D7%9E%D7%99%D7%9B%D7%94-%D7%98%D7%9B%D7%A0%D7%99%D7%AA/all/",
-      "posted_at": "2026-12-08T11:26:49.000Z",
+      "url": "https://www.storenext.co.il/comeet-inner/co/%d7%a4%d7%aa%d7%97-%d7%aa%d7%a7%d7%95%d7%95%d7%94/1F.A6C/%d7%aa%d7%9e%d7%99%d7%9b%d7%94-%d7%98%d7%9b%d7%a0%d7%99%d7%aa/all/",
+      "posted_at": "2026-12-23T11:24:42.000Z",
       "first_seen_at": "2026-11-25T12:53:28.350Z",
       "min_years": null,
       "tags": [
@@ -138,23 +380,23 @@
       "region": "center",
       "level": "student",
       "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/72-c5f-he/",
-      "posted_at": "2026-12-08T10:38:32.000Z",
+      "url": "https://careers.deloitte.co.il/position/72-c5f-en/",
+      "posted_at": "2026-12-23T11:20:40.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": []
     },
     {
-      "id": "globale:BC.84D",
-      "company_id": "globale",
-      "title": "NOC Engineer- Student Position",
-      "location": "Petah-Tikva",
+      "id": "eitanmedical:C8.67D",
+      "company_id": "eitanmedical",
+      "title": "PMO Student @ R&D",
+      "location": "Netanya",
       "region": "center",
       "level": "student",
-      "role": "engineering",
-      "url": "https://www.global-e.com/careers/bc-84d/",
-      "posted_at": "2026-12-08T10:36:01.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "role": "operations",
+      "url": "https://www.comeet.com/jobs/eitanmedical/C6.00F/pmo-student--rd/C8.67D",
+      "posted_at": "2026-12-23T10:54:56.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
     },
@@ -166,8 +408,8 @@
       "region": "north",
       "level": "junior",
       "role": "qa",
-      "url": "https://www.comeet.com/jobs/wiliot/F6.003/hardware-test-and-product-engineer/F3.67D",
-      "posted_at": "2026-12-08T10:22:42.000Z",
+      "url": "https://www.wiliot.com/positions/position-f3_67d",
+      "posted_at": "2026-12-23T10:46:04.000Z",
       "first_seen_at": "2026-12-08T11:29:28.721Z",
       "min_years": 2,
       "tags": [
@@ -176,31 +418,15 @@
       ]
     },
     {
-      "id": "xsight:A6.07A",
-      "company_id": "xsight",
-      "title": "Student Verification Engineer",
-      "location": "Giv'atayim",
-      "region": "remote",
+      "id": "globale:BC.84D",
+      "company_id": "globale",
+      "title": "NOC Engineer- Student Position",
+      "location": "Petah-Tikva",
+      "region": "center",
       "level": "student",
-      "role": "hardware",
-      "url": "https://xsightlabs.com/careers/jobs/A6.07A/student-verification-engineer",
-      "posted_at": "2026-12-08T09:08:50.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "xsight:AE.471",
-      "company_id": "xsight",
-      "title": "Junior Switch System Validation Engineer",
-      "location": "Tirat Carmel",
-      "region": "north",
-      "level": "junior",
       "role": "engineering",
-      "url": "https://xsightlabs.com/careers/jobs/AE.471/junior-switch-system-validation-engineer",
-      "posted_at": "2026-12-08T08:54:52.000Z",
+      "url": "https://www.global-e.com/careers/bc-84d/",
+      "posted_at": "2026-12-23T10:23:54.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": []
@@ -214,12 +440,42 @@
       "level": "intern",
       "role": "finance",
       "url": "https://careers.deloitte.co.il/he/position/dc-65a-he/",
-      "posted_at": "2026-12-08T06:32:01.000Z",
+      "posted_at": "2026-12-23T08:44:23.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": [
         "remote"
       ]
+    },
+    {
+      "id": "wiliot:04.671",
+      "company_id": "wiliot",
+      "title": "Analog Designer",
+      "location": "Caesarea",
+      "region": "north",
+      "level": "junior",
+      "role": "hardware",
+      "url": "https://www.wiliot.com/positions/position-04_671",
+      "posted_at": "2026-12-23T08:26:40.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": 1,
+      "tags": [
+        "hybrid"
+      ]
+    },
+    {
+      "id": "upwind:D8.674",
+      "company_id": "upwind",
+      "title": "AI & Threats Engineering",
+      "location": "Ramat Gan",
+      "region": "center",
+      "level": "junior",
+      "role": "data",
+      "url": "https://www.upwind.io/careers/ai-threats-engineering-d8-674",
+      "posted_at": "2026-12-23T08:18:12.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": 1,
+      "tags": []
     },
     {
       "id": "upwind:63.053",
@@ -229,8 +485,8 @@
       "region": "center",
       "level": "student",
       "role": "engineering",
-      "url": "https://www.upwind.io/careers/co/tel-aviv/63.053/cloud-monitoring-engineer-student-position/all",
-      "posted_at": "2026-12-08T00:43:21.000Z",
+      "url": "https://www.upwind.io/careers/cloud-monitoring-engineer-student-position-63-053",
+      "posted_at": "2026-12-23T07:20:19.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": [
@@ -238,82 +494,458 @@
       ]
     },
     {
-      "id": "moovit:48.47E",
-      "company_id": "moovit",
-      "title": "Front Desk Receptionist (Temporary Part-Time Position)",
-      "location": "Ness Ziona",
-      "region": "center",
-      "level": "junior",
-      "role": "admin",
-      "url": "https://moovit.com/careers/co/ga/48.47E/front-desk-receptionist-temporary-part-time-position/",
-      "posted_at": "2026-12-07T21:20:44.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": null,
-      "tags": [
-        "part_time"
-      ]
-    },
-    {
-      "id": "deloitte:21.F52",
+      "id": "deloitte:75.07C",
       "company_id": "deloitte",
-      "title": "Audit Intern - Financial Sector",
+      "title": "Export Audit",
       "location": "Tel Aviv",
       "region": "center",
-      "level": "intern",
+      "level": "junior",
       "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/21-f52-he/",
-      "posted_at": "2026-12-07T21:08:16.000Z",
+      "url": "https://careers.deloitte.co.il/he/position/75-07c-he/",
+      "posted_at": "2026-12-23T06:17:44.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": [
+        "flexible_hours",
+        "hybrid",
         "remote"
       ]
     },
     {
-      "id": "deloitte:72.751",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Haifa Office",
-      "location": "Haifa",
+      "id": "xsight:AE.471",
+      "company_id": "xsight",
+      "title": "Junior Switch System Validation Engineer",
+      "location": "Tirat Carmel",
       "region": "north",
-      "level": "intern",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/72-751-he/",
-      "posted_at": "2026-12-07T19:23:07.000Z",
+      "level": "junior",
+      "role": "engineering",
+      "url": "https://xsightlabs.com/careers/jobs/AE.471/junior-switch-system-validation-engineer",
+      "posted_at": "2026-12-23T06:09:17.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
-      "tags": [
-        "remote"
-      ]
+      "tags": []
     },
     {
-      "id": "upwind:93.57F",
-      "company_id": "upwind",
-      "title": "Technical Support Engineer- Student",
-      "location": "Ramat Gan",
+      "id": "drsrada:CA.37A",
+      "company_id": "drsrada",
+      "title": "Junior Data Analyst",
+      "location": "Netanya",
       "region": "center",
+      "level": "junior",
+      "role": "data",
+      "url": "https://www.drsrada.com/apply?position=CA.37A",
+      "posted_at": "2026-12-23T05:43:10.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "mobileye:6892d38a-5370-4aa4-ac42-572e9afaeb25",
+      "company_id": "mobileye",
+      "title": "NOC Service Analyst (Student Position)",
+      "location": "Jerusalem, Israel",
+      "region": "jerusalem",
       "level": "student",
-      "role": "it",
-      "url": "https://www.upwind.io/careers/co/tel-aviv/93.57F/technical-support-engineer-student/all",
-      "posted_at": "2026-12-07T15:24:39.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
+      "role": "data",
+      "url": "https://jobs.eu.lever.co/mobileye/6892d38a-5370-4aa4-ac42-572e9afaeb25",
+      "posted_at": "2026-12-22T07:09:31.835Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "ness:43114",
+      "company_id": "ness",
+      "title": "איש/ אשת דאטה ג'וניור",
+      "location": "השרון",
+      "region": "center",
+      "level": "junior",
+      "role": "data",
+      "url": "https://www.ness-tech.co.il/careers/job/43114",
+      "posted_at": "2026-12-22T00:00:00.000Z",
+      "first_seen_at": "2026-11-25T12:53:28.350Z",
+      "min_years": 2,
+      "tags": []
+    },
+    {
+      "id": "ness:43844",
+      "company_id": "ness",
+      "title": "מטמיע/ת SAP לפרויקט ללא ניסיון!!!",
+      "location": "דרום",
+      "region": "south",
+      "level": "junior",
+      "role": "other",
+      "url": "https://www.ness-tech.co.il/careers/job/43844",
+      "posted_at": "2026-12-22T00:00:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": [
         "no_experience"
       ]
     },
     {
-      "id": "abra:03.672",
-      "company_id": "abra",
-      "title": "AI & Automation Implementer – Student Position",
-      "location": "Center",
-      "region": "center",
-      "level": "student",
-      "role": "data",
-      "url": "https://www.comeet.com/jobs/abra_rnd/15.007/ai--automation-implementer--student-position/03.672",
-      "posted_at": "2026-12-07T14:59:00.000Z",
+      "id": "drsrada:12.371",
+      "company_id": "drsrada",
+      "title": "Planner",
+      "location": "Beit Shean",
+      "region": "north",
+      "level": "junior",
+      "role": "operations",
+      "url": "https://www.drsrada.com/apply?position=12.371",
+      "posted_at": "2026-12-20T08:35:27.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": 0,
+      "tags": []
+    },
+    {
+      "id": "elbit:21339",
+      "company_id": "elbit",
+      "title": "Student Software Engineer - C2 Systems",
+      "location": "צפון",
+      "region": "north",
+      "level": "student",
+      "role": "software",
+      "url": "https://elbitsystemscareer.com/job/?jid=21339",
+      "posted_at": "2026-12-20T07:46:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
+    },
+    {
+      "id": "elbit:21344",
+      "company_id": "elbit",
+      "title": "Software Student",
+      "location": "צפון",
+      "region": "north",
+      "level": "student",
+      "role": "software",
+      "url": "https://elbitsystemscareer.com/job/?jid=21344",
+      "posted_at": "2026-12-20T00:16:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "ness:41396",
+      "company_id": "ness",
+      "title": "טכנאי/ת מערכות מחשוב",
+      "location": "השרון",
+      "region": "center",
+      "level": "junior",
+      "role": "it",
+      "url": "https://www.ness-tech.co.il/careers/job/41396",
+      "posted_at": "2026-12-20T00:00:00.000Z",
+      "first_seen_at": "2026-11-25T12:53:28.350Z",
+      "min_years": null,
+      "tags": [
+        "no_experience"
+      ]
+    },
+    {
+      "id": "ness:43535",
+      "company_id": "ness",
+      "title": "בודק/ת תוכנה ג'וניור- הזדמנות מדהימה לצבירת ניסיון!",
+      "location": "המרכז",
+      "region": "center",
+      "level": "junior",
+      "role": "qa",
+      "url": "https://www.ness-tech.co.il/careers/job/43535",
+      "posted_at": "2026-12-20T00:00:00.000Z",
+      "first_seen_at": "2026-11-25T12:53:28.350Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "ness:43757",
+      "company_id": "ness",
+      "title": "בקר/ית NOC",
+      "location": "ירושלים והסביבה",
+      "region": "jerusalem",
+      "level": "junior",
+      "role": "cyber",
+      "url": "https://www.ness-tech.co.il/careers/job/43757",
+      "posted_at": "2026-12-20T00:00:00.000Z",
+      "first_seen_at": "2026-12-01T09:25:02.765Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "ness:43873",
+      "company_id": "ness",
+      "title": "בודק/ת תוכנה ג'וניור",
+      "location": "המרכז",
+      "region": "center",
+      "level": "junior",
+      "role": "qa",
+      "url": "https://www.ness-tech.co.il/careers/job/43873",
+      "posted_at": "2026-12-20T00:00:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "elbit:21343",
+      "company_id": "elbit",
+      "title": "סטודנט.ית למידענות",
+      "location": "צפון",
+      "region": "north",
+      "level": "student",
+      "role": "other",
+      "url": "https://elbitsystemscareer.com/job/?jid=21343",
+      "posted_at": "2026-12-17T10:50:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "walkme:482c88cc-3a12-49c8-b6a0-00ced7368dbf",
+      "company_id": "walkme",
+      "title": "Junior Technical Solution Engineer",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "junior",
+      "role": "engineering",
+      "url": "https://jobs.lever.co/walkme/482c88cc-3a12-49c8-b6a0-00ced7368dbf",
+      "posted_at": "2026-12-17T08:56:44.749Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "elbit:21331",
+      "company_id": "elbit",
+      "title": "Mechanical Engineering Student",
+      "location": "מרכז",
+      "region": "center",
+      "level": "student",
+      "role": "engineering",
+      "url": "https://elbitsystemscareer.com/job/?jid=21331",
+      "posted_at": "2026-12-17T07:46:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "nanox:93.478",
+      "company_id": "nanox",
+      "title": "Assistant Controller",
+      "location": "Petah Tikva",
+      "region": "center",
+      "level": "junior",
+      "role": "finance",
+      "url": "https://www.nanox.vision/careers/co/nanox-vision-israel/93.478/assistant-controller/all/",
+      "posted_at": "2026-12-17T07:17:12.000Z",
+      "first_seen_at": "2026-12-01T09:25:02.765Z",
+      "min_years": 1,
+      "tags": []
+    },
+    {
+      "id": "elbit:21333",
+      "company_id": "elbit",
+      "title": "R&D Student",
+      "location": "מרכז",
+      "region": "center",
+      "level": "student",
+      "role": "other",
+      "url": "https://elbitsystemscareer.com/job/?jid=21333",
+      "posted_at": "2026-12-17T00:46:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "elbit:21334",
+      "company_id": "elbit",
+      "title": "Laser Physicist Student",
+      "location": "מרכז",
+      "region": "center",
+      "level": "student",
+      "role": "other",
+      "url": "https://elbitsystemscareer.com/job/?jid=21334",
+      "posted_at": "2026-12-16T23:16:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "electreon:5081010101",
+      "company_id": "electreon",
+      "title": "מפעיל/ת חדר בקרת תוכנה (משרת סטודנט/ית)",
+      "location": "Beit Yanai",
+      "region": "center",
+      "level": "student",
+      "role": "software",
+      "url": "https://electreon.com/about-us/careers/apply?gh_jid=5081010101",
+      "posted_at": "2026-12-16T11:42:19.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": [
+        "part_time",
+        "hybrid"
+      ]
+    },
+    {
+      "id": "osem:1448882733",
+      "company_id": "osem",
+      "title": "סטודנט/ית למעבדה הכימית של קבוצת אסם נסטלה",
+      "location": "Industrial Zone Hevel Modiin",
+      "region": "center",
+      "level": "student",
+      "role": "operations",
+      "url": "https://jobdetails.nestle.com/job/Industrial-Zone-Hevel-Modiin-%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%AA-%D7%9C%D7%9E%D7%A2%D7%91%D7%93%D7%94-%D7%94%D7%9B%D7%99%D7%9E%D7%99%D7%AA-%D7%A9%D7%9C-%D7%A7%D7%91%D7%95%D7%A6%D7%AA-%D7%90%D7%A1%D7%9D-%D7%A0%D7%A1%D7%98%D7%9C%D7%94-7314200/1448882733/",
+      "posted_at": "2026-12-15T22:00:00.000Z",
+      "first_seen_at": "2026-11-25T12:30:50.105Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "amazon:10629362",
+      "company_id": "amazon",
+      "title": "Data Center Engineering Operations Technician - 2027 Internship, DCEO",
+      "location": "Tel Aviv-Yafo, Tel Aviv",
+      "region": "center",
+      "level": "intern",
+      "role": "data",
+      "url": "https://www.amazon.jobs/en/jobs/10629362/data-center-engineering-operations-technician-2027-internship-dceo",
+      "posted_at": "2026-12-14T22:00:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "apple:200697678-0865",
+      "company_id": "apple",
+      "title": "Formal Verification student",
+      "location": "Herzliya",
+      "region": "center",
+      "level": "student",
+      "role": "hardware",
+      "url": "https://jobs.apple.com/en-il/details/200697678-0865",
+      "posted_at": "2026-12-13T12:42:13.250Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "apple:200697678-1451",
+      "company_id": "apple",
+      "title": "Formal Verification student",
+      "location": "Haifa",
+      "region": "north",
+      "level": "student",
+      "role": "hardware",
+      "url": "https://jobs.apple.com/en-il/details/200697678-1451",
+      "posted_at": "2026-12-13T12:42:13.250Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "elbit:21316",
+      "company_id": "elbit",
+      "title": "קניינ.ית לרכש מכני - זמני.ת",
+      "location": "Shfela",
+      "region": "center",
+      "level": "junior",
+      "role": "operations",
+      "url": "https://elbitsystemscareer.com/job/?jid=21316",
+      "posted_at": "2026-12-13T07:46:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "ness:43277",
+      "company_id": "ness",
+      "title": "בודק/ת תוכנה למערכות פיננסיות",
+      "location": "המרכז",
+      "region": "center",
+      "level": "junior",
+      "role": "finance",
+      "url": "https://www.ness-tech.co.il/careers/job/43277",
+      "posted_at": "2026-12-13T00:00:00.000Z",
+      "first_seen_at": "2026-11-25T12:53:28.350Z",
+      "min_years": null,
+      "tags": [
+        "hybrid"
+      ]
+    },
+    {
+      "id": "osem:1465707233",
+      "company_id": "osem",
+      "title": "סטודנט/ית לשיווק עבור החטיבה הקולנרית של אסם נסטלה",
+      "location": "Industrial Zone Hevel Modiin",
+      "region": "center",
+      "level": "student",
+      "role": "marketing",
+      "url": "https://jobdetails.nestle.com/job/Industrial-Zone-Hevel-Modiin-%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%AA-%D7%9C%D7%A9%D7%99%D7%95%D7%95%D7%A7-%D7%A2%D7%91%D7%95%D7%A8-%D7%94%D7%97%D7%98%D7%99%D7%91%D7%94-%D7%94%D7%A7%D7%95%D7%9C%D7%A0%D7%A8%D7%99%D7%AA-%D7%A9%D7%9C-%D7%90%D7%A1%D7%9D-%D7%A0%D7%A1%D7%98%D7%9C%D7%94-7314200/1465707233/",
+      "posted_at": "2026-12-12T22:00:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "saltsecurity:5323330007",
+      "company_id": "saltsecurity",
+      "title": "Cyber Analyst (Entry Level)",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "junior",
+      "role": "cyber",
+      "url": "https://salt.security/job-board?gh_jid=5323330007",
+      "posted_at": "2026-12-10T17:51:12.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": [
+        "no_experience"
+      ]
+    },
+    {
+      "id": "via:8980546002",
+      "company_id": "via",
+      "title": "Student Position - Legal Operations Internship",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "student",
+      "role": "legal",
+      "url": "https://job-boards.greenhouse.io/via/jobs/8980546002",
+      "posted_at": "2026-12-10T09:54:01.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": 1,
+      "tags": [
+        "flexible_hours",
+        "hybrid"
+      ]
+    },
+    {
+      "id": "mobileye:3c50dbb9-0832-4fb6-8f35-0b8a618c11db",
+      "company_id": "mobileye",
+      "title": "Junior Release Integrator",
+      "location": "Jerusalem, Israel",
+      "region": "jerusalem",
+      "level": "junior",
+      "role": "engineering",
+      "url": "https://jobs.eu.lever.co/mobileye/3c50dbb9-0832-4fb6-8f35-0b8a618c11db",
+      "posted_at": "2026-12-08T10:57:58.600Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "elbit:21306",
+      "company_id": "elbit",
+      "title": "מבקר.ת איכות ללא ניסיון",
+      "location": "Sharon",
+      "region": "center",
+      "level": "junior",
+      "role": "operations",
+      "url": "https://elbitsystemscareer.com/job/?jid=21306",
+      "posted_at": "2026-12-07T23:16:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": [
+        "no_experience"
+      ]
     },
     {
       "id": "elbit:21295",
@@ -344,34 +976,6 @@
       "tags": [
         "part_time"
       ]
-    },
-    {
-      "id": "ness:43757",
-      "company_id": "ness",
-      "title": "בקר/ית NOC",
-      "location": "ירושלים והסביבה",
-      "region": "jerusalem",
-      "level": "junior",
-      "role": "cyber",
-      "url": "https://www.ness-tech.co.il/careers/job/43757",
-      "posted_at": "2026-12-07T00:00:00.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "amazon:10622283",
-      "company_id": "amazon",
-      "title": "Software Engineer Student, Virtual Platforms, Annapurna Labs",
-      "location": "Tel Aviv-Yafo, Tel Aviv",
-      "region": "center",
-      "level": "student",
-      "role": "software",
-      "url": "https://www.amazon.jobs/en/jobs/10622283/software-engineer-student-virtual-platforms-annapurna-labs",
-      "posted_at": "2026-12-06T22:00:00.000Z",
-      "first_seen_at": "2026-12-08T11:29:28.721Z",
-      "min_years": null,
-      "tags": []
     },
     {
       "id": "ness:43614",
@@ -444,34 +1048,6 @@
       "tags": []
     },
     {
-      "id": "nanox:7D.270",
-      "company_id": "nanox",
-      "title": "DevOps Engineer",
-      "location": "Petah Tikva",
-      "region": "center",
-      "level": "junior",
-      "role": "software",
-      "url": "https://www.nanox.vision/careers/co/nanox-vision-israel/7D.270/devops-engineer/all/",
-      "posted_at": "2026-12-02T07:07:19.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": 2,
-      "tags": []
-    },
-    {
-      "id": "ness:43535",
-      "company_id": "ness",
-      "title": "בודק/ת תוכנה ג'וניור- הזדמנות מדהימה לצבירת ניסיון!",
-      "location": "המרכז",
-      "region": "center",
-      "level": "junior",
-      "role": "qa",
-      "url": "https://www.ness-tech.co.il/careers/job/43535",
-      "posted_at": "2026-12-02T00:00:00.000Z",
-      "first_seen_at": "2026-11-25T12:53:28.350Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
       "id": "ness:43622",
       "company_id": "ness",
       "title": "הזדמנות ראשונה להיכנס לעולם ה-QA – ללא ניסיון קודם!",
@@ -502,36 +1078,6 @@
       "tags": []
     },
     {
-      "id": "drsrada:B4.47C",
-      "company_id": "drsrada",
-      "title": "PMO Student - Temporary position",
-      "location": "Netanya",
-      "region": "center",
-      "level": "student",
-      "role": "operations",
-      "url": "https://www.drsrada.com/apply?position=B4.47C",
-      "posted_at": "2026-12-01T11:09:31.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "exam_flex"
-      ]
-    },
-    {
-      "id": "elbit:21270",
-      "company_id": "elbit",
-      "title": "Supply Chain Student",
-      "location": "Shfela",
-      "region": "center",
-      "level": "student",
-      "role": "operations",
-      "url": "https://elbitsystemscareer.com/job/?jid=21270",
-      "posted_at": "2026-12-01T07:16:00.000Z",
-      "first_seen_at": "2026-12-08T11:29:28.721Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
       "id": "elbit:21275",
       "company_id": "elbit",
       "title": "Student Naval Operational Specialist",
@@ -558,38 +1104,6 @@
       "first_seen_at": "2026-12-01T11:29:36.323Z",
       "min_years": null,
       "tags": []
-    },
-    {
-      "id": "samsung:AE.47A",
-      "company_id": "samsung",
-      "title": "Computer Vision and 3D Imaging Algorithm Student",
-      "location": "Tel Aviv-Yafo",
-      "region": "center",
-      "level": "student",
-      "role": "data",
-      "url": "https://www.comeet.com/jobs/samsung/D4.005/computer-vision-and-3d-imaging-algorithm-student/AE.47A",
-      "posted_at": "2026-11-30T07:18:32.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "exam_flex"
-      ]
-    },
-    {
-      "id": "supercom:53.27A",
-      "company_id": "supercom",
-      "title": "Junior Product Designer",
-      "location": "Tel Aviv-Yafo",
-      "region": "center",
-      "level": "junior",
-      "role": "product",
-      "url": "https://www.comeet.com/jobs/supercom/46.00A/junior-product-designer/53.27A",
-      "posted_at": "2026-11-29T14:58:14.000Z",
-      "first_seen_at": "2026-11-25T12:53:28.350Z",
-      "min_years": 1,
-      "tags": [
-        "remote"
-      ]
     },
     {
       "id": "apple:200696958-0865",
@@ -632,52 +1146,6 @@
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": []
-    },
-    {
-      "id": "nanox:93.478",
-      "company_id": "nanox",
-      "title": "Assistant Controller",
-      "location": "Petah Tikva",
-      "region": "center",
-      "level": "junior",
-      "role": "finance",
-      "url": "https://www.nanox.vision/careers/co/nanox-vision-israel/93.478/assistant-controller/all/",
-      "posted_at": "2026-11-28T11:36:18.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": 1,
-      "tags": []
-    },
-    {
-      "id": "supercom:96.47E",
-      "company_id": "supercom",
-      "title": "Junior QA Automation Engineer",
-      "location": "Tel Aviv-Yafo",
-      "region": "center",
-      "level": "junior",
-      "role": "qa",
-      "url": "https://www.comeet.com/jobs/supercom/46.00A/junior-qa-automation-engineer/96.47E",
-      "posted_at": "2026-11-26T09:27:38.000Z",
-      "first_seen_at": "2026-11-25T12:53:28.350Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "amazon:10612746",
-      "company_id": "amazon",
-      "title": "Verification student",
-      "location": "Haifa, Haifa",
-      "region": "north",
-      "level": "student",
-      "role": "hardware",
-      "url": "https://www.amazon.jobs/en/jobs/10612746/verification-student",
-      "posted_at": "2026-11-25T22:00:00.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": null,
-      "tags": [
-        "part_time"
-      ]
     },
     {
       "id": "samsung:81.470",
@@ -750,36 +1218,6 @@
       "tags": []
     },
     {
-      "id": "iai:76046824",
-      "company_id": "iai",
-      "title": "סטודנט/ית לאדמיניסטרציה",
-      "location": "באר יעקב",
-      "region": "center",
-      "level": "student",
-      "role": "admin",
-      "url": "https://jobs.iai.co.il/job/76046824",
-      "posted_at": null,
-      "first_seen_at": "2026-11-25T12:30:50.105Z",
-      "min_years": null,
-      "tags": [
-        "flexible_hours"
-      ]
-    },
-    {
-      "id": "iai:76047802",
-      "company_id": "iai",
-      "title": "סטודנט/ית לשיווק ותמיכה באדמיניסטרציה בלשכת מנהל המפעל",
-      "location": "יהוד",
-      "region": "center",
-      "level": "student",
-      "role": "marketing",
-      "url": "https://jobs.iai.co.il/job/76047802",
-      "posted_at": null,
-      "first_seen_at": "2026-11-25T12:30:50.105Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
       "id": "iai:76047803",
       "company_id": "iai",
       "title": "כלכלן/ית פרויקטים",
@@ -796,34 +1234,6 @@
       ]
     },
     {
-      "id": "iai:76048424",
-      "company_id": "iai",
-      "title": "סטודנט/ית מזכיר/ת ראש מנהל",
-      "location": "אשדוד",
-      "region": "south",
-      "level": "student",
-      "role": "admin",
-      "url": "https://jobs.iai.co.il/job/76048424",
-      "posted_at": null,
-      "first_seen_at": "2026-11-25T12:30:50.105Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "iai:76048490",
-      "company_id": "iai",
-      "title": "סטודנט/ית לכלכלה",
-      "location": "באר יעקב",
-      "region": "center",
-      "level": "student",
-      "role": "finance",
-      "url": "https://jobs.iai.co.il/job/76048490",
-      "posted_at": null,
-      "first_seen_at": "2026-11-25T12:30:50.105Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
       "id": "iai:76048793",
       "company_id": "iai",
       "title": "סטודנט/ית מזכיר/ת ראש תחום",
@@ -832,20 +1242,6 @@
       "level": "student",
       "role": "admin",
       "url": "https://jobs.iai.co.il/job/76048793",
-      "posted_at": null,
-      "first_seen_at": "2026-11-25T12:30:50.105Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "iai:76049244",
-      "company_id": "iai",
-      "title": "סטודנט.ית לכלכלה",
-      "location": "נתב\"ג",
-      "region": "center",
-      "level": "student",
-      "role": "finance",
-      "url": "https://jobs.iai.co.il/job/76049244",
       "posted_at": null,
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
@@ -902,20 +1298,6 @@
       "level": "student",
       "role": "engineering",
       "url": "https://jobs.iai.co.il/job/76050103",
-      "posted_at": null,
-      "first_seen_at": "2026-11-25T12:30:50.105Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "iai:76050120",
-      "company_id": "iai",
-      "title": "סטודנט/ית לניהול ספקים בתחום התחבורה",
-      "location": "אשדוד",
-      "region": "south",
-      "level": "student",
-      "role": "operations",
-      "url": "https://jobs.iai.co.il/job/76050120",
       "posted_at": null,
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
@@ -1126,38 +1508,6 @@
       ]
     },
     {
-      "id": "ness:43277",
-      "company_id": "ness",
-      "title": "בודק/ת תוכנה למערכות פיננסיות",
-      "location": "המרכז",
-      "region": "center",
-      "level": "junior",
-      "role": "finance",
-      "url": "https://www.ness-tech.co.il/careers/job/43277",
-      "posted_at": "2026-11-24T00:00:00.000Z",
-      "first_seen_at": "2026-11-25T12:53:28.350Z",
-      "min_years": null,
-      "tags": [
-        "hybrid"
-      ]
-    },
-    {
-      "id": "ness:43561",
-      "company_id": "ness",
-      "title": "בודק/ת תוכנה ג'וניור",
-      "location": "המרכז",
-      "region": "center",
-      "level": "junior",
-      "role": "qa",
-      "url": "https://www.ness-tech.co.il/careers/job/43561",
-      "posted_at": "2026-11-24T00:00:00.000Z",
-      "first_seen_at": "2026-11-25T12:53:28.350Z",
-      "min_years": null,
-      "tags": [
-        "no_experience"
-      ]
-    },
-    {
       "id": "ness:43712",
       "company_id": "ness",
       "title": "הזדמנות ראשונה בעולמות המחשוב",
@@ -1187,22 +1537,6 @@
       "min_years": null,
       "tags": [
         "part_time"
-      ]
-    },
-    {
-      "id": "ness:43715",
-      "company_id": "ness",
-      "title": "בודק/ת מתחיל/ה צוות דיגיטל",
-      "location": "המרכז",
-      "region": "center",
-      "level": "junior",
-      "role": "qa",
-      "url": "https://www.ness-tech.co.il/careers/job/43715",
-      "posted_at": "2026-11-23T00:00:00.000Z",
-      "first_seen_at": "2026-11-25T12:53:28.350Z",
-      "min_years": 0,
-      "tags": [
-        "hybrid"
       ]
     },
     {
@@ -1265,36 +1599,6 @@
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": []
-    },
-    {
-      "id": "osem:1448882733",
-      "company_id": "osem",
-      "title": "סטודנט/ית למעבדה הכימית של קבוצת אסם נסטלה",
-      "location": "Industrial Zone Hevel Modiin",
-      "region": "center",
-      "level": "student",
-      "role": "operations",
-      "url": "https://jobdetails.nestle.com/job/Industrial-Zone-Hevel-Modiin-%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%AA-%D7%9C%D7%9E%D7%A2%D7%91%D7%93%D7%94-%D7%94%D7%9B%D7%99%D7%9E%D7%99%D7%AA-%D7%A9%D7%9C-%D7%A7%D7%91%D7%95%D7%A6%D7%AA-%D7%90%D7%A1%D7%9D-%D7%A0%D7%A1%D7%98%D7%9C%D7%94-7314200/1448882733/",
-      "posted_at": "2026-11-16T22:00:00.000Z",
-      "first_seen_at": "2026-11-25T12:30:50.105Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "abra:68.37B",
-      "company_id": "abra",
-      "title": "AWS reselling SDR",
-      "location": "Center",
-      "region": "center",
-      "level": "junior",
-      "role": "sales",
-      "url": "https://www.comeet.com/jobs/abra_rnd/15.007/aws-reselling-sdr/68.37B",
-      "posted_at": "2026-11-16T09:23:01.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": 1,
-      "tags": [
-        "no_experience"
-      ]
     },
     {
       "id": "amazon:10596368",
@@ -1379,38 +1683,6 @@
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": []
-    },
-    {
-      "id": "ness:41396",
-      "company_id": "ness",
-      "title": "טכנאי/ת מערכות מחשוב",
-      "location": "השרון",
-      "region": "center",
-      "level": "junior",
-      "role": "it",
-      "url": "https://www.ness-tech.co.il/careers/job/41396",
-      "posted_at": "2026-11-12T00:00:00.000Z",
-      "first_seen_at": "2026-11-25T12:53:28.350Z",
-      "min_years": null,
-      "tags": [
-        "no_experience"
-      ]
-    },
-    {
-      "id": "augury:8929757002",
-      "company_id": "augury",
-      "title": "Hardware Validation & Automation Student",
-      "location": "Haifa",
-      "region": "north",
-      "level": "student",
-      "role": "hardware",
-      "url": "https://www.augury.com/careers/8929757002?gh_jid=8929757002",
-      "posted_at": "2026-11-10T09:42:46.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "hybrid"
-      ]
     },
     {
       "id": "apple:200694073-0881",
@@ -1553,20 +1825,6 @@
       "tags": []
     },
     {
-      "id": "ness:43114",
-      "company_id": "ness",
-      "title": "איש/ אשת דאטה ג'וניור",
-      "location": "השרון",
-      "region": "center",
-      "level": "junior",
-      "role": "data",
-      "url": "https://www.ness-tech.co.il/careers/job/43114",
-      "posted_at": "2026-10-26T00:00:00.000Z",
-      "first_seen_at": "2026-11-25T12:53:28.350Z",
-      "min_years": 2,
-      "tags": []
-    },
-    {
       "id": "elbit:21134",
       "company_id": "elbit",
       "title": "סטודנט.ית למנהל עסקים / שיווק",
@@ -1592,62 +1850,6 @@
       "role": "data",
       "url": "https://www.amazon.jobs/en/jobs/10584990/2027-applied-scientist-internship-masters-amazon-university-talent-acquisition",
       "posted_at": "2026-10-20T21:00:00.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "mobileye:fa8e04f5-58b3-49be-87a3-5dcc561fd48c",
-      "company_id": "mobileye",
-      "title": "SOC Analyst (Student position)",
-      "location": "Jerusalem, Israel",
-      "region": "jerusalem",
-      "level": "student",
-      "role": "cyber",
-      "url": "https://jobs.eu.lever.co/mobileye/fa8e04f5-58b3-49be-87a3-5dcc561fd48c",
-      "posted_at": "2026-10-20T09:09:28.836Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "amazon:10582342",
-      "company_id": "amazon",
-      "title": "Junior SW Engineer - Virtual Platforms",
-      "location": "Haifa, Haifa",
-      "region": "north",
-      "level": "junior",
-      "role": "software",
-      "url": "https://www.amazon.jobs/en/jobs/10582342/junior-sw-engineer-virtual-platforms",
-      "posted_at": "2026-10-18T21:00:00.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "amazon:10582178",
-      "company_id": "amazon",
-      "title": "Software Automation Student , Annapurna Labs",
-      "location": "Haifa, Haifa",
-      "region": "north",
-      "level": "student",
-      "role": "software",
-      "url": "https://www.amazon.jobs/en/jobs/10582178/software-automation-student-annapurna-labs",
-      "posted_at": "2026-10-17T21:00:00.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "amazon:10579756",
-      "company_id": "amazon",
-      "title": "Junior Formal Verification Engineer, Annapurna Labs",
-      "location": "Haifa, Haifa",
-      "region": "north",
-      "level": "junior",
-      "role": "hardware",
-      "url": "https://www.amazon.jobs/en/jobs/10579756/junior-formal-verification-engineer-annapurna-labs",
-      "posted_at": "2026-10-14T21:00:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": []
@@ -1837,32 +2039,16 @@
       "tags": []
     },
     {
-      "id": "connecteam:6192755004",
-      "company_id": "connecteam",
-      "title": "Junior Platform Engineer",
-      "location": "Tel Aviv District, Israel",
+      "id": "mobileye:19f2bd7b-2a34-416f-8e04-cdee78e84d55",
+      "company_id": "mobileye",
+      "title": "Junior DFT Engineer",
+      "location": "Ramat Gan, Israel",
       "region": "center",
       "level": "junior",
       "role": "engineering",
-      "url": "https://connecteam.com/careers/6192755004?gh_jid=6192755004",
-      "posted_at": "2026-09-16T09:27:36.000Z",
-      "first_seen_at": "2026-12-08T11:45:32.049Z",
-      "min_years": 1,
-      "tags": [
-        "hybrid"
-      ]
-    },
-    {
-      "id": "amazon:10530739",
-      "company_id": "amazon",
-      "title": "Physical Design Engineer",
-      "location": "Tel Aviv-Yafo, Tel Aviv",
-      "region": "center",
-      "level": "junior",
-      "role": "hardware",
-      "url": "https://www.amazon.jobs/en/jobs/10530739/physical-design-engineer",
-      "posted_at": "2026-09-05T21:00:00.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
+      "url": "https://jobs.eu.lever.co/mobileye/19f2bd7b-2a34-416f-8e04-cdee78e84d55",
+      "posted_at": "2026-09-07T11:09:17.594Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
     },
@@ -1911,22 +2097,6 @@
       ]
     },
     {
-      "id": "riskified:8653104002",
-      "company_id": "riskified",
-      "title": "Junior Data Scientist",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "junior",
-      "role": "data",
-      "url": "https://www.riskified.com/careers/job-description/?gh_jid=8653104002",
-      "posted_at": "2026-08-19T11:24:39.000Z",
-      "first_seen_at": "2026-12-02T08:48:15.009Z",
-      "min_years": 2,
-      "tags": [
-        "hybrid"
-      ]
-    },
-    {
       "id": "amazon:10503596",
       "company_id": "amazon",
       "title": "SW Automation Student, Annapurna Labs",
@@ -1955,16 +2125,16 @@
       "tags": []
     },
     {
-      "id": "elbit:20898",
-      "company_id": "elbit",
-      "title": "סטודנט.ית לשיווק",
-      "location": "Shfela",
-      "region": "center",
-      "level": "student",
-      "role": "marketing",
-      "url": "https://elbitsystemscareer.com/job/?jid=20898",
-      "posted_at": "2026-08-02T22:46:00.000Z",
-      "first_seen_at": "2026-11-25T12:30:50.105Z",
+      "id": "mobileye:618a3df6-c072-4688-b518-bd9bef588a88",
+      "company_id": "mobileye",
+      "title": "Junior DFT Engineer",
+      "location": "Haifa, Israel",
+      "region": "north",
+      "level": "junior",
+      "role": "engineering",
+      "url": "https://jobs.eu.lever.co/mobileye/618a3df6-c072-4688-b518-bd9bef588a88",
+      "posted_at": "2026-08-05T12:21:07.673Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
     },
@@ -1993,20 +2163,6 @@
       "url": "https://jobs.eu.lever.co/mobileye/0ea9583a-7cee-48d2-91b7-efaa08725de2",
       "posted_at": "2026-07-26T11:01:26.038Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "netafim:A8.E69",
-      "company_id": "netafim",
-      "title": "Quality Control-Injection",
-      "location": "Magal",
-      "region": "other",
-      "level": "junior",
-      "role": "engineering",
-      "url": "https://www.comeet.com/jobs/netafim/B7.002/quality-control-injection/A8.E69",
-      "posted_at": "2026-07-20T09:13:32.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": []
     },
@@ -2095,16 +2251,16 @@
       "tags": []
     },
     {
-      "id": "elbit:20460",
-      "company_id": "elbit",
-      "title": "Avionics Systems Engineering Student",
-      "location": "Jerusalem Area",
+      "id": "hadassah:697",
+      "company_id": "hadassah",
+      "title": "דרוש.ה סטודנט/ית למוקד לרפואה דחופה - הדסה עין כרם",
+      "location": "ירושלים",
       "region": "jerusalem",
       "level": "student",
-      "role": "engineering",
-      "url": "https://elbitsystemscareer.com/job/?jid=20460",
-      "posted_at": "2026-05-07T07:17:00.000Z",
-      "first_seen_at": "2026-11-25T12:30:50.105Z",
+      "role": "customer",
+      "url": "https://he.hadassah.org.il/wanted/position-697/",
+      "posted_at": "2026-05-13T06:43:18.682Z",
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
       "min_years": null,
       "tags": []
     },
@@ -2160,20 +2316,6 @@
       "role": "engineering",
       "url": "https://elbitsystemscareer.com/job/?jid=20267",
       "posted_at": "2026-03-29T09:46:00.000Z",
-      "first_seen_at": "2026-11-25T12:30:50.105Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "elbit:20104",
-      "company_id": "elbit",
-      "title": "Quality Engineering Student",
-      "location": "צפון",
-      "region": "north",
-      "level": "student",
-      "role": "engineering",
-      "url": "https://elbitsystemscareer.com/job/?jid=20104",
-      "posted_at": "2026-02-24T00:17:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -2263,20 +2405,6 @@
       "tags": []
     },
     {
-      "id": "parallelwireless:56786ab6-bdb3-41f2-b749-b77b7c834ef2",
-      "company_id": "parallelwireless",
-      "title": "Junior System Integration Engineer",
-      "location": "Kfar Saba",
-      "region": "center",
-      "level": "junior",
-      "role": "engineering",
-      "url": "https://jobs.lever.co/parallelwireless/56786ab6-bdb3-41f2-b749-b77b7c834ef2",
-      "posted_at": "2025-11-18T10:34:42.801Z",
-      "first_seen_at": "2026-12-02T08:48:15.009Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
       "id": "elbit:19668",
       "company_id": "elbit",
       "title": "מחסנאי.ת מלגזן.ית",
@@ -2287,6 +2415,48 @@
       "url": "https://elbitsystemscareer.com/job/?jid=19668",
       "posted_at": "2025-04-29T05:46:00.000Z",
       "first_seen_at": "2026-11-25T12:53:28.350Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "hadassah:812",
+      "company_id": "hadassah",
+      "title": "סטודנט/ית למרכזיה בהדסה עין כרם",
+      "location": "ירושלים",
+      "region": "jerusalem",
+      "level": "student",
+      "role": "admin",
+      "url": "https://he.hadassah.org.il/wanted/position-812/",
+      "posted_at": "2025-03-26T13:18:33.916Z",
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "hadassah:811",
+      "company_id": "hadassah",
+      "title": "סטודנט/ית לקבלת חולים במיון- משרה מלאה",
+      "location": "ירושלים",
+      "region": "jerusalem",
+      "level": "student",
+      "role": "other",
+      "url": "https://he.hadassah.org.il/wanted/position-811/",
+      "posted_at": "2025-03-26T13:08:00.356Z",
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "hadassah:808",
+      "company_id": "hadassah",
+      "title": "סטודנט/ית למוקד 106",
+      "location": "ירושלים",
+      "region": "jerusalem",
+      "level": "student",
+      "role": "customer",
+      "url": "https://he.hadassah.org.il/wanted/position-808/",
+      "posted_at": "2025-03-26T12:59:27.365Z",
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
       "min_years": null,
       "tags": []
     },
@@ -2305,6 +2475,62 @@
       "tags": [
         "part_time"
       ]
+    },
+    {
+      "id": "elbit:19023",
+      "company_id": "elbit",
+      "title": "סטודנט.ית מיישם.ת הגנת הסייבר",
+      "location": "Sharon",
+      "region": "center",
+      "level": "student",
+      "role": "cyber",
+      "url": "https://elbitsystemscareer.com/job/?jid=19023",
+      "posted_at": "2024-05-14T21:00:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "hadassah:637",
+      "company_id": "hadassah",
+      "title": "סטודנט.ית לקבלת חולים במרפאות",
+      "location": "ירושלים",
+      "region": "jerusalem",
+      "level": "student",
+      "role": "other",
+      "url": "https://he.hadassah.org.il/wanted/position-637/",
+      "posted_at": "2024-01-15T13:35:18.817Z",
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "hadassah:689",
+      "company_id": "hadassah",
+      "title": "סטודנט.ית למרכזיה",
+      "location": "ירושלים",
+      "region": "jerusalem",
+      "level": "student",
+      "role": "admin",
+      "url": "https://he.hadassah.org.il/wanted/position-689/",
+      "posted_at": "2024-01-15T12:48:58.508Z",
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "hadassah:688",
+      "company_id": "hadassah",
+      "title": "סטודנט.ית לקבלת חולים במיון",
+      "location": "ירושלים",
+      "region": "jerusalem",
+      "level": "student",
+      "role": "other",
+      "url": "https://he.hadassah.org.il/wanted/position-688/",
+      "posted_at": "2024-01-15T12:46:57.696Z",
+      "first_seen_at": "2026-12-23T12:50:45.338Z",
+      "min_years": null,
+      "tags": []
     },
     {
       "id": "nexar:107307523",

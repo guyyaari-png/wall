@@ -14,8 +14,9 @@ import * as amazon from './custom/amazon.js';
 import * as apple from './custom/apple.js';
 import * as beersheva from './custom/beersheva.js';
 import * as datagov from './datagov.js';
+import * as html from './htmllist.js';
 
-export const ADAPTERS = { greenhouse, lever, ashby, smartrecruiters, comeet, datagov };
+export const ADAPTERS = { greenhouse, lever, ashby, smartrecruiters, comeet, datagov, html };
 export const READERS = { rafael, elbit, strauss, osem, iai, tower, ness, amazon, apple, beersheva };
 
 /** Returns the module that reads a company's source, or null for link-only. */

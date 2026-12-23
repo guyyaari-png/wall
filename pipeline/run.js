@@ -19,7 +19,7 @@ import { adapterFor } from './adapters/index.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(HERE, '..', 'data');
-const CONCURRENCY = 4; // companies in parallel; each host still gets one request at a time
+const CONCURRENCY = 8; // companies in parallel; each host still gets one request at a time
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);

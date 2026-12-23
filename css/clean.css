@@ -1,0 +1,97 @@
+/* Wall: the "Clean" design option. Loaded after app.css; every rule needs html[data-design="clean"],
+   so the classic design is untouched. Same space background and same words, less decoration:
+   no boxes inside boxes, one filled button per row, plain text labels, fewer filter rows. */
+
+html[data-design="clean"] { --border: rgba(148, 163, 255, 0.10); --border-strong: rgba(148, 163, 255, 0.22); }
+
+/* Type: one calm family, no gradient text */
+[data-design="clean"] .display, [data-design="clean"] .display-2, [data-design="clean"] .display-3 { font-family: var(--font); font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; }
+[data-design="clean"] .display { font-size: clamp(34px, 5vw, 60px); }
+[data-design="clean"] .display-2 { font-size: clamp(22px, 2.4vw, 28px); }
+[data-design="clean"] .display-3 { font-size: 28px; }
+[data-design="clean"] .display-accent, [data-design="clean"] .band-inner b { background: none; color: var(--text); }
+
+/* Header */
+[data-design="clean"] .site-header { border-bottom-color: transparent; }
+[data-design="clean"] .main-tab.active { border-bottom-color: transparent; }
+[data-design="clean"] .page-head { border-bottom: 0; background: none; }
+
+/* Home */
+[data-design="clean"] .hero { min-height: 0; padding: 88px 16px 72px; }
+[data-design="clean"] .hero-search { border-radius: 14px; box-shadow: none; padding: 6px; }
+[data-design="clean"] .hero-roles { gap: 4px 18px; }
+[data-design="clean"] .hero-roles button { border: 0; background: none; padding: 8px 2px; color: var(--muted); }
+[data-design="clean"] .hero-roles button:hover { color: var(--text); }
+[data-design="clean"] .hero-roles button:first-child { padding-inline: 14px; }
+[data-design="clean"] .band { background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-design="clean"] .band-inner { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 36px; padding: 8px 16px; }
+[data-design="clean"] .band-inner div { flex-direction: row; align-items: baseline; gap: 7px; }
+[data-design="clean"] .band-inner b { font-family: var(--font); font-size: 17px; letter-spacing: 0; }
+[data-design="clean"] .home-section { padding-top: 72px; }
+[data-design="clean"] .role-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 32px; }
+[data-design="clean"] .role-tile, [data-design="clean"] .role-tile:is(.v1, .v2, .v3) { flex-direction: row; align-items: center; justify-content: space-between; min-height: 56px; padding: 12px 4px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; }
+[data-design="clean"] .role-tile:hover { transform: none; box-shadow: none; border-bottom-color: var(--accent); }
+[data-design="clean"] .role-icon { display: none; }
+[data-design="clean"] .role-name { font-family: var(--font); font-size: 15px; font-weight: 500; letter-spacing: 0; margin: 0; }
+[data-design="clean"] .role-count { color: var(--subtle); font-weight: 500; white-space: nowrap; }
+[data-design="clean"] .why-card { border: 0; background: none; padding: 0; }
+[data-design="clean"] .why-icon { display: none; }
+[data-design="clean"] .fresh-card { border-radius: 14px; min-height: 150px; }
+[data-design="clean"] .fresh-card:hover { transform: none; }
+
+/* Filters: text tabs instead of pills */
+[data-design="clean"] .search-box { border-radius: 14px; }
+[data-design="clean"] .seg { border: 0; background: none; padding: 0; gap: 18px; border-radius: 0; }
+[data-design="clean"] .seg button { padding: 9px 0; font-size: 14px; border-radius: 0; border-bottom: 2px solid transparent; }
+[data-design="clean"] .seg button.active { background: none; color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+[data-design="clean"] #quickFilters { margin-inline-start: auto; }
+[data-design="clean"] .pill { border-color: transparent; color: var(--muted); font-weight: 500; padding-inline: 10px; }
+[data-design="clean"] .pill.on { background: var(--accent-soft); border-color: transparent; color: var(--text); }
+[data-design="clean"] .role-chips { border-top: 1px solid var(--border); padding-top: 10px; scrollbar-width: none; }
+[data-design="clean"] .role-chip { border-color: transparent; background: none; font-weight: 500; color: var(--muted); padding-inline: 10px; }
+[data-design="clean"] .role-chip:first-child { margin-inline-start: -2px; }
+[data-design="clean"] .role-chip.on { background: var(--accent-soft); color: var(--text); }
+[data-design="clean"] #filtersPanel { border: 0; border-radius: 14px; background: rgba(10, 13, 31, 0.8); }
+
+/* Lists: one quiet surface, hairlines between rows */
+[data-design="clean"] .panel, [data-design="clean"] .list-row, [data-design="clean"] .stat, [data-design="clean"] .company-row { border-radius: 14px; }
+[data-design="clean"] .panel { border-color: transparent; background: rgba(10, 13, 31, 0.86); }
+[data-design="clean"] .company-row:hover { transform: none; }
+[data-design="clean"] .job-row { padding: 22px; }
+[data-design="clean"] .job-row .source-note { display: none; }
+[data-design="clean"] .job-row .icon-btn { border-color: transparent; }
+[data-design="clean"] .job-row .icon-btn.on { background: none; }
+[data-design="clean"] .job-row .tag { background: none; box-shadow: none; padding: 0; font-weight: 500; color: var(--muted); }
+[data-design="clean"] .job-row .tag + .tag::before { content: "·"; margin-inline-end: 6px; color: var(--subtle); }
+[data-design="clean"] .job-row .tag.new, [data-design="clean"] .job-row .tag.good { color: #6EE7B7; }
+[data-design="clean"] .job-row .tag.warn { color: #FCD34D; }
+[data-design="clean"] .applied-btn { border-color: transparent; padding-inline: 12px; font-weight: 500; }
+[data-design="clean"] .applied-btn.on { background: none; border-color: transparent; color: #6EE7B7; }
+
+/* Buttons */
+[data-design="clean"] .btn { border-radius: 10px; }
+[data-design="clean"] .btn-primary:hover { box-shadow: none; }
+
+/* Chat */
+[data-design="clean"] .chat { border-radius: 14px; border-color: transparent; background: rgba(10, 13, 31, 0.86); }
+[data-design="clean"] .msg-body { border-color: transparent; }
+
+@media (min-width: 1024px) {
+  /* The apply button sits at the end of the row, so more jobs fit on screen */
+  [data-design="clean"] .job-row > .flex-1 { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; align-items: center; }
+  [data-design="clean"] .job-row > .flex-1 > :not(:last-child) { grid-column: 1; }
+  [data-design="clean"] .job-row > .flex-1 > :last-child { grid-column: 2; grid-row: 1 / span 3; margin: 0; flex-direction: row-reverse; flex-wrap: nowrap; }
+  [data-design="clean"] .job-row .label-long { display: none; }
+  [data-design="clean"] .job-row .label-short { display: inline; }
+}
+
+@media (max-width: 767px) {
+  /* Phone: level tabs and roles stay; the quick filters open with "More filters" */
+  [data-design="clean"] .hero { padding: 48px 16px 40px; }
+  [data-design="clean"] .home-section { padding-top: 52px; }
+  [data-design="clean"] #levelFilter { width: 100%; }
+  [data-design="clean"] #board:not(:has(#filtersToggle[aria-expanded="true"])) #quickFilters:not(:has(.on)) { display: none; }
+  [data-design="clean"] #roleChips { margin-bottom: 4px; }
+  [data-design="clean"] #filtersToggle { border: 0; justify-content: flex-start; padding-inline: 0; margin-bottom: 0; color: var(--accent-ink); }
+  [data-design="clean"] .job-row { padding: 18px 16px; }
+}

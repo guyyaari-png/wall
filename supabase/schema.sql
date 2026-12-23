@@ -241,6 +241,10 @@ create trigger messages_bump after insert on public.messages
 do $$ begin
   alter publication supabase_realtime add table public.messages;
 exception when duplicate_object then null; end $$;
+-- New private messages move their conversation to the top, which lights the unread dot
+do $$ begin
+  alter publication supabase_realtime add table public.conversations;
+exception when duplicate_object then null; end $$;
 
 -- ===================== Delete my account =====================
 -- Lets a signed-in person delete their own account and everything linked to it

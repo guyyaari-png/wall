@@ -420,7 +420,67 @@ const HE = {
   'Private chat': 'צ׳אט פרטי',
   'Could not load messages: {x}': 'לא הצלחנו לטעון הודעות: {x}',
   'Could not send: {x}': 'לא הצלחנו לשלוח: {x}',
+
+  // Review 2026-12-23
+  'Wall | Student and junior jobs in Israel': 'Wall | משרות סטודנט וג׳וניור בישראל',
+  'Skip to content': 'דילוג לתוכן',
+  'Quick filters': 'סינון מהיר',
+  'Apply': 'הגשה',
+  'Undo': 'ביטול',
+  'Removed from saved': 'הוסר מהשמורות',
+  'Application removed': 'ההגשה הוסרה',
+  'Search deleted': 'החיפוש נמחק',
+  'Hiring now': 'מגייסות עכשיו',
+  'Unsaved changes': 'יש שינויים שלא נשמרו',
+  'Without {x} ({n})': 'בלי {x} ({n})',
+  'Together, these filters hide everything. Drop one:': 'הסינונים ביחד לא משאירים כלום. אפשר לוותר על אחד:',
+  'Welcome back: 1 new job matches your saved searches.': 'ברוך שובך: משרה חדשה אחת מתאימה לחיפושים ששמרת.',
+  'Welcome back: 1 new job since your last visit.': 'ברוך שובך: משרה חדשה אחת מאז הביקור האחרון.',
+
+  // Chat (2026-12-23)
+  'One open chat for everyone, a room for every profession, and private messages.': 'צ׳אט אחד פתוח לכולם, חדר לכל מקצוע, והודעות פרטיות.',
+  'Open chat': 'צ׳אט פתוח',
+  'Everyone on Wall is here': 'כולם פה',
+  'Private': 'פרטי',
+  'New private message': 'הודעה פרטית חדשה',
+  'Search a member by name': 'חיפוש חבר/ה לפי שם',
+  'No private chats yet. Search a name above to start one.': 'עוד אין שיחות פרטיות. מחפשים שם למעלה ומתחילים.',
+  'No one by that name.': 'אין פה מישהו בשם הזה.',
+  'Back to all chats': 'חזרה לכל השיחות',
+  'Show older messages': 'הודעות ישנות יותר',
+  'New messages ↓': 'הודעות חדשות ↓',
+  'Today': 'היום',
+  'Yesterday': 'אתמול',
+  'Delete message': 'מחיקת ההודעה',
+  'Delete this message for everyone?': 'למחוק את ההודעה אצל כולם?',
+  'Message deleted': 'ההודעה נמחקה',
+  'That did not work. Try again.': 'זה לא עבד. נסו שוב.',
+  'Unread': 'לא נקרא',
+  'Only the two of you can see this.': 'רק שניכם רואים את זה.',
 };
+
+// Place names in job locations: [English spellings..., Hebrew spellings...] with the shown form first in each list.
+const PLACES = [
+  [['Tel Aviv', 'Tel Aviv-Yafo', 'Tel Aviv District'], ['תל אביב', 'תל אביב-יפו', 'תל אביב יפו']],
+  [['Jerusalem'], ['ירושלים']], [['Jerusalem Area'], ['אזור ירושלים', 'ירושלים והסביבה']],
+  [['Haifa'], ['חיפה']], [["Be'er Sheva", 'Beer Sheva', 'Beersheba'], ['באר שבע']],
+  [['Herzliya', 'Herzeliya'], ['הרצליה']], [['Petah Tikva', 'Petah-Tikva', 'Petach Tikva'], ['פתח תקווה', 'פתח תקוה']],
+  [['Ramat Gan'], ['רמת גן']], [['Netanya'], ['נתניה']], [['Ashdod'], ['אשדוד']], [['Ashkelon'], ['אשקלון']],
+  [['Rishon LeZion', 'Rishon Lezion'], ['ראשון לציון']], [['Rehovot'], ['רחובות']], [['Holon'], ['חולון']], [['Bnei Brak'], ['בני ברק']],
+  [["Ra'anana", 'Raanana'], ['רעננה']], [['Kfar Saba'], ['כפר סבא']], [['Hod Hasharon'], ['הוד השרון']], [['Rosh Haayin'], ['ראש העין']],
+  [['Yokneam', "Yokne'am", 'Yokneam Illit'], ['יקנעם', 'יקנעם עילית']], [['Caesarea'], ['קיסריה']], [['Migdal Haemek'], ['מגדל העמק']],
+  [['Tirat Carmel'], ['טירת כרמל']], [['Kiryat Ono'], ['קריית אונו']], [['Kiryat Gat'], ['קריית גת']], [['Ness Ziona'], ['נס ציונה']],
+  [['Beit Shean'], ['בית שאן']], [['Beit Yanai'], ['בית ינאי']], [['Lod'], ['לוד']], [['Yehud'], ['יהוד']], [["Modi'in", 'Modiin'], ['מודיעין']],
+  [['Industrial Zone Hevel Modiin'], ['אזור התעשייה חבל מודיעין']], [['Ben Gurion Airport'], ['נתב״ג', 'נתב"ג']],
+  [['Sharon'], ['השרון']], [['Shfela'], ['השפלה']], [['Center'], ['מרכז', 'המרכז']], [['North'], ['צפון', 'הצפון']], [['South'], ['דרום', 'הדרום']]
+];
+const PLACE_INDEX = new Map(PLACES.flatMap(([en, he]) => [...en, ...he].map(n => [n.toLowerCase(), { en: en[0], he: he[0] }])));
+
+// A known place in the given language; anything else stays as written.
+function placeIn(name, lang) {
+  const hit = PLACE_INDEX.get(String(name).trim().toLowerCase());
+  return hit ? hit[lang] : name;
+}
 
 function t(text, vars) {
   let out = LANG === 'he' && HE[text] != null ? HE[text] : text;

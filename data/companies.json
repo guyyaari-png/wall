@@ -893,7 +893,7 @@
     "name_en": "Netafim",
     "sector": "energy",
     "careers_url": "https://careers.netafim.com/",
-    "source_type": "comeet"
+    "source_type": "link"
   },
   {
     "id": "zim",
@@ -1102,5 +1102,941 @@
     "sector": "tech",
     "careers_url": "https://nexxen.com/careers/",
     "source_type": "ashby"
+  },
+  {
+    "id": "migdal",
+    "name_he": "מגדל",
+    "name_en": "Migdal Insurance",
+    "sector": "finance",
+    "careers_url": "https://career.adamtotal.co.il/?token=6C91E014-E0F6-4DE7-8270-E235245BD569",
+    "source_type": "html"
+  },
+  {
+    "id": "pelephone",
+    "name_he": "פלאפון",
+    "name_en": "Pelephone",
+    "sector": "telecom",
+    "careers_url": "https://career.adamtotal.co.il/?token=OPY78QbFG53N63Em2UKTVQ4OPb1hiX9SxJtoMHssWX",
+    "source_type": "html"
+  },
+  {
+    "id": "shapir",
+    "name_he": "שפיר הנדסה",
+    "name_en": "Shapir Engineering",
+    "sector": "energy",
+    "careers_url": "https://www.shapir.co.il/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d/",
+    "source_type": "html"
+  },
+  {
+    "id": "tidhar",
+    "name_he": "תדהר",
+    "name_en": "Tidhar",
+    "sector": "energy",
+    "careers_url": "https://tidhar.co.il/careers/",
+    "source_type": "html"
+  },
+  {
+    "id": "sano",
+    "name_he": "סנו",
+    "name_en": "Sano",
+    "sector": "food",
+    "careers_url": "https://www.sano.co.il/company/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d-2/",
+    "source_type": "html"
+  },
+  {
+    "id": "hadassah",
+    "name_he": "הדסה",
+    "name_en": "Hadassah Medical Center",
+    "sector": "pharma",
+    "careers_url": "https://he.hadassah.org.il/wanted/careers",
+    "source_type": "html"
+  },
+  {
+    "id": "weizmann-institute",
+    "name_he": "מכון ויצמן למדע",
+    "name_en": "Weizmann Institute",
+    "sector": "government",
+    "careers_url": "https://www.weizmann.ac.il/career/en/jobs",
+    "source_type": "html"
+  },
+  {
+    "id": "technion-hr",
+    "name_he": "הטכניון",
+    "name_en": "Technion",
+    "sector": "government",
+    "careers_url": "https://hr.technion.ac.il/positions/",
+    "source_type": "html"
+  },
+  {
+    "id": "keshet",
+    "name_he": "קשת",
+    "name_en": "Keshet",
+    "sector": "telecom",
+    "careers_url": "https://jobs.keshet-mediagroup.com/",
+    "source_type": "comeet"
+  },
+  {
+    "id": "orbit",
+    "name_he": "אורביט",
+    "name_en": "Orbit Communication Systems",
+    "sector": "defense",
+    "careers_url": "https://www.comeet.com/jobs/orbit_communication_systems/2B.008",
+    "source_type": "comeet"
+  },
+  {
+    "id": "mprest",
+    "name_he": "אמפרסט",
+    "name_en": "mPrest",
+    "sector": "defense",
+    "careers_url": "https://mprest.com/mprest_careers/",
+    "source_type": "comeet"
+  },
+  {
+    "id": "lumenis",
+    "name_he": "לומניס",
+    "name_en": "Lumenis",
+    "sector": "pharma",
+    "careers_url": "https://lumenis.com/about/careers/",
+    "source_type": "comeet"
+  },
+  {
+    "id": "magic",
+    "name_he": "מג׳יק תוכנה",
+    "name_en": "Magic Software",
+    "sector": "tech",
+    "careers_url": "https://www.magicsoftware.com/careers/",
+    "source_type": "comeet"
+  },
+  {
+    "id": "aidoc",
+    "name_he": "איידוק",
+    "name_en": "Aidoc",
+    "sector": "pharma",
+    "careers_url": "https://www.aidoc.com/about/careers/",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "fireblocks",
+    "name_he": "פיירבלוקס",
+    "name_en": "Fireblocks",
+    "sector": "cyber",
+    "careers_url": "https://www.fireblocks.com/careers",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "verint",
+    "name_he": "ורינט",
+    "name_en": "Verint",
+    "sector": "tech",
+    "careers_url": "https://www.verint.com/careers/",
+    "source_type": "ashby"
+  },
+  {
+    "id": "bigid",
+    "name_he": "ביג איי די",
+    "name_en": "BigID",
+    "sector": "cyber",
+    "careers_url": "https://bigid.com/company/careers/",
+    "source_type": "greenhouse"
+  },
+  {
+    "id": "mizrahi",
+    "name_he": "מזרחי טפחות",
+    "name_en": "Mizrahi Tefahot",
+    "sector": "finance",
+    "careers_url": "https://www.mizrahi-tefahot.co.il/about-mizrahi-tefahot-he/career/open-jobs/",
+    "source_type": "link"
+  },
+  {
+    "id": "icl",
+    "name_he": "איי.סי.אל",
+    "name_en": "ICL Group",
+    "sector": "energy",
+    "careers_url": "https://www.icl-group.com/career/",
+    "source_type": "link"
+  },
+  {
+    "id": "harel",
+    "name_he": "הראל",
+    "name_en": "Harel Insurance",
+    "sector": "finance",
+    "careers_url": "https://www.harel-group.co.il/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "electra",
+    "name_he": "אלקטרה",
+    "name_en": "Electra",
+    "sector": "energy",
+    "careers_url": "https://www.electra.co.il/career",
+    "source_type": "link"
+  },
+  {
+    "id": "electra-consumer",
+    "name_he": "אלקטרה צריכה",
+    "name_en": "Electra Consumer Products",
+    "sector": "food",
+    "careers_url": "https://www.ecp.co.il/pages/carrer",
+    "source_type": "link"
+  },
+  {
+    "id": "etoro",
+    "name_he": "איטורו",
+    "name_en": "eToro",
+    "sector": "finance",
+    "careers_url": "https://www.etoro.com/about/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "paz",
+    "name_he": "פז",
+    "name_en": "Paz",
+    "sector": "energy",
+    "careers_url": "https://www.paz.co.il/jobs",
+    "source_type": "link"
+  },
+  {
+    "id": "fattal",
+    "name_he": "מלונות פתאל",
+    "name_en": "Fattal Hotels",
+    "sector": "food",
+    "careers_url": "https://www.fattal.co.il/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "menora",
+    "name_he": "מנורה מבטחים",
+    "name_en": "Menora Mivtachim",
+    "sector": "finance",
+    "careers_url": "https://www.menoramivt.co.il/job-posting/jobs",
+    "source_type": "link"
+  },
+  {
+    "id": "playtika",
+    "name_he": "פלייטיקה",
+    "name_en": "Playtika",
+    "sector": "tech",
+    "careers_url": "https://www.playtika.com/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "fibi",
+    "name_he": "הבנק הבינלאומי",
+    "name_en": "First International Bank",
+    "sector": "finance",
+    "careers_url": "https://www.fibi.co.il/private/general/about/jobs/",
+    "source_type": "link"
+  },
+  {
+    "id": "shikun-binui",
+    "name_he": "שיכון ובינוי",
+    "name_en": "Shikun & Binui",
+    "sector": "energy",
+    "careers_url": "https://careers.shikunbinui.com/",
+    "source_type": "link"
+  },
+  {
+    "id": "matrix",
+    "name_he": "מטריקס",
+    "name_en": "Matrix IT",
+    "sector": "tech",
+    "careers_url": "https://www.matrix.co.il/jobs",
+    "source_type": "link"
+  },
+  {
+    "id": "delek-motors",
+    "name_he": "דלק מוטורס",
+    "name_en": "Delek Motors",
+    "sector": "energy",
+    "careers_url": "https://www.delek-motors.co.il/%d7%a7%d7%a8%d7%99%d7%99%d7%a8%d7%94/",
+    "source_type": "link"
+  },
+  {
+    "id": "nova",
+    "name_he": "נובה",
+    "name_en": "Nova",
+    "sector": "chips",
+    "careers_url": "https://www.novami.com/careers/working-at-nova/",
+    "source_type": "link"
+  },
+  {
+    "id": "one1",
+    "name_he": "וואן טכנולוגיות",
+    "name_en": "One Technologies",
+    "sector": "tech",
+    "careers_url": "https://www.one1.co.il/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "doralon",
+    "name_he": "דור אלון",
+    "name_en": "Dor Alon",
+    "sector": "energy",
+    "careers_url": "https://www.doralon.co.il/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d-2/",
+    "source_type": "link"
+  },
+  {
+    "id": "meitav",
+    "name_he": "מיטב",
+    "name_en": "Meitav",
+    "sector": "finance",
+    "careers_url": "https://www.meitav.co.il/jobs/",
+    "source_type": "link"
+  },
+  {
+    "id": "umi",
+    "name_he": "יו.אם.איי",
+    "name_en": "UMI",
+    "sector": "energy",
+    "careers_url": "https://umigroup.co.il/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "bikurey-hasade",
+    "name_he": "ביכורי השדה",
+    "name_en": "Bikurey Hasade",
+    "sector": "food",
+    "careers_url": "https://www.bikurey.co.il/%d7%a7%d7%a8%d7%99%d7%99%d7%a8%d7%94/",
+    "source_type": "link"
+  },
+  {
+    "id": "tadiran",
+    "name_he": "תדיראן",
+    "name_en": "Tadiran",
+    "sector": "energy",
+    "careers_url": "https://www.tadiran-group.co.il/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "opc",
+    "name_he": "או.פי.סי אנרגיה",
+    "name_en": "OPC Energy",
+    "sector": "energy",
+    "careers_url": "https://opc-energy.com/%d7%a7%d7%a8%d7%99%d7%99%d7%a8%d7%94/",
+    "source_type": "link"
+  },
+  {
+    "id": "isrotel",
+    "name_he": "ישרוטל",
+    "name_en": "Isrotel",
+    "sector": "food",
+    "careers_url": "https://www.isrotel.co.il/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "minrav",
+    "name_he": "מנרב",
+    "name_en": "Minrav",
+    "sector": "energy",
+    "careers_url": "https://www.minrav.co.il/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "mcdonalds",
+    "name_he": "מקדונלד׳ס",
+    "name_en": "McDonald's Israel",
+    "sector": "food",
+    "careers_url": "https://www.mcdonalds.co.il/%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D",
+    "source_type": "link"
+  },
+  {
+    "id": "burgerking",
+    "name_he": "ברגר קינג",
+    "name_en": "Burger King Israel",
+    "sector": "food",
+    "careers_url": "https://www.burgerking.co.il/jobs/",
+    "source_type": "link"
+  },
+  {
+    "id": "veridis",
+    "name_he": "ורידיס",
+    "name_en": "Veridis",
+    "sector": "energy",
+    "careers_url": "https://veridis.co.il/%d7%a6%d7%a8%d7%95-%d7%a7%d7%a9%d7%a8/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d/",
+    "source_type": "link"
+  },
+  {
+    "id": "sonol",
+    "name_he": "סונול",
+    "name_en": "Sonol",
+    "sector": "energy",
+    "careers_url": "https://www.sonol.co.il/job/",
+    "source_type": "link"
+  },
+  {
+    "id": "delek",
+    "name_he": "דלק",
+    "name_en": "Delek",
+    "sector": "energy",
+    "careers_url": "https://delek.co.il/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d-%d7%97%d7%93%d7%a9/",
+    "source_type": "link"
+  },
+  {
+    "id": "dan-hotels",
+    "name_he": "מלונות דן",
+    "name_en": "Dan Hotels",
+    "sector": "food",
+    "careers_url": "https://www.danhotels.co.il/Jobs",
+    "source_type": "link"
+  },
+  {
+    "id": "leonardo",
+    "name_he": "מלונות לאונרדו",
+    "name_en": "Leonardo Hotels",
+    "sector": "food",
+    "careers_url": "https://jobs.leonardo-hotels.com/he/open-positions?tms-lang=he",
+    "source_type": "link"
+  },
+  {
+    "id": "iaa",
+    "name_he": "רשות שדות התעופה",
+    "name_en": "Israel Airports Authority",
+    "sector": "government",
+    "careers_url": "https://www.iaa.gov.il/airports/jobs/",
+    "source_type": "link"
+  },
+  {
+    "id": "dan-bus",
+    "name_he": "דן תחבורה",
+    "name_en": "Dan Transportation",
+    "sector": "energy",
+    "careers_url": "https://www.dan.co.il/work",
+    "source_type": "link"
+  },
+  {
+    "id": "egged",
+    "name_he": "אגד",
+    "name_en": "Egged",
+    "sector": "energy",
+    "careers_url": "https://www.egged.co.il/career/headquarters",
+    "source_type": "link"
+  },
+  {
+    "id": "metropoline",
+    "name_he": "מטרופולין",
+    "name_en": "Metropoline",
+    "sector": "energy",
+    "careers_url": "https://www.metropoline.com/Content/job",
+    "source_type": "link"
+  },
+  {
+    "id": "superbus",
+    "name_he": "סופרבוס",
+    "name_en": "Superbus",
+    "sector": "energy",
+    "careers_url": "https://www.superbus.co.il/inner.asp?page=35",
+    "source_type": "link"
+  },
+  {
+    "id": "kavim",
+    "name_he": "קווים",
+    "name_en": "Kavim",
+    "sector": "energy",
+    "careers_url": "https://www.kavim-t.co.il/career/positions",
+    "source_type": "link"
+  },
+  {
+    "id": "mekorot",
+    "name_he": "מקורות",
+    "name_en": "Mekorot",
+    "sector": "government",
+    "careers_url": "https://careers.mekorot.co.il/",
+    "source_type": "link"
+  },
+  {
+    "id": "ayalon-highways",
+    "name_he": "נתיבי איילון",
+    "name_en": "Ayalon Highways",
+    "sector": "government",
+    "careers_url": "https://www.ayalonhw.co.il/career/jobs-page",
+    "source_type": "link"
+  },
+  {
+    "id": "netivei-israel",
+    "name_he": "נתיבי ישראל",
+    "name_en": "Netivei Israel",
+    "sector": "government",
+    "careers_url": "https://www.iroads.co.il/%D7%A2%D7%9C-%D7%94%D7%97%D7%91%D7%A8%D7%94/jobs-page/",
+    "source_type": "link"
+  },
+  {
+    "id": "mifal-hapais",
+    "name_he": "מפעל הפיס",
+    "name_en": "Mifal HaPais",
+    "sector": "government",
+    "careers_url": "https://www.pais.co.il/info/careers.aspx",
+    "source_type": "link"
+  },
+  {
+    "id": "kkl",
+    "name_he": "קק״ל",
+    "name_en": "KKL-JNF",
+    "sector": "government",
+    "careers_url": "https://www.kkl.org.il/about-us/tenders/job-vacancies/",
+    "source_type": "link"
+  },
+  {
+    "id": "hot",
+    "name_he": "הוט",
+    "name_en": "HOT",
+    "sector": "telecom",
+    "careers_url": "https://www.hot.net.il/heb/CareerMain/",
+    "source_type": "link"
+  },
+  {
+    "id": "reshet",
+    "name_he": "רשת 13",
+    "name_en": "Reshet 13",
+    "sector": "telecom",
+    "careers_url": "https://www.reshet.tv/item/general/jobs-13529/",
+    "source_type": "link"
+  },
+  {
+    "id": "maccabi",
+    "name_he": "מכבי שירותי בריאות",
+    "name_en": "Maccabi Healthcare",
+    "sector": "pharma",
+    "careers_url": "https://www.maccabi4u.co.il/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "ichilov",
+    "name_he": "איכילוב",
+    "name_en": "Ichilov (Sourasky)",
+    "sector": "pharma",
+    "careers_url": "https://www.tasmc.org.il/career/",
+    "source_type": "link"
+  },
+  {
+    "id": "rambam",
+    "name_he": "רמב״ם",
+    "name_en": "Rambam Medical Center",
+    "sector": "pharma",
+    "careers_url": "https://www.rambam.org.il/about-rambam/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "assuta",
+    "name_he": "אסותא",
+    "name_en": "Assuta",
+    "sector": "pharma",
+    "careers_url": "https://www.assuta.co.il/jobs/",
+    "source_type": "link"
+  },
+  {
+    "id": "shaare-zedek",
+    "name_he": "שערי צדק",
+    "name_en": "Shaare Zedek",
+    "sector": "pharma",
+    "careers_url": "https://szmc.hunterhrms.com/",
+    "source_type": "link"
+  },
+  {
+    "id": "hillel-yaffe",
+    "name_he": "הלל יפה",
+    "name_en": "Hillel Yaffe",
+    "sector": "pharma",
+    "careers_url": "https://www.hymc.org.il/?CategoryID=1219",
+    "source_type": "link"
+  },
+  {
+    "id": "barzilai",
+    "name_he": "ברזילי",
+    "name_en": "Barzilai Medical Center",
+    "sector": "pharma",
+    "careers_url": "https://www.barzilaimc.org.il/?CategoryID=110",
+    "source_type": "link"
+  },
+  {
+    "id": "laniado",
+    "name_he": "לניאדו",
+    "name_en": "Laniado Hospital",
+    "sector": "pharma",
+    "careers_url": "https://www.laniado.org.il/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d-%d7%9c%d7%91%d7%99%d7%aa-%d7%97%d7%95%d7%9c%d7%99%d7%9d-%d7%9c%d7%a0%d7%99%d7%90%d7%93%d7%95",
+    "source_type": "link"
+  },
+  {
+    "id": "dexcel",
+    "name_he": "דקסל",
+    "name_en": "Dexcel Pharma",
+    "sector": "pharma",
+    "careers_url": "https://www.dexcel.com/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "padagis",
+    "name_he": "פדג׳יס",
+    "name_en": "Padagis",
+    "sector": "pharma",
+    "careers_url": "https://www.padagis.com/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "perrigo",
+    "name_he": "פריגו",
+    "name_en": "Perrigo",
+    "sector": "pharma",
+    "careers_url": "https://careers.perrigo.com/",
+    "source_type": "link"
+  },
+  {
+    "id": "diplomat",
+    "name_he": "דיפלומט",
+    "name_en": "Diplomat",
+    "sector": "food",
+    "careers_url": "https://www.diplomat-global.com/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "tempo",
+    "name_he": "טמפו",
+    "name_en": "Tempo",
+    "sector": "food",
+    "careers_url": "https://www.tempo.co.il/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "sugat",
+    "name_he": "סוגת",
+    "name_en": "Sugat",
+    "sector": "food",
+    "careers_url": "https://www.sugat.co.il/jobs/",
+    "source_type": "link"
+  },
+  {
+    "id": "soglowek",
+    "name_he": "זוגלובק",
+    "name_en": "Soglowek",
+    "sector": "food",
+    "careers_url": "https://soglowek.co.il/%D7%9E%D7%A9%D7%A8%D7%95%D7%AA/",
+    "source_type": "link"
+  },
+  {
+    "id": "berman",
+    "name_he": "מאפיית ברמן",
+    "name_en": "Berman Bakery",
+    "sector": "food",
+    "careers_url": "https://berman.co.il/%d7%93%d7%a8%d7%95%d7%a9%d7%99%d7%9d/",
+    "source_type": "link"
+  },
+  {
+    "id": "nesher",
+    "name_he": "נשר",
+    "name_en": "Nesher Cement",
+    "sector": "energy",
+    "careers_url": "https://www.nesher.co.il/jobs",
+    "source_type": "link"
+  },
+  {
+    "id": "hanson",
+    "name_he": "הנסון",
+    "name_en": "Hanson Israel",
+    "sector": "energy",
+    "careers_url": "https://www.hanson.co.il/Careers.aspx",
+    "source_type": "link"
+  },
+  {
+    "id": "camtek",
+    "name_he": "קמטק",
+    "name_en": "Camtek",
+    "sector": "chips",
+    "careers_url": "https://www.camtek.com/careers/working-at-camtek/",
+    "source_type": "link"
+  },
+  {
+    "id": "bank-yahav",
+    "name_he": "בנק יהב",
+    "name_en": "Bank Yahav",
+    "sector": "finance",
+    "careers_url": "https://bank-yahav.co.il/about/jobs/",
+    "source_type": "link"
+  },
+  {
+    "id": "mercantile",
+    "name_he": "מרכנתיל",
+    "name_en": "Mercantile Bank",
+    "sector": "finance",
+    "careers_url": "https://mercantile.co.il/private/about-mercantile/career/",
+    "source_type": "link"
+  },
+  {
+    "id": "ibi",
+    "name_he": "איביאי",
+    "name_en": "IBI",
+    "sector": "finance",
+    "careers_url": "https://www.ibi.co.il/career/",
+    "source_type": "link"
+  },
+  {
+    "id": "aig",
+    "name_he": "איי.איי.ג׳י",
+    "name_en": "AIG Israel",
+    "sector": "finance",
+    "careers_url": "https://www.aig.co.il/jobs/",
+    "source_type": "link"
+  },
+  {
+    "id": "bank-of-israel",
+    "name_he": "בנק ישראל",
+    "name_en": "Bank of Israel",
+    "sector": "government",
+    "careers_url": "https://careers.boi.org.il/",
+    "source_type": "link"
+  },
+  {
+    "id": "btl",
+    "name_he": "ביטוח לאומי",
+    "name_en": "National Insurance Institute",
+    "sector": "government",
+    "careers_url": "https://jobs.btl.gov.il/",
+    "source_type": "link"
+  },
+  {
+    "id": "state-comptroller",
+    "name_he": "מבקר המדינה",
+    "name_en": "State Comptroller",
+    "sector": "government",
+    "careers_url": "https://www.mevaker.gov.il/career",
+    "source_type": "link"
+  },
+  {
+    "id": "bdo",
+    "name_he": "בי.די.או",
+    "name_en": "BDO Israel",
+    "sector": "finance",
+    "careers_url": "https://www.bdo.co.il/he-il/%D7%A7%D7%A8%D7%99%D7%99%D7%A8%D7%94",
+    "source_type": "link"
+  },
+  {
+    "id": "aman",
+    "name_he": "אמן",
+    "name_en": "Aman Group",
+    "sector": "tech",
+    "careers_url": "https://www.aman.co.il/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "bynet",
+    "name_he": "בינת",
+    "name_en": "Bynet",
+    "sector": "tech",
+    "careers_url": "https://www.bynet.co.il/career/",
+    "source_type": "link"
+  },
+  {
+    "id": "imperva",
+    "name_he": "אימפרבה",
+    "name_en": "Imperva",
+    "sector": "cyber",
+    "careers_url": "https://www.imperva.com/company/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "radware",
+    "name_he": "רדוור",
+    "name_en": "Radware",
+    "sector": "cyber",
+    "careers_url": "https://www.radware.com/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "varonis",
+    "name_he": "ורוניס",
+    "name_en": "Varonis",
+    "sector": "cyber",
+    "careers_url": "https://www.varonis.com/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "paloalto",
+    "name_he": "פאלו אלטו",
+    "name_en": "Palo Alto Networks",
+    "sector": "cyber",
+    "careers_url": "https://jobs.paloaltonetworks.com/en/",
+    "source_type": "link"
+  },
+  {
+    "id": "priority",
+    "name_he": "פריוריטי",
+    "name_en": "Priority Software",
+    "sector": "tech",
+    "careers_url": "https://www.priority-software.com/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "sapiens",
+    "name_he": "סאפיינס",
+    "name_en": "Sapiens",
+    "sector": "tech",
+    "careers_url": "https://careers.sapiens.com/",
+    "source_type": "link"
+  },
+  {
+    "id": "cellebrite",
+    "name_he": "סלברייט",
+    "name_en": "Cellebrite",
+    "sector": "cyber",
+    "careers_url": "https://cellebrite.com/en/about/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "tipalti",
+    "name_he": "טיפלתי",
+    "name_en": "Tipalti",
+    "sector": "tech",
+    "careers_url": "https://www.tipalti.com/company/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "rapyd",
+    "name_he": "ראפיד",
+    "name_en": "Rapyd",
+    "sector": "finance",
+    "careers_url": "https://www.rapyd.net/company/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "bigpanda",
+    "name_he": "ביגפנדה",
+    "name_en": "BigPanda",
+    "sector": "tech",
+    "careers_url": "https://www.bigpanda.io/company/panda-way/jobs/",
+    "source_type": "link"
+  },
+  {
+    "id": "hailo",
+    "name_he": "היילו",
+    "name_en": "Hailo",
+    "sector": "chips",
+    "careers_url": "https://hailo.ai/company-overview/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "valens",
+    "name_he": "ואלנס",
+    "name_en": "Valens",
+    "sector": "chips",
+    "careers_url": "https://www.valens.com/positions",
+    "source_type": "link"
+  },
+  {
+    "id": "ribbon",
+    "name_he": "ריבון",
+    "name_en": "Ribbon Communications",
+    "sector": "telecom",
+    "careers_url": "https://www.ribboncommunications.com/company/careers",
+    "source_type": "link"
+  },
+  {
+    "id": "dell",
+    "name_he": "דל",
+    "name_en": "Dell Israel",
+    "sector": "tech",
+    "careers_url": "https://jobs.dell.com/en",
+    "source_type": "link"
+  },
+  {
+    "id": "ashot",
+    "name_he": "אשות אשקלון",
+    "name_en": "Ashot Ashkelon",
+    "sector": "defense",
+    "careers_url": "https://ashot.co.il/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "rt",
+    "name_he": "אר.טי",
+    "name_en": "RT",
+    "sector": "defense",
+    "careers_url": "https://www.rt.co.il/career/",
+    "source_type": "link"
+  },
+  {
+    "id": "camero",
+    "name_he": "קמרו",
+    "name_en": "Camero-Tech",
+    "sector": "defense",
+    "careers_url": "https://camero-tech.com/company-overview/careers/",
+    "source_type": "link"
+  },
+  {
+    "id": "bar-ilan",
+    "name_he": "אוניברסיטת בר־אילן",
+    "name_en": "Bar-Ilan University",
+    "sector": "government",
+    "careers_url": "https://careers.topmatch.co.il/biu/index.html",
+    "source_type": "link"
+  },
+  {
+    "id": "tel-aviv-municipality",
+    "name_he": "עיריית תל אביב-יפו",
+    "name_en": "Tel Aviv Municipality",
+    "sector": "government",
+    "careers_url": "https://www.tel-aviv.gov.il/AuctionAndCareers/Pages/AuctionAndCareers.aspx",
+    "source_type": "link"
+  },
+  {
+    "id": "rehovot-municipality",
+    "name_he": "עיריית רחובות",
+    "name_en": "Rehovot Municipality",
+    "sector": "government",
+    "careers_url": "https://www.rehovot.muni.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D-%D7%95%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D/",
+    "source_type": "link"
+  },
+  {
+    "id": "nahariya-municipality",
+    "name_he": "עיריית נהריה",
+    "name_en": "Nahariya Municipality",
+    "sector": "government",
+    "careers_url": "https://www.nahariya.muni.il/wanted/",
+    "source_type": "link"
+  },
+  {
+    "id": "lod-municipality",
+    "name_he": "עיריית לוד",
+    "name_en": "Lod Municipality",
+    "sector": "government",
+    "careers_url": "https://www.lod.muni.il/he/351/",
+    "source_type": "link"
+  },
+  {
+    "id": "eilat-municipality",
+    "name_he": "עיריית אילת",
+    "name_en": "Eilat Municipality",
+    "sector": "government",
+    "careers_url": "https://www.eilat.muni.il/%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D-%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D-%D7%95%D7%99%D7%95%D7%A2%D7%A6%D7%99%D7%9D/",
+    "source_type": "link"
+  },
+  {
+    "id": "hod-hasharon-municipality",
+    "name_he": "עיריית הוד השרון",
+    "name_en": "Hod HaSharon Municipality",
+    "sector": "government",
+    "careers_url": "https://www.hod-hasharon.muni.il/19-12-2018-%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D-%D7%95%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D/",
+    "source_type": "link"
+  },
+  {
+    "id": "afula-municipality",
+    "name_he": "עיריית עפולה",
+    "name_en": "Afula Municipality",
+    "sector": "government",
+    "careers_url": "https://www.afula.muni.il/bids",
+    "source_type": "link"
+  },
+  {
+    "id": "herzliya-municipality",
+    "name_he": "עיריית הרצליה",
+    "name_en": "Herzliya Municipality",
+    "sector": "government",
+    "careers_url": "https://www.herzliya.muni.il/דרושים-סטודנטים-יות/",
+    "source_type": "link"
+  },
+  {
+    "id": "defense-ministry",
+    "name_he": "משרד הביטחון – משרות סטודנטים",
+    "name_en": "Ministry of Defense – student jobs",
+    "sector": "government",
+    "careers_url": "https://mod.gov.il/קריירה/משרות-סטודנטים",
+    "source_type": "link"
   }
 ]
