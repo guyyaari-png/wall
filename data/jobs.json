@@ -1,6 +1,202 @@
 {
-  "updated_at": "2026-12-23T12:58:21.425Z",
+  "updated_at": "2026-12-23T20:40:54.859Z",
   "jobs": [
+    {
+      "id": "upwind:D8.674",
+      "company_id": "upwind",
+      "title": "AI & Threats Engineering",
+      "location": "Ramat Gan",
+      "region": "center",
+      "level": "junior",
+      "role": "data",
+      "url": "https://www.upwind.io/careers/ai-threats-engineering-d8-674",
+      "posted_at": "2026-12-23T19:59:16.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": 1,
+      "tags": []
+    },
+    {
+      "id": "insightec:72.775",
+      "company_id": "insightec",
+      "title": "Software QA Engineer",
+      "location": "Kiryat Ono",
+      "region": "center",
+      "level": "junior",
+      "role": "qa",
+      "url": "https://insightec.com/careers/co/israel-haifa/72.775/software-qa-engineer/all/",
+      "posted_at": "2026-12-23T19:27:21.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": 0,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "storenext:1F.A6C",
+      "company_id": "storenext",
+      "title": "תמיכה טכנית",
+      "location": "Petah Tikva",
+      "region": "center",
+      "level": "junior",
+      "role": "it",
+      "url": "https://www.storenext.co.il/comeet-inner/co/%d7%a4%d7%aa%d7%97-%d7%aa%d7%a7%d7%95%d7%95%d7%94/1F.A6C/%d7%aa%d7%9e%d7%99%d7%9b%d7%94-%d7%98%d7%9b%d7%a0%d7%99%d7%aa/all/",
+      "posted_at": "2026-12-23T19:24:19.000Z",
+      "first_seen_at": "2026-11-25T12:53:28.350Z",
+      "min_years": null,
+      "tags": [
+        "no_experience",
+        "remote"
+      ]
+    },
+    {
+      "id": "insightec:17.67D",
+      "company_id": "insightec",
+      "title": "SW QA student",
+      "location": "Tirat Carmel",
+      "region": "north",
+      "level": "student",
+      "role": "qa",
+      "url": "https://insightec.com/de/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
+      "posted_at": "2026-12-23T19:16:58.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "deloitte:2A.674",
+      "company_id": "deloitte",
+      "title": "Internal Audit Junior",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "junior",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/position/2a-674-en/",
+      "posted_at": "2026-12-23T18:48:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "deloitte:06.D6B",
+      "company_id": "deloitte",
+      "title": "Audit Associate - High Tech Sector",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "junior",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/position/06-d6b-en/",
+      "posted_at": "2026-12-23T18:21:12.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": 2,
+      "tags": [
+        "hybrid",
+        "remote"
+      ]
+    },
+    {
+      "id": "globale:9E.576",
+      "company_id": "globale",
+      "title": "Fraud Analyst - Student position",
+      "location": "Petah-Tikva",
+      "region": "center",
+      "level": "student",
+      "role": "data",
+      "url": "https://www.global-e.com/jobs/9e-576",
+      "posted_at": "2026-12-23T18:06:28.000Z",
+      "first_seen_at": "2026-12-23T20:40:54.859Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "moovit:48.47E",
+      "company_id": "moovit",
+      "title": "Front Desk Receptionist (Temporary Part-Time Position)",
+      "location": "Ness Ziona",
+      "region": "center",
+      "level": "junior",
+      "role": "admin",
+      "url": "https://moovit.com/careers/co/ga/48.47E/front-desk-receptionist-temporary-part-time-position/",
+      "posted_at": "2026-12-23T17:26:16.000Z",
+      "first_seen_at": "2026-12-01T09:25:02.765Z",
+      "min_years": null,
+      "tags": [
+        "part_time"
+      ]
+    },
+    {
+      "id": "xsight:AE.471",
+      "company_id": "xsight",
+      "title": "Junior Switch System Validation Engineer",
+      "location": "Tirat Carmel",
+      "region": "north",
+      "level": "junior",
+      "role": "engineering",
+      "url": "https://xsightlabs.com/careers/jobs/AE.471/junior-switch-system-validation-engineer",
+      "posted_at": "2026-12-23T17:20:12.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "deloitte:72.C5F",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Student Position",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "student",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/72-c5f-he/",
+      "posted_at": "2026-12-23T17:18:52.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "deloitte:72.751",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Haifa Office",
+      "location": "Haifa",
+      "region": "north",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/72-751-he/",
+      "posted_at": "2026-12-23T15:49:45.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "drsrada:CA.37A",
+      "company_id": "drsrada",
+      "title": "Junior Data Analyst",
+      "location": "Netanya",
+      "region": "center",
+      "level": "junior",
+      "role": "data",
+      "url": "https://www.drsrada.com/apply?position=CA.37A",
+      "posted_at": "2026-12-23T15:37:04.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "globale:BC.84D",
+      "company_id": "globale",
+      "title": "NOC Engineer- Student Position",
+      "location": "Petah-Tikva",
+      "region": "center",
+      "level": "student",
+      "role": "engineering",
+      "url": "https://www.global-e.com/jobs/bc-84d",
+      "posted_at": "2026-12-23T15:32:50.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": []
+    },
     {
       "id": "sano:סטודנט-ית-מעבדה-עמק-חפר-חברת-קוסמופארם",
       "company_id": "sano",
@@ -247,71 +443,6 @@
       ]
     },
     {
-      "id": "moovit:48.47E",
-      "company_id": "moovit",
-      "title": "Front Desk Receptionist (Temporary Part-Time Position)",
-      "location": "Ness Ziona",
-      "region": "center",
-      "level": "junior",
-      "role": "admin",
-      "url": "https://moovit.com/careers/co/ness-ziona-israel/48.47E/front-desk-receptionist-temporary-part-time-position/",
-      "posted_at": "2026-12-23T12:50:26.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": null,
-      "tags": [
-        "part_time"
-      ]
-    },
-    {
-      "id": "deloitte:06.D6B",
-      "company_id": "deloitte",
-      "title": "Audit Associate - High Tech Sector",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "junior",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/06-d6b-en/",
-      "posted_at": "2026-12-23T12:40:26.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": 2,
-      "tags": [
-        "hybrid",
-        "remote"
-      ]
-    },
-    {
-      "id": "insightec:72.775",
-      "company_id": "insightec",
-      "title": "Software QA Engineer",
-      "location": "Kiryat Ono",
-      "region": "center",
-      "level": "junior",
-      "role": "qa",
-      "url": "https://insightec.com/careers/co/israel-kiryat-ono/72.775/software-qa-engineer/all/",
-      "posted_at": "2026-12-23T12:18:37.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": 0,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "deloitte:72.751",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Haifa Office",
-      "location": "Haifa",
-      "region": "north",
-      "level": "intern",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/72-751-en/",
-      "posted_at": "2026-12-23T11:58:59.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
       "id": "deloitte:21.F52",
       "company_id": "deloitte",
       "title": "Audit Intern - Financial Sector",
@@ -326,65 +457,6 @@
       "tags": [
         "remote"
       ]
-    },
-    {
-      "id": "insightec:17.67D",
-      "company_id": "insightec",
-      "title": "SW QA student",
-      "location": "Tirat Carmel",
-      "region": "north",
-      "level": "student",
-      "role": "qa",
-      "url": "https://insightec.com/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
-      "posted_at": "2026-12-23T11:44:03.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "deloitte:2A.674",
-      "company_id": "deloitte",
-      "title": "Internal Audit Junior",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "junior",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/2a-674-en/",
-      "posted_at": "2026-12-23T11:39:25.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "storenext:1F.A6C",
-      "company_id": "storenext",
-      "title": "תמיכה טכנית",
-      "location": "Petah Tikva",
-      "region": "center",
-      "level": "junior",
-      "role": "it",
-      "url": "https://www.storenext.co.il/comeet-inner/co/%d7%a4%d7%aa%d7%97-%d7%aa%d7%a7%d7%95%d7%95%d7%94/1F.A6C/%d7%aa%d7%9e%d7%99%d7%9b%d7%94-%d7%98%d7%9b%d7%a0%d7%99%d7%aa/all/",
-      "posted_at": "2026-12-23T11:24:42.000Z",
-      "first_seen_at": "2026-11-25T12:53:28.350Z",
-      "min_years": null,
-      "tags": [
-        "no_experience",
-        "remote"
-      ]
-    },
-    {
-      "id": "deloitte:72.C5F",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Student Position",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "student",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/72-c5f-en/",
-      "posted_at": "2026-12-23T11:20:40.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": []
     },
     {
       "id": "eitanmedical:C8.67D",
@@ -416,20 +488,6 @@
         "hybrid",
         "remote"
       ]
-    },
-    {
-      "id": "globale:BC.84D",
-      "company_id": "globale",
-      "title": "NOC Engineer- Student Position",
-      "location": "Petah-Tikva",
-      "region": "center",
-      "level": "student",
-      "role": "engineering",
-      "url": "https://www.global-e.com/careers/bc-84d/",
-      "posted_at": "2026-12-23T10:23:54.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": []
     },
     {
       "id": "deloitte:DC.65A",
@@ -464,20 +522,6 @@
       ]
     },
     {
-      "id": "upwind:D8.674",
-      "company_id": "upwind",
-      "title": "AI & Threats Engineering",
-      "location": "Ramat Gan",
-      "region": "center",
-      "level": "junior",
-      "role": "data",
-      "url": "https://www.upwind.io/careers/ai-threats-engineering-d8-674",
-      "posted_at": "2026-12-23T08:18:12.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": 1,
-      "tags": []
-    },
-    {
       "id": "upwind:63.053",
       "company_id": "upwind",
       "title": "Cloud Monitoring Engineer (Student Position)",
@@ -510,34 +554,6 @@
         "hybrid",
         "remote"
       ]
-    },
-    {
-      "id": "xsight:AE.471",
-      "company_id": "xsight",
-      "title": "Junior Switch System Validation Engineer",
-      "location": "Tirat Carmel",
-      "region": "north",
-      "level": "junior",
-      "role": "engineering",
-      "url": "https://xsightlabs.com/careers/jobs/AE.471/junior-switch-system-validation-engineer",
-      "posted_at": "2026-12-23T06:09:17.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "drsrada:CA.37A",
-      "company_id": "drsrada",
-      "title": "Junior Data Analyst",
-      "location": "Netanya",
-      "region": "center",
-      "level": "junior",
-      "role": "data",
-      "url": "https://www.drsrada.com/apply?position=CA.37A",
-      "posted_at": "2026-12-23T05:43:10.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": []
     },
     {
       "id": "mobileye:6892d38a-5370-4aa4-ac42-572e9afaeb25",
@@ -584,6 +600,20 @@
       ]
     },
     {
+      "id": "elbit:21339",
+      "company_id": "elbit",
+      "title": "Student Software Engineer - C2 Systems",
+      "location": "צפון",
+      "region": "north",
+      "level": "student",
+      "role": "software",
+      "url": "https://elbitsystemscareer.com/job/?jid=21339",
+      "posted_at": "2026-12-20T09:46:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
       "id": "drsrada:12.371",
       "company_id": "drsrada",
       "title": "Planner",
@@ -598,20 +628,6 @@
       "tags": []
     },
     {
-      "id": "elbit:21339",
-      "company_id": "elbit",
-      "title": "Student Software Engineer - C2 Systems",
-      "location": "צפון",
-      "region": "north",
-      "level": "student",
-      "role": "software",
-      "url": "https://elbitsystemscareer.com/job/?jid=21339",
-      "posted_at": "2026-12-20T07:46:00.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
       "id": "elbit:21344",
       "company_id": "elbit",
       "title": "Software Student",
@@ -620,7 +636,7 @@
       "level": "student",
       "role": "software",
       "url": "https://elbitsystemscareer.com/job/?jid=21344",
-      "posted_at": "2026-12-20T00:16:00.000Z",
+      "posted_at": "2026-12-20T02:16:00.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
@@ -692,7 +708,21 @@
       "level": "student",
       "role": "other",
       "url": "https://elbitsystemscareer.com/job/?jid=21343",
-      "posted_at": "2026-12-17T10:50:00.000Z",
+      "posted_at": "2026-12-17T12:50:00.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "elbit:21331",
+      "company_id": "elbit",
+      "title": "Mechanical Engineering Student",
+      "location": "מרכז",
+      "region": "center",
+      "level": "student",
+      "role": "engineering",
+      "url": "https://elbitsystemscareer.com/job/?jid=21331",
+      "posted_at": "2026-12-17T09:46:00.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
@@ -707,20 +737,6 @@
       "role": "engineering",
       "url": "https://jobs.lever.co/walkme/482c88cc-3a12-49c8-b6a0-00ced7368dbf",
       "posted_at": "2026-12-17T08:56:44.749Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "elbit:21331",
-      "company_id": "elbit",
-      "title": "Mechanical Engineering Student",
-      "location": "מרכז",
-      "region": "center",
-      "level": "student",
-      "role": "engineering",
-      "url": "https://elbitsystemscareer.com/job/?jid=21331",
-      "posted_at": "2026-12-17T07:46:00.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
@@ -748,7 +764,7 @@
       "level": "student",
       "role": "other",
       "url": "https://elbitsystemscareer.com/job/?jid=21333",
-      "posted_at": "2026-12-17T00:46:00.000Z",
+      "posted_at": "2026-12-17T02:46:00.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
@@ -762,7 +778,7 @@
       "level": "student",
       "role": "other",
       "url": "https://elbitsystemscareer.com/job/?jid=21334",
-      "posted_at": "2026-12-16T23:16:00.000Z",
+      "posted_at": "2026-12-17T01:16:00.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
@@ -793,7 +809,7 @@
       "level": "student",
       "role": "operations",
       "url": "https://jobdetails.nestle.com/job/Industrial-Zone-Hevel-Modiin-%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%AA-%D7%9C%D7%9E%D7%A2%D7%91%D7%93%D7%94-%D7%94%D7%9B%D7%99%D7%9E%D7%99%D7%AA-%D7%A9%D7%9C-%D7%A7%D7%91%D7%95%D7%A6%D7%AA-%D7%90%D7%A1%D7%9D-%D7%A0%D7%A1%D7%98%D7%9C%D7%94-7314200/1448882733/",
-      "posted_at": "2026-12-15T22:00:00.000Z",
+      "posted_at": "2026-12-16T00:00:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -807,7 +823,7 @@
       "level": "intern",
       "role": "data",
       "url": "https://www.amazon.jobs/en/jobs/10629362/data-center-engineering-operations-technician-2027-internship-dceo",
-      "posted_at": "2026-12-14T22:00:00.000Z",
+      "posted_at": "2026-12-15T00:00:00.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
@@ -849,7 +865,7 @@
       "level": "junior",
       "role": "operations",
       "url": "https://elbitsystemscareer.com/job/?jid=21316",
-      "posted_at": "2026-12-13T07:46:00.000Z",
+      "posted_at": "2026-12-13T09:46:00.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
@@ -879,7 +895,7 @@
       "level": "student",
       "role": "marketing",
       "url": "https://jobdetails.nestle.com/job/Industrial-Zone-Hevel-Modiin-%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%AA-%D7%9C%D7%A9%D7%99%D7%95%D7%95%D7%A7-%D7%A2%D7%91%D7%95%D7%A8-%D7%94%D7%97%D7%98%D7%99%D7%91%D7%94-%D7%94%D7%A7%D7%95%D7%9C%D7%A0%D7%A8%D7%99%D7%AA-%D7%A9%D7%9C-%D7%90%D7%A1%D7%9D-%D7%A0%D7%A1%D7%98%D7%9C%D7%94-7314200/1465707233/",
-      "posted_at": "2026-12-12T22:00:00.000Z",
+      "posted_at": "2026-12-13T00:00:00.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
@@ -940,7 +956,7 @@
       "level": "junior",
       "role": "operations",
       "url": "https://elbitsystemscareer.com/job/?jid=21306",
-      "posted_at": "2026-12-07T23:16:00.000Z",
+      "posted_at": "2026-12-08T01:16:00.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": [
@@ -956,7 +972,7 @@
       "level": "student",
       "role": "other",
       "url": "https://elbitsystemscareer.com/job/?jid=21295",
-      "posted_at": "2026-12-07T06:46:00.000Z",
+      "posted_at": "2026-12-07T08:46:00.000Z",
       "first_seen_at": "2026-12-08T11:29:28.721Z",
       "min_years": null,
       "tags": []
@@ -992,6 +1008,20 @@
       "tags": []
     },
     {
+      "id": "amazon:10619929",
+      "company_id": "amazon",
+      "title": "Data Engineer Intern",
+      "location": "Tel Aviv-Yafo, Tel Aviv",
+      "region": "center",
+      "level": "intern",
+      "role": "data",
+      "url": "https://www.amazon.jobs/en/jobs/10619929/data-engineer-intern",
+      "posted_at": "2026-12-03T00:00:00.000Z",
+      "first_seen_at": "2026-12-08T11:29:28.721Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
       "id": "ness:43722",
       "company_id": "ness",
       "title": "מפתח/ת אוטומציה UiPath",
@@ -1003,20 +1033,6 @@
       "posted_at": "2026-12-03T00:00:00.000Z",
       "first_seen_at": "2026-11-25T12:53:28.350Z",
       "min_years": 2,
-      "tags": []
-    },
-    {
-      "id": "amazon:10619929",
-      "company_id": "amazon",
-      "title": "Data Engineer Intern",
-      "location": "Tel Aviv-Yafo, Tel Aviv",
-      "region": "center",
-      "level": "intern",
-      "role": "data",
-      "url": "https://www.amazon.jobs/en/jobs/10619929/data-engineer-intern",
-      "posted_at": "2026-12-02T22:00:00.000Z",
-      "first_seen_at": "2026-12-08T11:29:28.721Z",
-      "min_years": null,
       "tags": []
     },
     {
@@ -1086,7 +1102,7 @@
       "level": "student",
       "role": "other",
       "url": "https://elbitsystemscareer.com/job/?jid=21275",
-      "posted_at": "2026-12-01T02:16:00.000Z",
+      "posted_at": "2026-12-01T04:16:00.000Z",
       "first_seen_at": "2026-12-08T11:29:28.721Z",
       "min_years": null,
       "tags": []
@@ -1100,7 +1116,7 @@
       "level": "student",
       "role": "hardware",
       "url": "https://www.amazon.jobs/en/jobs/10616374/soc-power-analysis-student-graviton-server",
-      "posted_at": "2026-11-30T22:00:00.000Z",
+      "posted_at": "2026-12-01T00:00:00.000Z",
       "first_seen_at": "2026-12-01T11:29:36.323Z",
       "min_years": null,
       "tags": []
@@ -1468,7 +1484,7 @@
       "level": "student",
       "role": "hardware",
       "url": "https://www.amazon.jobs/en/jobs/10611002/verification-student-nitro-team",
-      "posted_at": "2026-11-24T22:00:00.000Z",
+      "posted_at": "2026-11-25T00:00:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": [
@@ -1484,7 +1500,7 @@
       "level": "student",
       "role": "operations",
       "url": "https://elbitsystemscareer.com/job/?jid=21258",
-      "posted_at": "2026-11-24T09:16:00.000Z",
+      "posted_at": "2026-11-24T11:16:00.000Z",
       "first_seen_at": "2026-11-25T13:20:29.872Z",
       "min_years": null,
       "tags": [
@@ -1548,7 +1564,7 @@
       "level": "student",
       "role": "hr",
       "url": "https://elbitsystemscareer.com/job/?jid=21267",
-      "posted_at": "2026-11-22T23:16:00.000Z",
+      "posted_at": "2026-11-23T01:16:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": [
@@ -1564,7 +1580,7 @@
       "level": "student",
       "role": "operations",
       "url": "https://elbitsystemscareer.com/job/?jid=21235",
-      "posted_at": "2026-11-22T09:46:00.000Z",
+      "posted_at": "2026-11-22T11:46:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": [
@@ -1581,7 +1597,7 @@
       "level": "student",
       "role": "other",
       "url": "https://elbitsystemscareer.com/job/?jid=21265",
-      "posted_at": "2026-11-22T01:46:00.000Z",
+      "posted_at": "2026-11-22T03:46:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": []
@@ -1595,7 +1611,7 @@
       "level": "student",
       "role": "engineering",
       "url": "https://elbitsystemscareer.com/job/?jid=21264",
-      "posted_at": "2026-11-19T07:55:00.000Z",
+      "posted_at": "2026-11-19T09:55:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": []
@@ -1609,7 +1625,7 @@
       "level": "student",
       "role": "hardware",
       "url": "https://www.amazon.jobs/en/jobs/10596368/chip-design-student-chip-design-student",
-      "posted_at": "2026-11-15T22:00:00.000Z",
+      "posted_at": "2026-11-16T00:00:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": []
@@ -1623,7 +1639,7 @@
       "level": "student",
       "role": "hardware",
       "url": "https://www.amazon.jobs/en/jobs/10599709/chip-design-student-graviton-server",
-      "posted_at": "2026-11-15T22:00:00.000Z",
+      "posted_at": "2026-11-16T00:00:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": []
@@ -1707,7 +1723,7 @@
       "level": "intern",
       "role": "software",
       "url": "https://elbitsystemscareer.com/job/?jid=21202",
-      "posted_at": "2026-11-09T03:16:00.000Z",
+      "posted_at": "2026-11-09T05:16:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -1735,7 +1751,7 @@
       "level": "junior",
       "role": "engineering",
       "url": "https://www.amazon.jobs/en/jobs/10597413/junior-si-pi-and-packaging-engineer",
-      "posted_at": "2026-11-04T22:00:00.000Z",
+      "posted_at": "2026-11-05T00:00:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": 1,
       "tags": []
@@ -1749,7 +1765,7 @@
       "level": "student",
       "role": "operations",
       "url": "https://elbitsystemscareer.com/job/?jid=21187",
-      "posted_at": "2026-11-03T07:16:00.000Z",
+      "posted_at": "2026-11-03T09:16:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -1763,7 +1779,7 @@
       "level": "student",
       "role": "hardware",
       "url": "https://www.amazon.jobs/en/jobs/10594018/chip-validation-software-student",
-      "posted_at": "2026-10-31T22:00:00.000Z",
+      "posted_at": "2026-11-01T00:00:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": []
@@ -1777,7 +1793,7 @@
       "level": "intern",
       "role": "software",
       "url": "https://www.amazon.jobs/en/jobs/10592104/2027-software-dev-engineer-intern-tel-aviv-israel",
-      "posted_at": "2026-10-28T22:00:00.000Z",
+      "posted_at": "2026-10-29T00:00:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": []
@@ -1791,7 +1807,7 @@
       "level": "intern",
       "role": "software",
       "url": "https://www.amazon.jobs/en/jobs/10592105/2027-software-dev-engineer-intern-haifa-israel",
-      "posted_at": "2026-10-28T22:00:00.000Z",
+      "posted_at": "2026-10-29T00:00:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": []
@@ -1819,7 +1835,7 @@
       "level": "student",
       "role": "engineering",
       "url": "https://elbitsystemscareer.com/job/?jid=21156",
-      "posted_at": "2026-10-26T02:16:00.000Z",
+      "posted_at": "2026-10-26T04:16:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -1833,7 +1849,7 @@
       "level": "student",
       "role": "marketing",
       "url": "https://elbitsystemscareer.com/job/?jid=21134",
-      "posted_at": "2026-10-21T04:16:00.000Z",
+      "posted_at": "2026-10-21T07:16:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": [
@@ -1849,7 +1865,7 @@
       "level": "intern",
       "role": "data",
       "url": "https://www.amazon.jobs/en/jobs/10584990/2027-applied-scientist-internship-masters-amazon-university-talent-acquisition",
-      "posted_at": "2026-10-20T21:00:00.000Z",
+      "posted_at": "2026-10-21T00:00:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": []
@@ -1863,7 +1879,7 @@
       "level": "student",
       "role": "data",
       "url": "https://elbitsystemscareer.com/job/?jid=21104",
-      "posted_at": "2026-10-11T05:16:00.000Z",
+      "posted_at": "2026-10-11T08:16:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -1877,7 +1893,7 @@
       "level": "student",
       "role": "engineering",
       "url": "https://elbitsystemscareer.com/job/?jid=21102",
-      "posted_at": "2026-10-07T08:16:00.000Z",
+      "posted_at": "2026-10-07T11:16:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -1891,7 +1907,7 @@
       "level": "student",
       "role": "engineering",
       "url": "https://elbitsystemscareer.com/job/?jid=21092",
-      "posted_at": "2026-10-06T05:16:00.000Z",
+      "posted_at": "2026-10-06T08:16:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -1905,7 +1921,7 @@
       "level": "student",
       "role": "data",
       "url": "https://elbitsystemscareer.com/job/?jid=21093",
-      "posted_at": "2026-10-06T05:16:00.000Z",
+      "posted_at": "2026-10-06T08:16:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -1961,7 +1977,7 @@
       "level": "intern",
       "role": "data",
       "url": "https://www.amazon.jobs/en/jobs/10567690/2027-applied-scientist-internship-phd-amazon-university-talent-acquisition",
-      "posted_at": "2026-10-01T21:00:00.000Z",
+      "posted_at": "2026-10-02T00:00:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": []
@@ -2017,7 +2033,7 @@
       "level": "student",
       "role": "hr",
       "url": "https://elbitsystemscareer.com/job/?jid=21070",
-      "posted_at": "2026-09-22T09:16:00.000Z",
+      "posted_at": "2026-09-22T12:16:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": [
@@ -2061,7 +2077,7 @@
       "level": "student",
       "role": "software",
       "url": "https://elbitsystemscareer.com/job/?jid=20996",
-      "posted_at": "2026-09-02T04:16:00.000Z",
+      "posted_at": "2026-09-02T07:16:00.000Z",
       "first_seen_at": "2026-12-08T11:29:28.721Z",
       "min_years": null,
       "tags": []
@@ -2105,7 +2121,7 @@
       "level": "student",
       "role": "software",
       "url": "https://www.amazon.jobs/en/jobs/10503596/sw-automation-student-annapurna-labs",
-      "posted_at": "2026-08-16T21:00:00.000Z",
+      "posted_at": "2026-08-17T00:00:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": []
@@ -2119,7 +2135,7 @@
       "level": "student",
       "role": "data",
       "url": "https://elbitsystemscareer.com/job/?jid=20928",
-      "posted_at": "2026-08-06T08:46:00.000Z",
+      "posted_at": "2026-08-06T11:46:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -2175,7 +2191,7 @@
       "level": "student",
       "role": "hardware",
       "url": "https://www.amazon.jobs/en/jobs/10478260/chip-design-student-chip-design-student",
-      "posted_at": "2026-07-18T21:00:00.000Z",
+      "posted_at": "2026-07-19T00:00:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": []
@@ -2189,7 +2205,7 @@
       "level": "junior",
       "role": "hardware",
       "url": "https://elbitsystemscareer.com/job/?jid=20750",
-      "posted_at": "2026-06-30T04:16:00.000Z",
+      "posted_at": "2026-06-30T07:16:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -2203,7 +2219,7 @@
       "level": "student",
       "role": "engineering",
       "url": "https://elbitsystemscareer.com/job/?jid=20743",
-      "posted_at": "2026-06-29T03:46:00.000Z",
+      "posted_at": "2026-06-29T06:46:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -2217,7 +2233,7 @@
       "level": "student",
       "role": "engineering",
       "url": "https://elbitsystemscareer.com/job/?jid=20701",
-      "posted_at": "2026-06-18T01:16:00.000Z",
+      "posted_at": "2026-06-18T04:16:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -2231,7 +2247,7 @@
       "level": "student",
       "role": "engineering",
       "url": "https://elbitsystemscareer.com/job/?jid=20700",
-      "posted_at": "2026-06-17T09:46:00.000Z",
+      "posted_at": "2026-06-17T12:46:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -2245,7 +2261,7 @@
       "level": "student",
       "role": "software",
       "url": "https://elbitsystemscareer.com/job/?jid=20527",
-      "posted_at": "2026-05-19T23:16:00.000Z",
+      "posted_at": "2026-05-20T02:16:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": 1,
       "tags": []
@@ -2273,7 +2289,7 @@
       "level": "junior",
       "role": "qa",
       "url": "https://elbitsystemscareer.com/job/?jid=20440",
-      "posted_at": "2026-05-04T22:46:00.000Z",
+      "posted_at": "2026-05-05T01:46:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": 1,
       "tags": []
@@ -2287,7 +2303,7 @@
       "level": "junior",
       "role": "hardware",
       "url": "https://www.amazon.jobs/en/jobs/10403805/electrical-engineering-graduate",
-      "posted_at": "2026-04-26T21:00:00.000Z",
+      "posted_at": "2026-04-27T00:00:00.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": []
@@ -2301,7 +2317,7 @@
       "level": "student",
       "role": "finance",
       "url": "https://elbitsystemscareer.com/job/?jid=20316",
-      "posted_at": "2026-04-14T04:46:00.000Z",
+      "posted_at": "2026-04-14T07:46:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -2315,7 +2331,7 @@
       "level": "junior",
       "role": "engineering",
       "url": "https://elbitsystemscareer.com/job/?jid=20267",
-      "posted_at": "2026-03-29T09:46:00.000Z",
+      "posted_at": "2026-03-29T12:46:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -2329,7 +2345,7 @@
       "level": "student",
       "role": "engineering",
       "url": "https://elbitsystemscareer.com/job/?jid=20099",
-      "posted_at": "2026-02-18T02:46:00.000Z",
+      "posted_at": "2026-02-18T04:46:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -2357,7 +2373,7 @@
       "level": "junior",
       "role": "cyber",
       "url": "https://elbitsystemscareer.com/job/?jid=19517",
-      "posted_at": "2026-01-07T08:16:00.000Z",
+      "posted_at": "2026-01-07T10:16:00.000Z",
       "first_seen_at": "2026-11-25T12:53:28.350Z",
       "min_years": null,
       "tags": []
@@ -2371,7 +2387,7 @@
       "level": "junior",
       "role": "operations",
       "url": "https://elbitsystemscareer.com/job/?jid=19670",
-      "posted_at": "2026-01-03T23:46:00.000Z",
+      "posted_at": "2026-01-04T01:46:00.000Z",
       "first_seen_at": "2026-11-25T12:53:28.350Z",
       "min_years": null,
       "tags": []
@@ -2385,7 +2401,7 @@
       "level": "junior",
       "role": "operations",
       "url": "https://elbitsystemscareer.com/job/?jid=19510",
-      "posted_at": "2025-12-29T09:16:00.000Z",
+      "posted_at": "2025-12-29T11:16:00.000Z",
       "first_seen_at": "2026-11-25T12:53:28.350Z",
       "min_years": null,
       "tags": []
@@ -2399,7 +2415,7 @@
       "level": "student",
       "role": "engineering",
       "url": "https://elbitsystemscareer.com/job/?jid=19721",
-      "posted_at": "2025-12-07T10:46:00.000Z",
+      "posted_at": "2025-12-07T12:46:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": []
@@ -2413,7 +2429,7 @@
       "level": "junior",
       "role": "operations",
       "url": "https://elbitsystemscareer.com/job/?jid=19668",
-      "posted_at": "2025-04-29T05:46:00.000Z",
+      "posted_at": "2025-04-29T08:46:00.000Z",
       "first_seen_at": "2026-11-25T12:53:28.350Z",
       "min_years": null,
       "tags": []
@@ -2469,7 +2485,7 @@
       "level": "student",
       "role": "engineering",
       "url": "https://elbitsystemscareer.com/job/?jid=21226",
-      "posted_at": "2024-07-09T05:16:00.000Z",
+      "posted_at": "2024-07-09T08:16:00.000Z",
       "first_seen_at": "2026-11-25T12:30:50.105Z",
       "min_years": null,
       "tags": [
@@ -2485,7 +2501,7 @@
       "level": "student",
       "role": "cyber",
       "url": "https://elbitsystemscareer.com/job/?jid=19023",
-      "posted_at": "2024-05-14T21:00:00.000Z",
+      "posted_at": "2024-05-15T00:00:00.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
