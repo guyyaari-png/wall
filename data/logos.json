@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23T20:42:21.984Z",
+ "updated_at": "2026-12-24T01:30:13.189Z",
  "companies": {
   "elbit": "logos/company-elbit.png",
   "strauss": "logos/company-strauss.jpg",
@@ -232,7 +232,8 @@
   "afula-municipality": "logos/company-afula-municipality.png",
   "herzliya-municipality": "logos/company-herzliya-municipality.png",
   "ribbon": "logos/company-ribbon.ico",
-  "radware": "logos/company-radware.png"
+  "radware": "logos/company-radware.png",
+  "cato": "logos/company-cato.png"
  },
  "schools": {
   "technion": "logos/school-technion.png",
@@ -269,6 +270,8 @@
   "shalem": "logos/school-shalem.png",
   "levinsky": "logos/school-levinsky.png",
   "ort": "logos/school-ort.ico",
-  "gordon": "logos/school-gordon.png"
+  "gordon": "logos/school-gordon.png",
+  "sapir": "logos/school-sapir.svg",
+  "hac": "logos/school-hac.png"
  }
 }
