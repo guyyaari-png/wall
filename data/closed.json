@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T10:19:35.884Z",
+  "updated_at": "2026-12-24T18:43:36.498Z",
   "jobs": [
     {
       "id": "sentinelone:7569175003",
@@ -416,12 +416,6 @@
       "closed_at": "2026-12-23T12:25:26.710Z"
     },
     {
-      "id": "elbit:21270",
-      "company_id": "elbit",
-      "title": "Supply Chain Student",
-      "closed_at": "2026-12-23T12:25:26.710Z"
-    },
-    {
       "id": "samsung:AE.47A",
       "company_id": "samsung",
       "title": "Computer Vision and 3D Imaging Algorithm Student",
@@ -588,6 +582,18 @@
       "company_id": "mobileye",
       "title": "Deep Learning Algorithm Developer - M.Sc. Graduate",
       "closed_at": "2026-12-24T10:19:35.884Z"
+    },
+    {
+      "id": "mobileye:19f2bd7b-2a34-416f-8e04-cdee78e84d55",
+      "company_id": "mobileye",
+      "title": "Junior DFT Engineer",
+      "closed_at": "2026-12-24T18:43:36.498Z"
+    },
+    {
+      "id": "mobileye:0ea9583a-7cee-48d2-91b7-efaa08725de2",
+      "company_id": "mobileye",
+      "title": "Algorithm Developer Student",
+      "closed_at": "2026-12-24T18:43:36.498Z"
     }
   ]
 }
