@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T01:28:36.690Z",
+  "updated_at": "2026-12-24T10:19:35.884Z",
   "jobs": [
     {
       "id": "sentinelone:7569175003",
@@ -576,6 +576,18 @@
       "company_id": "netafim",
       "title": "Quality Control-Injection",
       "closed_at": "2026-12-23T12:33:38.744Z"
+    },
+    {
+      "id": "elbit:20316",
+      "company_id": "elbit",
+      "title": "סטודנט.ית לניהול פיננסי עסקי",
+      "closed_at": "2026-12-24T10:19:35.884Z"
+    },
+    {
+      "id": "mobileye:be730214-2c22-4acf-aff9-422fb6823f3e",
+      "company_id": "mobileye",
+      "title": "Deep Learning Algorithm Developer - M.Sc. Graduate",
+      "closed_at": "2026-12-24T10:19:35.884Z"
     }
   ]
 }
