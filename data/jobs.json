@@ -1,37 +1,19 @@
 {
-  "updated_at": "2026-12-24T18:43:36.498Z",
+  "updated_at": "2026-12-25T01:19:40.015Z",
   "jobs": [
     {
-      "id": "globale:9E.576",
+      "id": "globale:BC.84D",
       "company_id": "globale",
-      "title": "Fraud Analyst - Student position",
+      "title": "NOC Engineer- Student Position",
       "location": "Petah-Tikva",
       "region": "center",
       "level": "student",
-      "role": "data",
-      "url": "https://www.global-e.com/jobs/9e-576",
-      "posted_at": "2026-12-24T18:43:24.000Z",
-      "first_seen_at": "2026-12-23T20:40:54.859Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "deloitte:21.F52",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Financial Sector",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "intern",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/21-f52-en/",
-      "posted_at": "2026-12-24T18:31:56.000Z",
+      "role": "engineering",
+      "url": "https://www.global-e.com/jobs/bc-84d",
+      "posted_at": "2026-12-25T00:56:47.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
-      "tags": [
-        "remote"
-      ]
+      "tags": []
     },
     {
       "id": "storenext:1F.A6C",
@@ -41,8 +23,8 @@
       "region": "center",
       "level": "junior",
       "role": "it",
-      "url": "https://www.storenext.co.il/?pagename=comeet-inner&comeet_cat=%D7%A4%D7%AA%D7%97-%D7%AA%D7%A7%D7%95%D7%95%D7%94&comeet_pos=1F.A6C&comeet_all=all&rd",
-      "posted_at": "2026-12-24T18:28:35.000Z",
+      "url": "https://www.storenext.co.il/comeet-inner/co/%D7%A4%D7%AA%D7%97-%D7%AA%D7%A7%D7%95%D7%95%D7%94/1F.A6C/%D7%AA%D7%9E%D7%99%D7%9B%D7%94-%D7%98%D7%9B%D7%A0%D7%99%D7%AA/all/",
+      "posted_at": "2026-12-24T23:58:22.000Z",
       "first_seen_at": "2026-11-25T12:53:28.350Z",
       "min_years": null,
       "tags": [
@@ -51,30 +33,16 @@
       ]
     },
     {
-      "id": "globale:BC.84D",
-      "company_id": "globale",
-      "title": "NOC Engineer- Student Position",
-      "location": "Petah-Tikva",
-      "region": "center",
-      "level": "student",
-      "role": "engineering",
-      "url": "https://www.global-e.com/careers/bc-84d/",
-      "posted_at": "2026-12-24T18:27:42.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "deloitte:2A.674",
+      "id": "deloitte:72.C5F",
       "company_id": "deloitte",
-      "title": "Internal Audit Junior",
+      "title": "Audit Intern - Student Position",
       "location": "Tel Aviv",
       "region": "center",
-      "level": "junior",
+      "level": "student",
       "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/2a-674-en/",
-      "posted_at": "2026-12-24T18:22:24.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "url": "https://careers.deloitte.co.il/he/position/72-c5f-he/",
+      "posted_at": "2026-12-24T21:40:54.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": []
     },
@@ -87,7 +55,7 @@
       "level": "junior",
       "role": "finance",
       "url": "https://careers.deloitte.co.il/position/06-d6b-en/",
-      "posted_at": "2026-12-24T17:49:42.000Z",
+      "posted_at": "2026-12-24T21:25:56.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": 2,
       "tags": [
@@ -96,20 +64,18 @@
       ]
     },
     {
-      "id": "insightec:72.775",
-      "company_id": "insightec",
-      "title": "Software QA Engineer",
-      "location": "Kiryat Ono",
+      "id": "deloitte:2A.674",
+      "company_id": "deloitte",
+      "title": "Internal Audit Junior",
+      "location": "Tel Aviv",
       "region": "center",
       "level": "junior",
-      "role": "qa",
-      "url": "https://insightec.com/careers/co/israel-kiryat-ono/72.775/software-qa-engineer/all/",
-      "posted_at": "2026-12-24T17:47:18.000Z",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/position/2a-674-en/",
+      "posted_at": "2026-12-24T21:13:05.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": 0,
-      "tags": [
-        "remote"
-      ]
+      "min_years": null,
+      "tags": []
     },
     {
       "id": "insightec:17.67D",
@@ -119,8 +85,8 @@
       "region": "north",
       "level": "student",
       "role": "qa",
-      "url": "https://insightec.com/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
-      "posted_at": "2026-12-24T17:17:17.000Z",
+      "url": "https://insightec.com/global/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
+      "posted_at": "2026-12-24T20:27:58.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
@@ -134,10 +100,58 @@
       "level": "junior",
       "role": "engineering",
       "url": "https://xsightlabs.com/careers/jobs/AE.471/junior-switch-system-validation-engineer",
-      "posted_at": "2026-12-24T16:55:50.000Z",
+      "posted_at": "2026-12-24T20:14:39.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": []
+    },
+    {
+      "id": "insightec:72.775",
+      "company_id": "insightec",
+      "title": "Software QA Engineer",
+      "location": "Kiryat Ono",
+      "region": "center",
+      "level": "junior",
+      "role": "qa",
+      "url": "https://insightec.com/de/careers/co/israel-kiryat-ono/72.775/software-qa-engineer/all/",
+      "posted_at": "2026-12-24T20:11:58.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": 0,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "deloitte:21.F52",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Financial Sector",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/position/21-f52-en/",
+      "posted_at": "2026-12-24T19:32:57.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "globale:9E.576",
+      "company_id": "globale",
+      "title": "Fraud Analyst - Student position",
+      "location": "Petah-Tikva",
+      "region": "center",
+      "level": "student",
+      "role": "data",
+      "url": "https://www.global-e.com/careers/9e-576/",
+      "posted_at": "2026-12-24T18:48:28.000Z",
+      "first_seen_at": "2026-12-23T20:40:54.859Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
     },
     {
       "id": "deloitte:72.751",
@@ -154,20 +168,6 @@
       "tags": [
         "remote"
       ]
-    },
-    {
-      "id": "deloitte:72.C5F",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Student Position",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "student",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/72-c5f-en/",
-      "posted_at": "2026-12-24T15:49:56.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": []
     },
     {
       "id": "deloitte:DC.65A",
