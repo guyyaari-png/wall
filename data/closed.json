@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T13:14:05.165Z",
+  "updated_at": "2026-12-27T19:45:14.327Z",
   "jobs": [
     {
       "id": "iai:76049233",
@@ -594,6 +594,12 @@
       "company_id": "xsight",
       "title": "Junior Switch System Validation Engineer",
       "closed_at": "2026-12-27T13:14:05.165Z"
+    },
+    {
+      "id": "walkme:482c88cc-3a12-49c8-b6a0-00ced7368dbf",
+      "company_id": "walkme",
+      "title": "Junior Technical Solution Engineer",
+      "closed_at": "2026-12-27T19:45:14.327Z"
     }
   ]
 }
