@@ -1,46 +1,18 @@
 {
-  "updated_at": "2026-12-27T05:43:21.526Z",
+  "updated_at": "2026-12-27T13:14:05.165Z",
   "jobs": [
     {
-      "id": "insightec:17.67D",
-      "company_id": "insightec",
-      "title": "SW QA student",
-      "location": "Tirat Carmel",
+      "id": "deloitte:72.751",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Haifa Office",
+      "location": "Haifa",
       "region": "north",
-      "level": "student",
-      "role": "qa",
-      "url": "https://insightec.com/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
-      "posted_at": "2026-12-27T05:28:53.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "drsrada:CA.37A",
-      "company_id": "drsrada",
-      "title": "Junior Data Analyst",
-      "location": "Netanya",
-      "region": "center",
-      "level": "junior",
-      "role": "data",
-      "url": "https://www.drsrada.com/apply?position=CA.37A",
-      "posted_at": "2026-12-27T04:00:25.000Z",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/position/72-751-en/",
+      "posted_at": "2026-12-27T13:09:11.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "insightec:72.775",
-      "company_id": "insightec",
-      "title": "Software QA Engineer",
-      "location": "Kiryat Ono",
-      "region": "center",
-      "level": "junior",
-      "role": "qa",
-      "url": "https://insightec.com/jp/careers/co/israel-kiryat-ono/72.775/software-qa-engineer/all/",
-      "posted_at": "2026-12-27T03:26:38.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": 0,
       "tags": [
         "remote"
       ]
@@ -53,10 +25,40 @@
       "region": "center",
       "level": "junior",
       "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/2a-674-he/",
-      "posted_at": "2026-12-27T03:13:43.000Z",
+      "url": "http://careers.deloitte.co.il/position/2a-674-en/",
+      "posted_at": "2026-12-27T13:00:19.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "insightec:72.775",
+      "company_id": "insightec",
+      "title": "Software QA Engineer",
+      "location": "Kiryat Ono",
+      "region": "center",
+      "level": "junior",
+      "role": "qa",
+      "url": "https://insightec.com/jp/careers/co/israel-kiryat-ono/72.775/software-qa-engineer/all/",
+      "posted_at": "2026-12-27T12:43:11.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": 0,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "upwind:D8.674",
+      "company_id": "upwind",
+      "title": "AI & Threats Engineering",
+      "location": "Ramat Gan",
+      "region": "center",
+      "level": "junior",
+      "role": "data",
+      "url": "https://www.upwind.io/careers/ai-threats-engineering-d8-674?t=1797475689845",
+      "posted_at": "2026-12-27T12:27:38.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": 1,
       "tags": []
     },
     {
@@ -68,7 +70,7 @@
       "level": "junior",
       "role": "finance",
       "url": "https://careers.deloitte.co.il/position/06-d6b-en/",
-      "posted_at": "2026-12-27T02:52:07.000Z",
+      "posted_at": "2026-12-27T11:51:37.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": 2,
       "tags": [
@@ -77,35 +79,48 @@
       ]
     },
     {
-      "id": "deloitte:21.F52",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Financial Sector",
-      "location": "Tel Aviv",
+      "id": "globale:9E.576",
+      "company_id": "globale",
+      "title": "Fraud Analyst - Student position",
+      "location": "Petah-Tikva",
       "region": "center",
-      "level": "intern",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/21-f52-he/",
-      "posted_at": "2026-12-27T02:17:49.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "level": "student",
+      "role": "data",
+      "url": "https://www.global-e.com/careers/9e-576/?Share",
+      "posted_at": "2026-12-27T11:49:02.000Z",
+      "first_seen_at": "2026-12-23T20:40:54.859Z",
       "min_years": null,
       "tags": [
         "remote"
       ]
     },
     {
-      "id": "storenext:1F.A6C",
-      "company_id": "storenext",
-      "title": "תמיכה טכנית",
-      "location": "Petah Tikva",
-      "region": "center",
+      "id": "deloitte:A2.77A",
+      "company_id": "deloitte",
+      "title": "SOX Junior Consultant",
+      "location": "Haifa",
+      "region": "north",
       "level": "junior",
-      "role": "it",
-      "url": "https://www.storenext.co.il/comeet-inner/co/%d7%a4%d7%aa%d7%97-%d7%aa%d7%a7%d7%95%d7%95%d7%94/1F.A6C/%d7%aa%d7%9e%d7%99%d7%9b%d7%94-%d7%98%d7%9b%d7%a0%d7%99%d7%aa/all/",
-      "posted_at": "2026-12-27T01:28:42.000Z",
-      "first_seen_at": "2026-11-25T12:53:28.350Z",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/a2-77a-he/",
+      "posted_at": "2026-12-27T11:33:23.000Z",
+      "first_seen_at": "2026-12-27T13:14:05.165Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "upwind:63.053",
+      "company_id": "upwind",
+      "title": "Cloud Monitoring Engineer (Student Position)",
+      "location": "Ramat Gan",
+      "region": "center",
+      "level": "student",
+      "role": "engineering",
+      "url": "https://www.upwind.io/careers/cloud-monitoring-engineer-student-position-63-053",
+      "posted_at": "2026-12-27T11:31:02.000Z",
+      "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": null,
       "tags": [
-        "no_experience",
         "remote"
       ]
     },
@@ -118,23 +133,7 @@
       "level": "intern",
       "role": "finance",
       "url": "https://careers.deloitte.co.il/he/position/dc-65a-he/",
-      "posted_at": "2026-12-27T01:06:13.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "deloitte:72.751",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Haifa Office",
-      "location": "Haifa",
-      "region": "north",
-      "level": "intern",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/72-751-he/",
-      "posted_at": "2026-12-26T23:49:40.000Z",
+      "posted_at": "2026-12-27T11:29:30.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": [
@@ -149,8 +148,115 @@
       "region": "center",
       "level": "student",
       "role": "engineering",
-      "url": "https://www.global-e.com/jobs/bc-84d",
-      "posted_at": "2026-12-26T22:42:30.000Z",
+      "url": "https://www.global-e.com/careers/bc-84d/",
+      "posted_at": "2026-12-27T11:03:11.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "deloitte:75.07C",
+      "company_id": "deloitte",
+      "title": "Export Audit",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "junior",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/75-07c-he/",
+      "posted_at": "2026-12-27T10:37:17.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "flexible_hours",
+        "hybrid",
+        "remote"
+      ]
+    },
+    {
+      "id": "storenext:1F.A6C",
+      "company_id": "storenext",
+      "title": "תמיכה טכנית",
+      "location": "Petah Tikva",
+      "region": "center",
+      "level": "junior",
+      "role": "it",
+      "url": "https://www.storenext.co.il/comeet-inner/co/%D7%A4%D7%AA%D7%97-%D7%AA%D7%A7%D7%95%D7%95%D7%94/1F.A6C/%D7%AA%D7%9E%D7%99%D7%9B%D7%94-%D7%98%D7%9B%D7%A0%D7%99%D7%AA/all/",
+      "posted_at": "2026-12-27T10:28:01.000Z",
+      "first_seen_at": "2026-11-25T12:53:28.350Z",
+      "min_years": null,
+      "tags": [
+        "no_experience",
+        "remote"
+      ]
+    },
+    {
+      "id": "insightec:17.67D",
+      "company_id": "insightec",
+      "title": "SW QA student",
+      "location": "Tirat Carmel",
+      "region": "north",
+      "level": "student",
+      "role": "qa",
+      "url": "https://insightec.com/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
+      "posted_at": "2026-12-27T09:51:52.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "deloitte:72.C5F",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Student Position",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "student",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/position/72-c5f-en/",
+      "posted_at": "2026-12-27T09:38:48.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "deloitte:21.F52",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Financial Sector",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/position/21-f52-en/",
+      "posted_at": "2026-12-27T09:12:26.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "checkpoint:744000169040439",
+      "company_id": "checkpoint",
+      "title": "Administrative Assistant",
+      "location": "Tel Aviv-Yafo, , Israel",
+      "region": "center",
+      "level": "junior",
+      "role": "admin",
+      "url": "https://jobs.smartrecruiters.com/CheckPointSoftwareTechnologies2/744000169040439",
+      "posted_at": "2026-12-27T08:48:59.345Z",
+      "first_seen_at": "2026-12-27T13:14:05.165Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "drsrada:CA.37A",
+      "company_id": "drsrada",
+      "title": "Junior Data Analyst",
+      "location": "Netanya",
+      "region": "center",
+      "level": "junior",
+      "role": "data",
+      "url": "https://www.drsrada.com/apply?position=CA.37A",
+      "posted_at": "2026-12-27T07:10:41.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": []
@@ -169,98 +275,6 @@
       "min_years": null,
       "tags": [
         "part_time"
-      ]
-    },
-    {
-      "id": "xsight:AE.471",
-      "company_id": "xsight",
-      "title": "Junior Switch System Validation Engineer",
-      "location": "Tirat Carmel",
-      "region": "north",
-      "level": "junior",
-      "role": "engineering",
-      "url": "https://xsightlabs.com/careers/jobs/AE.471/junior-switch-system-validation-engineer",
-      "posted_at": "2026-12-26T21:40:40.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "deloitte:72.C5F",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Student Position",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "student",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/72-c5f-he/",
-      "posted_at": "2026-12-26T20:59:16.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "globale:9E.576",
-      "company_id": "globale",
-      "title": "Fraud Analyst - Student position",
-      "location": "Petah-Tikva",
-      "region": "center",
-      "level": "student",
-      "role": "data",
-      "url": "https://www.global-e.com/careers/9e-576/",
-      "posted_at": "2026-12-26T15:48:09.000Z",
-      "first_seen_at": "2026-12-23T20:40:54.859Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "upwind:D8.674",
-      "company_id": "upwind",
-      "title": "AI & Threats Engineering",
-      "location": "Ramat Gan",
-      "region": "center",
-      "level": "junior",
-      "role": "data",
-      "url": "https://www.upwind.io/careers/ai-threats-engineering-d8-674",
-      "posted_at": "2026-12-26T12:56:44.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": 1,
-      "tags": []
-    },
-    {
-      "id": "deloitte:75.07C",
-      "company_id": "deloitte",
-      "title": "Export Audit",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "junior",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/75-07c-en/",
-      "posted_at": "2026-12-26T01:10:18.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "flexible_hours",
-        "hybrid",
-        "remote"
-      ]
-    },
-    {
-      "id": "upwind:63.053",
-      "company_id": "upwind",
-      "title": "Cloud Monitoring Engineer (Student Position)",
-      "location": "Ramat Gan",
-      "region": "center",
-      "level": "student",
-      "role": "engineering",
-      "url": "https://www.upwind.io/careers/cloud-monitoring-engineer-student-position-63-053",
-      "posted_at": "2026-12-25T13:37:09.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": null,
-      "tags": [
-        "remote"
       ]
     },
     {
@@ -567,6 +581,20 @@
       ]
     },
     {
+      "id": "elbit:21362",
+      "company_id": "elbit",
+      "title": "Mechanical Engineer- Student Position",
+      "location": "Sharon",
+      "region": "center",
+      "level": "student",
+      "role": "engineering",
+      "url": "https://elbitsystemscareer.com/job/?jid=21362",
+      "posted_at": "2026-12-23T12:16:00.000Z",
+      "first_seen_at": "2026-12-27T13:14:05.165Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
       "id": "eitanmedical:C8.67D",
       "company_id": "eitanmedical",
       "title": "PMO Student @ R&D",
@@ -612,6 +640,20 @@
       "tags": [
         "hybrid"
       ]
+    },
+    {
+      "id": "elbit:21370",
+      "company_id": "elbit",
+      "title": "Operations Research Student Position",
+      "location": "Sharon",
+      "region": "center",
+      "level": "student",
+      "role": "data",
+      "url": "https://elbitsystemscareer.com/job/?jid=21370",
+      "posted_at": "2026-12-23T02:16:00.000Z",
+      "first_seen_at": "2026-12-27T13:14:05.165Z",
+      "min_years": null,
+      "tags": []
     },
     {
       "id": "mobileye:6892d38a-5370-4aa4-ac42-572e9afaeb25",
