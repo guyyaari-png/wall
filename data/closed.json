@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T11:26:46.144Z",
+  "updated_at": "2026-12-28T22:26:35.707Z",
   "jobs": [
     {
       "id": "iai:76049233",
@@ -624,6 +624,12 @@
       "company_id": "mobileye",
       "title": "Junior Release Integrator",
       "closed_at": "2026-12-28T11:26:46.144Z"
+    },
+    {
+      "id": "ness:42900",
+      "company_id": "ness",
+      "title": "תומכ/ת Help Desk",
+      "closed_at": "2026-12-28T22:26:35.707Z"
     }
   ]
 }

@@ -1,6 +1,37 @@
 {
-  "updated_at": "2026-12-28T11:26:46.144Z",
+  "updated_at": "2026-12-28T22:26:35.707Z",
   "jobs": [
+    {
+      "id": "deloitte:06.D6B",
+      "company_id": "deloitte",
+      "title": "Audit Associate - High Tech Sector",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "junior",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/position/06-d6b-en/",
+      "posted_at": "2026-12-28T22:19:33.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": 2,
+      "tags": [
+        "hybrid",
+        "remote"
+      ]
+    },
+    {
+      "id": "insightec:17.67D",
+      "company_id": "insightec",
+      "title": "SW QA student",
+      "location": "Tirat Carmel",
+      "region": "north",
+      "level": "student",
+      "role": "qa",
+      "url": "https://insightec.com/de/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
+      "posted_at": "2026-12-28T22:17:58.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
     {
       "id": "globale:9E.576",
       "company_id": "globale",
@@ -9,13 +40,59 @@
       "region": "center",
       "level": "student",
       "role": "data",
-      "url": "https://www.global-e.com/careers/9e-576/?t=1798443212682",
-      "posted_at": "2026-12-28T11:25:09.000Z",
+      "url": "https://www.global-e.com/careers/9e-576/",
+      "posted_at": "2026-12-28T22:02:04.000Z",
       "first_seen_at": "2026-12-23T20:40:54.859Z",
       "min_years": null,
       "tags": [
         "remote"
       ]
+    },
+    {
+      "id": "deloitte:21.F52",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Financial Sector",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/position/21-f52-en/",
+      "posted_at": "2026-12-28T21:52:35.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "deloitte:DC.65A",
+      "company_id": "deloitte",
+      "title": "Audit intern - Jerusalem Office",
+      "location": "Jerusalem",
+      "region": "jerusalem",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/position/dc-65a-en/",
+      "posted_at": "2026-12-28T21:41:05.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "nanox:93.478",
+      "company_id": "nanox",
+      "title": "Assistant Controller",
+      "location": "Petah Tikva",
+      "region": "center",
+      "level": "junior",
+      "role": "finance",
+      "url": "https://nanox.vision/careers/co/nanox-vision-israel/93.478/assistant-controller/all",
+      "posted_at": "2026-12-28T21:24:37.000Z",
+      "first_seen_at": "2026-12-01T09:25:02.765Z",
+      "min_years": 1,
+      "tags": []
     },
     {
       "id": "globale:BC.84D",
@@ -25,24 +102,24 @@
       "region": "center",
       "level": "student",
       "role": "engineering",
-      "url": "https://www.global-e.com/careers/bc-84d/",
-      "posted_at": "2026-12-28T11:23:05.000Z",
+      "url": "https://www.global-e.com/fr/careers/bc-84d/",
+      "posted_at": "2026-12-28T20:55:40.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": []
     },
     {
-      "id": "deloitte:72.751",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Haifa Office",
-      "location": "Haifa",
-      "region": "north",
-      "level": "intern",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/72-751-en/",
-      "posted_at": "2026-12-28T11:09:05.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
+      "id": "insightec:72.775",
+      "company_id": "insightec",
+      "title": "Software QA Engineer",
+      "location": "Kiryat Ono",
+      "region": "center",
+      "level": "junior",
+      "role": "qa",
+      "url": "https://insightec.com/careers/co/israel-kiryat-ono/72.775/software-qa-engineer/all/",
+      "posted_at": "2026-12-28T20:32:12.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": 0,
       "tags": [
         "remote"
       ]
@@ -56,10 +133,26 @@
       "level": "junior",
       "role": "finance",
       "url": "https://careers.deloitte.co.il/position/2a-674-en/",
-      "posted_at": "2026-12-28T11:06:27.000Z",
+      "posted_at": "2026-12-28T20:16:23.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
+    },
+    {
+      "id": "deloitte:72.751",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Haifa Office",
+      "location": "Haifa",
+      "region": "north",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/72-751-he/",
+      "posted_at": "2026-12-28T19:40:08.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
     },
     {
       "id": "deloitte:72.C5F",
@@ -70,26 +163,39 @@
       "level": "student",
       "role": "finance",
       "url": "https://careers.deloitte.co.il/position/72-c5f-en/",
-      "posted_at": "2026-12-28T11:05:01.000Z",
+      "posted_at": "2026-12-28T19:35:46.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": []
     },
     {
-      "id": "deloitte:06.D6B",
+      "id": "deloitte:A2.77A",
       "company_id": "deloitte",
-      "title": "Audit Associate - High Tech Sector",
-      "location": "Tel Aviv",
-      "region": "center",
+      "title": "SOX Junior Consultant",
+      "location": "Haifa",
+      "region": "north",
       "level": "junior",
       "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/06-d6b-en/",
-      "posted_at": "2026-12-28T11:04:38.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": 2,
+      "url": "https://careers.deloitte.co.il/he/position/a2-77a-he/",
+      "posted_at": "2026-12-28T19:07:48.000Z",
+      "first_seen_at": "2026-12-27T13:14:05.165Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "moovit:48.47E",
+      "company_id": "moovit",
+      "title": "Front Desk Receptionist (Temporary Part-Time Position)",
+      "location": "Ness Ziona",
+      "region": "center",
+      "level": "junior",
+      "role": "admin",
+      "url": "https://moovit.com/careers/co/ness-ziona-israel/48.47E/front-desk-receptionist-temporary-part-time-position/",
+      "posted_at": "2026-12-28T16:55:57.000Z",
+      "first_seen_at": "2026-12-01T09:25:02.765Z",
+      "min_years": null,
       "tags": [
-        "hybrid",
-        "remote"
+        "part_time"
       ]
     },
     {
@@ -110,22 +216,6 @@
       ]
     },
     {
-      "id": "deloitte:DC.65A",
-      "company_id": "deloitte",
-      "title": "Audit intern - Jerusalem Office",
-      "location": "Jerusalem",
-      "region": "jerusalem",
-      "level": "intern",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/dc-65a-en/",
-      "posted_at": "2026-12-28T10:19:43.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
       "id": "deloitte:75.07C",
       "company_id": "deloitte",
       "title": "Export Audit",
@@ -140,22 +230,6 @@
       "tags": [
         "flexible_hours",
         "hybrid",
-        "remote"
-      ]
-    },
-    {
-      "id": "insightec:72.775",
-      "company_id": "insightec",
-      "title": "Software QA Engineer",
-      "location": "Kiryat Ono",
-      "region": "center",
-      "level": "junior",
-      "role": "qa",
-      "url": "https://insightec.com/careers/co/israel-kiryat-ono/72.775/software-qa-engineer/all/",
-      "posted_at": "2026-12-28T09:55:22.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": 0,
-      "tags": [
         "remote"
       ]
     },
@@ -191,36 +265,6 @@
       "tags": []
     },
     {
-      "id": "insightec:17.67D",
-      "company_id": "insightec",
-      "title": "SW QA student",
-      "location": "Tirat Carmel",
-      "region": "north",
-      "level": "student",
-      "role": "qa",
-      "url": "https://insightec.com/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
-      "posted_at": "2026-12-28T09:04:19.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "deloitte:21.F52",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Financial Sector",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "intern",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/21-f52-en/",
-      "posted_at": "2026-12-28T08:33:24.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
       "id": "wiliot:04.671",
       "company_id": "wiliot",
       "title": "Analog Designer",
@@ -237,18 +281,36 @@
       ]
     },
     {
-      "id": "deloitte:A2.77A",
-      "company_id": "deloitte",
-      "title": "SOX Junior Consultant",
-      "location": "Haifa",
-      "region": "north",
+      "id": "ness:43622",
+      "company_id": "ness",
+      "title": "הזדמנות ראשונה להיכנס לעולם ה-QA – ללא ניסיון קודם!",
+      "location": "השפלה",
+      "region": "center",
       "level": "junior",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/a2-77a-en/",
-      "posted_at": "2026-12-27T19:54:21.000Z",
-      "first_seen_at": "2026-12-27T13:14:05.165Z",
+      "role": "qa",
+      "url": "https://www.ness-tech.co.il/careers/job/43622",
+      "posted_at": "2026-12-28T00:00:00.000Z",
+      "first_seen_at": "2026-12-02T08:48:15.009Z",
       "min_years": null,
-      "tags": []
+      "tags": [
+        "no_experience"
+      ]
+    },
+    {
+      "id": "ness:43916",
+      "company_id": "ness",
+      "title": "תומכ/ת Help Desk",
+      "location": "המרכז",
+      "region": "center",
+      "level": "student",
+      "role": "it",
+      "url": "https://www.ness-tech.co.il/careers/job/43916",
+      "posted_at": "2026-12-28T00:00:00.000Z",
+      "first_seen_at": "2026-12-28T22:26:35.707Z",
+      "min_years": null,
+      "tags": [
+        "part_time"
+      ]
     },
     {
       "id": "upwind:37.77D",
@@ -292,22 +354,6 @@
       "min_years": null,
       "tags": [
         "remote"
-      ]
-    },
-    {
-      "id": "moovit:48.47E",
-      "company_id": "moovit",
-      "title": "Front Desk Receptionist (Temporary Part-Time Position)",
-      "location": "Ness Ziona",
-      "region": "center",
-      "level": "junior",
-      "role": "admin",
-      "url": "https://moovit.com/careers/co/ga/48.47E/front-desk-receptionist-temporary-part-time-position/",
-      "posted_at": "2026-12-26T22:27:07.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": null,
-      "tags": [
-        "part_time"
       ]
     },
     {
@@ -814,20 +860,6 @@
       "tags": []
     },
     {
-      "id": "nanox:93.478",
-      "company_id": "nanox",
-      "title": "Assistant Controller",
-      "location": "Petah Tikva",
-      "region": "center",
-      "level": "junior",
-      "role": "finance",
-      "url": "https://www.nanox.vision/careers/co/nanox-vision-israel/93.478/assistant-controller/all/",
-      "posted_at": "2026-12-17T07:17:12.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": 1,
-      "tags": []
-    },
-    {
       "id": "elbit:21333",
       "company_id": "elbit",
       "title": "R&D Student",
@@ -1104,22 +1136,6 @@
       "first_seen_at": "2026-11-25T12:53:28.350Z",
       "min_years": null,
       "tags": []
-    },
-    {
-      "id": "ness:43622",
-      "company_id": "ness",
-      "title": "הזדמנות ראשונה להיכנס לעולם ה-QA – ללא ניסיון קודם!",
-      "location": "השפלה",
-      "region": "center",
-      "level": "junior",
-      "role": "qa",
-      "url": "https://www.ness-tech.co.il/careers/job/43622",
-      "posted_at": "2026-12-02T00:00:00.000Z",
-      "first_seen_at": "2026-12-02T08:48:15.009Z",
-      "min_years": null,
-      "tags": [
-        "no_experience"
-      ]
     },
     {
       "id": "apple:200697196-0865",
@@ -1558,22 +1574,6 @@
       "url": "https://elbitsystemscareer.com/job/?jid=21258",
       "posted_at": "2026-11-24T11:16:00.000Z",
       "first_seen_at": "2026-11-25T13:20:29.872Z",
-      "min_years": null,
-      "tags": [
-        "part_time"
-      ]
-    },
-    {
-      "id": "ness:42900",
-      "company_id": "ness",
-      "title": "תומכ/ת Help Desk",
-      "location": "המרכז",
-      "region": "center",
-      "level": "student",
-      "role": "it",
-      "url": "https://www.ness-tech.co.il/careers/job/42900",
-      "posted_at": "2026-11-24T00:00:00.000Z",
-      "first_seen_at": "2026-11-25T12:53:28.350Z",
       "min_years": null,
       "tags": [
         "part_time"
