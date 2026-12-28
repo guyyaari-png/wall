@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T01:04:21.594Z",
+  "updated_at": "2026-12-28T11:26:46.144Z",
   "jobs": [
     {
       "id": "iai:76049233",
@@ -600,6 +600,30 @@
       "company_id": "walkme",
       "title": "Junior Technical Solution Engineer",
       "closed_at": "2026-12-27T19:45:14.327Z"
+    },
+    {
+      "id": "globale:F7.77D",
+      "company_id": "globale",
+      "title": "Finance Operations analyst - Student position",
+      "closed_at": "2026-12-28T11:26:46.144Z"
+    },
+    {
+      "id": "drsrada:CA.37A",
+      "company_id": "drsrada",
+      "title": "Junior Data Analyst",
+      "closed_at": "2026-12-28T11:26:46.144Z"
+    },
+    {
+      "id": "checkpoint:744000169040439",
+      "company_id": "checkpoint",
+      "title": "Administrative Assistant",
+      "closed_at": "2026-12-28T11:26:46.144Z"
+    },
+    {
+      "id": "mobileye:3c50dbb9-0832-4fb6-8f35-0b8a618c11db",
+      "company_id": "mobileye",
+      "title": "Junior Release Integrator",
+      "closed_at": "2026-12-28T11:26:46.144Z"
     }
   ]
 }
