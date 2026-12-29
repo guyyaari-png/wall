@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T22:26:35.707Z",
+  "updated_at": "2026-12-29T07:03:43.112Z",
   "jobs": [
     {
       "id": "iai:76049233",
@@ -630,6 +630,18 @@
       "company_id": "ness",
       "title": "תומכ/ת Help Desk",
       "closed_at": "2026-12-28T22:26:35.707Z"
+    },
+    {
+      "id": "apple:200696958-0865",
+      "company_id": "apple",
+      "title": "Junior Design Verification Engineer",
+      "closed_at": "2026-12-29T07:03:43.112Z"
+    },
+    {
+      "id": "apple:200696958-1451",
+      "company_id": "apple",
+      "title": "Junior Design Verification Engineer",
+      "closed_at": "2026-12-29T07:03:43.112Z"
     }
   ]
 }
