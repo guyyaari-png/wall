@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T11:11:12.060Z",
+  "updated_at": "2026-12-29T17:14:59.905Z",
   "jobs": [
     {
       "id": "iai:76049233",
@@ -660,6 +660,18 @@
       "company_id": "hadassah",
       "title": "סטודנט.ית לקבלת חולים במיון",
       "closed_at": "2026-12-29T11:11:12.060Z"
+    },
+    {
+      "id": "elbit:21156",
+      "company_id": "elbit",
+      "title": "Electro-Optical Systems Engineering – Student position",
+      "closed_at": "2026-12-29T17:14:59.905Z"
+    },
+    {
+      "id": "elbit:19668",
+      "company_id": "elbit",
+      "title": "מחסנאי.ת מלגזן.ית",
+      "closed_at": "2026-12-29T17:14:59.905Z"
     }
   ]
 }
