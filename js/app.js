@@ -132,7 +132,7 @@ window.addEventListener('beforeinstallprompt', e => {
 
 window.addEventListener('appinstalled', () => {
   document.getElementById('installBtn').classList.add('hidden');
-  showToast(t('Install Wall') + ' ✓');
+  showToast(t('Install Early') + ' ✓');
 });
 
 async function installApp() {
@@ -147,7 +147,7 @@ function renderInstallState() {
   const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
   const note = document.getElementById('installedNote');
   note.classList.toggle('hidden', !standalone);
-  note.innerText = standalone ? '✓ ' + t('Install Wall') : '';
+  note.innerText = standalone ? '✓ ' + t('Install Early') : '';
   const ua = navigator.userAgent;
   document.getElementById('iosCard').classList.toggle('highlight', /iPhone|iPad|iPod/i.test(ua));
   document.getElementById('androidCard').classList.toggle('highlight', /Android/i.test(ua));

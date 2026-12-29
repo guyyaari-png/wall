@@ -1,4 +1,4 @@
-// ===== Wall community: profiles, people, connections and chat (Supabase) =====
+// ===== Early community: profiles, people, connections and chat (Supabase) =====
 // Works in two modes:
 //  * Not configured / signed out: the profile is kept in this browser only and is used
 //    to suggest "Jobs for you". No photo upload to a server, no CV sharing, no chat.
@@ -460,7 +460,7 @@ async function renderProfileView() {
 
 async function deleteMyAccount() {
   if (!signedIn()) return;
-  if (!window.confirm(t('Delete your Wall account? Your profile, photo, CV, connections and messages will be removed. This cannot be undone.'))) return;
+  if (!window.confirm(t('Delete your Early account? Your profile, photo, CV, connections and messages will be removed. This cannot be undone.'))) return;
   const p = myProfile();
   const files = [];
   if (p.avatar_path) files.push(['avatars', p.avatar_path]);
@@ -572,7 +572,7 @@ async function renderPeople() {
       <div class="person-cell"><button class="person-card" ${act('openPerson', p.id)}>
         ${await avatarHtml(p, 56)}
         <span class="min-w-0 flex-1">
-          <span class="block font-bold truncate" dir="auto">${escapeHtml(p.full_name || t('Wall member'))}</span>
+          <span class="block font-bold truncate" dir="auto">${escapeHtml(p.full_name || t('Early member'))}</span>
           <span class="block text-sm muted truncate" dir="auto">${escapeHtml(p.headline || roleName(p.profession) || '')}</span>
           <span class="block text-xs text-subtle truncate" dir="auto">${[p.profession ? roleName(p.profession) : '', p.city, school && school.school].filter(Boolean).map(escapeHtml).join(' · ')}</span>
         </span>
@@ -621,7 +621,7 @@ async function openPerson(id) {
 // ---------- Profile display (person page and "Preview my profile") ----------
 function profileHeadHtml(p) {
   return `
-    <h1 class="display-3" dir="auto">${escapeHtml(p.full_name || t('Wall member'))}</h1>
+    <h1 class="display-3" dir="auto">${escapeHtml(p.full_name || t('Early member'))}</h1>
     ${p.open_to_work !== false ? `<span class="open-badge">● ${t('Open to work')}</span>` : ''}
     <p class="text-lg muted mt-1" dir="auto">${escapeHtml(p.headline || '')}</p>
     <p class="text-sm text-subtle mt-2" dir="auto">${[p.profession ? roleName(p.profession) : '', p.city, p.looking_for ? t('Looking for: {x}', { x: t(LEVEL_SHORT[p.looking_for] || '') }) : ''].filter(Boolean).map(escapeHtml).join(' · ')}</p>`;

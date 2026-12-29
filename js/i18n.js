@@ -27,20 +27,20 @@ const HE = {
   'Sign in': 'התחברות',
   'My profile': 'הפרופיל שלי',
   'Close': 'סגירה',
-  'Wall, home': 'Wall, דף הבית',
+  'Early, home': 'Early, דף הבית',
   'Main': 'ראשי',
   'Install the app': 'התקנת האפליקציה',
   'Switch language': 'החלפת שפה',
 
   // Home
-  'Your first job,': 'העבודה הראשונה שלך,',
-  'straight from the source.': 'ישר מהמקור.',
+  'Early job,': 'מתחילים מוקדם,',
+  'early success.': 'מצליחים מוקדם.',
   'Student, intern and junior jobs from Israeli companies, read live from their own careers pages.': 'משרות סטודנט, התמחות וג׳וניור מחברות בישראל, ישירות מאתרי הקריירה שלהן.',
   'Try: software student, QA, marketing, Elbit': 'למשל: סטודנט תוכנה, QA, שיווק, אלביט',
   'Find jobs': 'חיפוש',
   'Search jobs ': 'חיפוש משרות',
   "What's your profession?": 'מה המקצוע שלך?',
-  'Why Wall': 'למה Wall',
+  'Why Early': 'למה Early',
   'Straight from the source': 'ישר מהמקור',
   'Every job comes from the company’s own careers site and is checked every few hours.': 'כל משרה מגיעה מאתר הקריירה של החברה ונבדקת כל כמה שעות.',
   'Real entry level': 'באמת למתחילים',
@@ -175,13 +175,13 @@ const HE = {
   'Remove': 'הסרה',
   'Applied {d}': 'הוגש ב־{d}',
   'Your data was loaded': 'הנתונים נטענו',
-  "That file isn't a Wall data file": 'זה לא קובץ נתונים של Wall',
+  "That file isn't a Early data file": 'זה לא קובץ נתונים של Early',
 
   // Install
-  'Wall on your phone': 'Wall בטלפון',
-  'iPhone: open Wall in Safari, tap Share, then “Add to Home Screen”.': 'אייפון: פותחים את Wall ב־Safari, לוחצים שיתוף ואז ״הוספה למסך הבית״.',
-  'Android: open Wall in Chrome, tap the menu, then “Install app”.': 'אנדרואיד: פותחים את Wall ב־Chrome, לוחצים על התפריט ואז ״התקנת אפליקציה״.',
-  'Install Wall': 'התקנת Wall',
+  'Early on your phone': 'Early בטלפון',
+  'iPhone: open Early in Safari, tap Share, then “Add to Home Screen”.': 'אייפון: פותחים את Early ב־Safari, לוחצים שיתוף ואז ״הוספה למסך הבית״.',
+  'Android: open Early in Chrome, tap the menu, then “Install app”.': 'אנדרואיד: פותחים את Early ב־Chrome, לוחצים על התפריט ואז ״התקנת אפליקציה״.',
+  'Install Early': 'התקנת Early',
 
   // Profile
   'Who you are and what you do. We use your profession and area to show jobs that fit you.': 'מי את/ה ומה את/ה עושה. לפי המקצוע והאזור נציג לך משרות שמתאימות.',
@@ -294,7 +294,7 @@ const HE = {
   'Looking for: {x}': 'מחפש/ת: {x}',
 
   // Sign in
-  'Join Wall': 'הצטרפות ל־Wall',
+  'Join Early': 'הצטרפות ל־Early',
   'Create your profile, upload your CV, and chat with students and recruiters.': 'יוצרים פרופיל, מעלים קורות חיים ומדברים עם סטודנטים ומגייסים.',
   'I agree that my profile and CV will be visible to signed-in members and recruiters. I can hide them or delete my account at any time.': 'אני מסכים/ה שהפרופיל וקורות החיים שלי יהיו גלויים לחברים ולמגייסים מחוברים. אפשר להסתיר אותם או למחוק את החשבון בכל זמן.',
   'Continue with Google': 'המשך עם Google',
@@ -304,7 +304,7 @@ const HE = {
   // Employers
   'Hire students and juniors': 'גייסו סטודנטים וג׳וניורים',
   'who actually fit.': 'שבאמת מתאימים.',
-  'Wall shows only student, intern and junior roles, read straight from your careers site. Every applicant goes to you.': 'ב־Wall מופיעות רק משרות סטודנט, התמחות וג׳וניור, ישירות מאתר הקריירה שלכם. כל מועמד מגיע אליכם.',
+  'Early shows only student, intern and junior roles, read straight from your careers site. Every applicant goes to you.': 'ב־Early מופיעות רק משרות סטודנט, התמחות וג׳וניור, ישירות מאתר הקריירה שלכם. כל מועמד מגיע אליכם.',
   'Become a founding employer': 'להצטרפות כמעסיק מייסד',
   'Contact details are coming soon.': 'פרטי הקשר יפורסמו בקרוב.',
   'Free: we read your careers feed': 'חינם: אנחנו קוראים את פיד המשרות שלכם',
@@ -327,7 +327,7 @@ const HE = {
   "Yes. Ask us and we'll stop reading your feed.": 'כן. פונים אלינו ונפסיק לקרוא את הפיד שלכם.',
   'Not listed yet? Send us your careers page link': 'עוד לא מופיעים? שלחו לנו קישור לאתר הקריירה',
   'student, intern and junior jobs live now': 'משרות סטודנט, התמחות וג׳וניור פתוחות עכשיו',
-  'Israeli companies on Wall': 'חברות ישראליות ב־Wall',
+  'Israeli companies on Early': 'חברות ישראליות ב־Early',
   'read automatically': 'נקראות אוטומטית',
 
   // Footer
@@ -398,11 +398,11 @@ const HE = {
   'CV upload failed: {x}': 'העלאת קורות החיים נכשלה: {x}',
   'Could not open the CV': 'לא הצלחנו לפתוח את קורות החיים',
   'Could not save: {x}': 'לא הצלחנו לשמור: {x}',
-  'Delete your Wall account? Your profile, photo, CV, connections and messages will be removed. This cannot be undone.': 'למחוק את החשבון ב-Wall? הפרופיל, התמונה, קורות החיים, החיבורים וההודעות יימחקו. אי אפשר לבטל את זה.',
+  'Delete your Early account? Your profile, photo, CV, connections and messages will be removed. This cannot be undone.': 'למחוק את החשבון ב-Early? הפרופיל, התמונה, קורות החיים, החיבורים וההודעות יימחקו. אי אפשר לבטל את זה.',
   'Could not delete the account: {x}': 'לא הצלחנו למחוק את החשבון: {x}',
   'Your account was deleted': 'החשבון נמחק',
   'Could not load people: {x}': 'לא הצלחנו לטעון אנשים: {x}',
-  'Wall member': 'חבר/ת Wall',
+  'Early member': 'חבר/ת Early',
   'This profile is hidden or no longer exists.': 'הפרופיל הזה מוסתר או שכבר לא קיים.',
   'Could not send the request: {x}': 'לא הצלחנו לשלוח את הבקשה: {x}',
   'Connection request sent': 'בקשת החיבור נשלחה',
@@ -422,7 +422,7 @@ const HE = {
   'Could not send: {x}': 'לא הצלחנו לשלוח: {x}',
 
   // Review 2026-12-23
-  'Wall | Student and junior jobs in Israel': 'Wall | משרות סטודנט וג׳וניור בישראל',
+  'Early | Student and junior jobs in Israel': 'Early | משרות סטודנט וג׳וניור בישראל',
   'Skip to content': 'דילוג לתוכן',
   'Quick filters': 'סינון מהיר',
   'Apply': 'הגשה',
@@ -440,7 +440,7 @@ const HE = {
   // Chat (2026-12-23)
   'One open chat for everyone, a room for every profession, and private messages.': 'צ׳אט אחד פתוח לכולם, חדר לכל מקצוע, והודעות פרטיות.',
   'Open chat': 'צ׳אט פתוח',
-  'Everyone on Wall is here': 'כולם פה',
+  'Everyone on Early is here': 'כולם פה',
   'Private': 'פרטי',
   'New private message': 'הודעה פרטית חדשה',
   'Search a member by name': 'חיפוש חבר/ה לפי שם',

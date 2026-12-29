@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T07:03:43.112Z",
+  "updated_at": "2026-12-29T11:11:12.060Z",
   "jobs": [
     {
       "id": "iai:76049233",
@@ -642,6 +642,24 @@
       "company_id": "apple",
       "title": "Junior Design Verification Engineer",
       "closed_at": "2026-12-29T07:03:43.112Z"
+    },
+    {
+      "id": "hadassah:812",
+      "company_id": "hadassah",
+      "title": "סטודנט/ית למרכזיה בהדסה עין כרם",
+      "closed_at": "2026-12-29T11:11:12.060Z"
+    },
+    {
+      "id": "hadassah:689",
+      "company_id": "hadassah",
+      "title": "סטודנט.ית למרכזיה",
+      "closed_at": "2026-12-29T11:11:12.060Z"
+    },
+    {
+      "id": "hadassah:688",
+      "company_id": "hadassah",
+      "title": "סטודנט.ית לקבלת חולים במיון",
+      "closed_at": "2026-12-29T11:11:12.060Z"
     }
   ]
 }

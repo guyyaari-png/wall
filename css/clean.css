@@ -1,4 +1,4 @@
-/* Wall: the "Clean" design option. Loaded after app.css; every rule needs html[data-design="clean"],
+/* Early: the "Clean" design option. Loaded after app.css; every rule needs html[data-design="clean"],
    so the classic design is untouched. Same space background and same words, less decoration:
    no boxes inside boxes, one filled button per row, plain text labels, fewer filter rows. */
 

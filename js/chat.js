@@ -1,4 +1,4 @@
-// ===== Wall chat: one open chat for everyone, a room per profession, private messages =====
+// ===== Early chat: one open chat for everyone, a room per profession, private messages =====
 // Needs accounts (Supabase, js/config.js). Who may read what is enforced by the database
 // rules in supabase/schema.sql, not here. Message text is always escaped.
 
@@ -52,8 +52,8 @@ async function namesFor(ids) {
   const missing = [...new Set(ids)].filter(id => id && !COMMUNITY.names.has(id));
   if (!missing.length) return;
   const { data } = await COMMUNITY.sb.from('profiles').select('id, full_name').in('id', missing);
-  for (const p of data || []) COMMUNITY.names.set(p.id, p.full_name || t('Wall member'));
-  for (const id of missing) if (!COMMUNITY.names.has(id)) COMMUNITY.names.set(id, t('Wall member'));
+  for (const p of data || []) COMMUNITY.names.set(p.id, p.full_name || t('Early member'));
+  for (const id of missing) if (!COMMUNITY.names.has(id)) COMMUNITY.names.set(id, t('Early member'));
 }
 
 function roomName(r) {
@@ -184,14 +184,14 @@ function roomsHtml(cur) {
 function dmsHtml(cur) {
   if (CHAT.found) {
     return CHAT.found.length
-      ? CHAT.found.map(p => `<button class="chat-item" ${act('messagePerson', p.id)}><span dir="auto">${escapeHtml(p.full_name || t('Wall member'))}</span></button>`).join('')
+      ? CHAT.found.map(p => `<button class="chat-item" ${act('messagePerson', p.id)}><span dir="auto">${escapeHtml(p.full_name || t('Early member'))}</span></button>`).join('')
       : `<p class="text-sm text-subtle px-3 py-2">${t('No one by that name.')}</p>`;
   }
   const list = CHAT.convs.filter(c => !COMMUNITY.blocks.has(convOther(c)));
   if (!list.length) return `<p class="text-sm text-subtle px-3 py-2">${t('No private chats yet. Search a name above to start one.')}</p>`;
   return list.map(c => {
     const unread = isUnread(c);
-    return `<button class="chat-item ${cur.kind === 'dm' && cur.id === c.id ? 'on' : ''} ${unread ? 'unread' : ''}" ${act('openConversation', c.id, convOther(c))}><span dir="auto">${escapeHtml(COMMUNITY.names.get(convOther(c)) || t('Wall member'))}</span>${unread ? `<span class="chat-dot" role="img" aria-label="${escapeHtml(t('Unread'))}"></span>` : ''}</button>`;
+    return `<button class="chat-item ${cur.kind === 'dm' && cur.id === c.id ? 'on' : ''} ${unread ? 'unread' : ''}" ${act('openConversation', c.id, convOther(c))}><span dir="auto">${escapeHtml(COMMUNITY.names.get(convOther(c)) || t('Early member'))}</span>${unread ? `<span class="chat-dot" role="img" aria-label="${escapeHtml(t('Unread'))}"></span>` : ''}</button>`;
   }).join('');
 }
 
@@ -222,7 +222,7 @@ function dayLabel(iso) {
 
 function messageHtml(m) {
   const mine = m.sender_id === COMMUNITY.user.id;
-  const name = COMMUNITY.names.get(m.sender_id) || t('Wall member');
+  const name = COMMUNITY.names.get(m.sender_id) || t('Early member');
   const time = new Date(m.created_at).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
   return `
     <div class="msg ${mine ? 'mine' : ''}">

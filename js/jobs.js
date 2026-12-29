@@ -1,4 +1,4 @@
-// ===== Wall job board: reads the JSON the pipeline publishes in data/ =====
+// ===== Early job board: reads the JSON the pipeline publishes in data/ =====
 // ?data=<folder>/ points the board at another data folder (used for the sample data in dev/).
 const PARAMS = new URLSearchParams(location.search);
 const DATA_BASE = PARAMS.get('data') || 'data/';
@@ -29,7 +29,7 @@ const QUICK = {
   foryou: { label: 'Jobs for you', test: j => matchesMe(j) },
   noexp: { label: 'No experience needed', test: j => noExperience(j) },
   parttime: { label: 'Part-time', test: j => hasTag(j, 'part_time') },
-  // "New": counts the company's posting date when there is one, otherwise when Wall found the job.
+  // "New": counts the company's posting date when there is one, otherwise when Early found the job.
   fresh: { label: 'New this week', test: j => isFresh(j) },
   saved: { label: 'Saved', test: j => Boolean(saved[j.id]) }
 };
@@ -72,7 +72,7 @@ function showView(name, opts = {}) {
   if (location.hash.slice(1) !== name) {
     history[moved && !opts.replace ? 'pushState' : 'replaceState'](null, '', location.pathname + location.search + '#' + name);
   }
-  document.title = VIEW_TITLES[name] ? `${t(VIEW_TITLES[name])} | Wall` : t('Wall | Student and junior jobs in Israel');
+  document.title = VIEW_TITLES[name] ? `${t(VIEW_TITLES[name])} | Early` : t('Early | Student and junior jobs in Israel');
   if (name === 'mine') renderMine();
   if (name === 'home') renderHome();
   if (name === 'employers') renderEmployers();
@@ -304,7 +304,7 @@ function timeAgo(ms) {
   return relTime.format(Math.round(days / 30), 'month');
 }
 
-// Honest dates: "Posted" only when the company gave a date, otherwise when Wall first found it.
+// Honest dates: "Posted" only when the company gave a date, otherwise when Early first found it.
 function dateText(job) {
   if (job.posted_at) return t('Posted {t}', { t: timeAgo(Date.parse(job.posted_at)) });
   if (job.first_seen_at) return t('Found {t}', { t: timeAgo(Date.parse(job.first_seen_at)) });
@@ -562,7 +562,7 @@ function exportMyData() {
   const blob = new Blob([JSON.stringify({ app: 'wall', version: 1, exported_at: new Date().toISOString(), saved, applied, alerts }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'wall-my-jobs.json';
+  a.download = 'early-my-jobs.json';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -578,7 +578,7 @@ async function importMyData(file) {
   if (!file) return;
   try {
     const data = JSON.parse(await file.text());
-    if (!data || typeof data !== 'object' || (!data.saved && !data.applied && !data.alerts)) throw new Error('not a Wall file');
+    if (!data || typeof data !== 'object' || (!data.saved && !data.applied && !data.alerts)) throw new Error('not a Early file');
     saved = { ...saved, ...cleanImportedJobs(data.saved) };
     applied = { ...applied, ...cleanImportedJobs(data.applied) };
     const known = new Set(alerts.map(a => a.id));
@@ -591,7 +591,7 @@ async function importMyData(file) {
     refreshAfterChange();
     showToast(t('Your data was loaded'));
   } catch (err) {
-    showToast(t("That file isn't a Wall data file"));
+    showToast(t("That file isn't a Early data file"));
   }
 }
 
@@ -1031,7 +1031,7 @@ function contactEmail() {
 }
 
 function employerMailto(topic) {
-  const subject = encodeURIComponent(`Wall: ${topic}`);
+  const subject = encodeURIComponent(`Early: ${topic}`);
   const body = encodeURIComponent('Company name:\nCareers page link:\nWhat we would like:\n');
   return `mailto:${contactEmail()}?subject=${subject}&body=${body}`;
 }
@@ -1053,7 +1053,7 @@ function renderEmployers() {
   const topRoles = board.roles.filter(r => r.id !== 'other' && counts[r.id]).sort((a, b) => counts[b.id] - counts[a.id]).slice(0, 4);
   el.innerHTML = [
     [board.jobs.length, t('student, intern and junior jobs live now')],
-    [board.companyList.length, t('Israeli companies on Wall')],
+    [board.companyList.length, t('Israeli companies on Early')],
     [auto, t('read automatically')]
   ].map(([n, label]) => `<div><b>${Number(n).toLocaleString(locale())}</b><span>${label}</span></div>`).join('');
   document.getElementById('employerRoles').innerText = topRoles.map(r => roleName(r.id)).join(', ');
@@ -1073,7 +1073,7 @@ function rerenderAll() {
   if (typeof renderProfileView === 'function') renderProfileView();
   if (typeof renderAccountButton === 'function') renderAccountButton();
   const page = document.body.dataset.page;
-  document.title = VIEW_TITLES[page] ? `${t(VIEW_TITLES[page])} | Wall` : t('Wall | Student and junior jobs in Israel');
+  document.title = VIEW_TITLES[page] ? `${t(VIEW_TITLES[page])} | Early` : t('Early | Student and junior jobs in Israel');
   if (page === 'people' && typeof renderPeople === 'function') renderPeople();
   if (page === 'chat' && typeof renderChat === 'function') renderChat();
 }

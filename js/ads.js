@@ -16,7 +16,7 @@ const SAMPLE_AD = {
   sponsor: 'Sample sponsor',
   slots: ['home', 'jobs-side', 'jobs-bottom'],
   title: { en: 'Your brand in front of students', he: 'המותג שלכם מול סטודנטים' },
-  text: { en: 'This is how an ad will look on Wall.', he: 'כך תיראה מודעה ב-Wall.' },
+  text: { en: 'This is how an ad will look on Early.', he: 'כך תיראה מודעה ב-Early.' },
   cta: { en: 'Learn more', he: 'לפרטים' },
   url: 'https://example.com'
 };
