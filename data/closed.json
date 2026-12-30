@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T06:21:25.225Z",
+  "updated_at": "2026-12-30T16:59:33.110Z",
   "jobs": [
     {
       "id": "iai:76049233",
@@ -672,6 +672,42 @@
       "company_id": "elbit",
       "title": "מחסנאי.ת מלגזן.ית",
       "closed_at": "2026-12-29T17:14:59.905Z"
+    },
+    {
+      "id": "deloitte:06.D6B",
+      "company_id": "deloitte",
+      "title": "Audit Associate - High Tech Sector",
+      "closed_at": "2026-12-30T16:59:33.110Z"
+    },
+    {
+      "id": "wiliot:04.671",
+      "company_id": "wiliot",
+      "title": "Analog Designer",
+      "closed_at": "2026-12-30T16:59:33.110Z"
+    },
+    {
+      "id": "ness:43622",
+      "company_id": "ness",
+      "title": "הזדמנות ראשונה להיכנס לעולם ה-QA – ללא ניסיון קודם!",
+      "closed_at": "2026-12-30T16:59:33.110Z"
+    },
+    {
+      "id": "mobileye:6892d38a-5370-4aa4-ac42-572e9afaeb25",
+      "company_id": "mobileye",
+      "title": "NOC Service Analyst (Student Position)",
+      "closed_at": "2026-12-30T16:59:33.110Z"
+    },
+    {
+      "id": "elbit:21343",
+      "company_id": "elbit",
+      "title": "סטודנט.ית למידענות",
+      "closed_at": "2026-12-30T16:59:33.110Z"
+    },
+    {
+      "id": "elbit:20440",
+      "company_id": "elbit",
+      "title": "Junior QA Engineer",
+      "closed_at": "2026-12-30T16:59:33.110Z"
     }
   ]
 }
