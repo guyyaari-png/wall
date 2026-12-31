@@ -1,6 +1,50 @@
 {
-  "updated_at": "2026-12-30T23:37:39.763Z",
+  "updated_at": "2026-12-31T06:17:59.327Z",
   "jobs": [
+    {
+      "id": "upwind:C9.77F",
+      "company_id": "upwind",
+      "title": "Technical Writer (Student Position)",
+      "location": "Ramat Gan",
+      "region": "center",
+      "level": "student",
+      "role": "product",
+      "url": "https://www.upwind.io/careers/technical-writer-student-position-c9-77f",
+      "posted_at": "2026-12-31T06:11:21.000Z",
+      "first_seen_at": "2026-12-30T23:37:39.763Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "insightec:72.775",
+      "company_id": "insightec",
+      "title": "Software QA Engineer",
+      "location": "Kiryat Ono",
+      "region": "center",
+      "level": "junior",
+      "role": "qa",
+      "url": "https://insightec.com/careers/co/israel-kiryat-ono/72.775/software-qa-engineer/all/",
+      "posted_at": "2026-12-31T04:49:03.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": 0,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "insightec:17.67D",
+      "company_id": "insightec",
+      "title": "SW QA student",
+      "location": "Tirat Carmel",
+      "region": "north",
+      "level": "student",
+      "role": "qa",
+      "url": "https://insightec.com/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
+      "posted_at": "2026-12-31T03:17:53.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
     {
       "id": "deloitte:2A.674",
       "company_id": "deloitte",
@@ -9,9 +53,72 @@
       "region": "center",
       "level": "junior",
       "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/2a-674-en/",
-      "posted_at": "2026-12-30T22:43:32.000Z",
+      "url": "https://careers.deloitte.co.il/he/position/2a-674-he/",
+      "posted_at": "2026-12-31T03:14:20.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "storenext:1F.A6C",
+      "company_id": "storenext",
+      "title": "תמיכה טכנית",
+      "location": "Petah Tikva",
+      "region": "center",
+      "level": "junior",
+      "role": "it",
+      "url": "https://www.storenext.co.il/comeet-inner/co/%D7%A4%D7%AA%D7%97-%D7%AA%D7%A7%D7%95%D7%95%D7%94/1F.A6C/%D7%AA%D7%9E%D7%99%D7%9B%D7%94-%D7%98%D7%9B%D7%A0%D7%99%D7%AA/all/",
+      "posted_at": "2026-12-31T02:21:14.000Z",
+      "first_seen_at": "2026-11-25T12:53:28.350Z",
+      "min_years": null,
+      "tags": [
+        "no_experience",
+        "remote"
+      ]
+    },
+    {
+      "id": "deloitte:21.F52",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Financial Sector",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/21-f52-he/",
+      "posted_at": "2026-12-31T02:18:10.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "globale:9E.576",
+      "company_id": "globale",
+      "title": "Fraud Analyst - Student position",
+      "location": "Petah-Tikva",
+      "region": "center",
+      "level": "student",
+      "role": "data",
+      "url": "https://www.global-e.com/de/careers/9e-576/",
+      "posted_at": "2026-12-31T02:08:57.000Z",
+      "first_seen_at": "2026-12-23T20:40:54.859Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "deloitte:72.C5F",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Student Position",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "student",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/72-c5f-he/",
+      "posted_at": "2026-12-31T01:48:18.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": []
     },
@@ -30,67 +137,6 @@
       "tags": []
     },
     {
-      "id": "globale:9E.576",
-      "company_id": "globale",
-      "title": "Fraud Analyst - Student position",
-      "location": "Petah-Tikva",
-      "region": "center",
-      "level": "student",
-      "role": "data",
-      "url": "https://www.global-e.com/careers/9e-576/",
-      "posted_at": "2026-12-30T21:21:54.000Z",
-      "first_seen_at": "2026-12-23T20:40:54.859Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "deloitte:72.C5F",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Student Position",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "student",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/72-c5f-en/",
-      "posted_at": "2026-12-30T21:03:39.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "upwind:C9.77F",
-      "company_id": "upwind",
-      "title": "Technical Writer (Student Position)",
-      "location": "Ramat Gan",
-      "region": "center",
-      "level": "student",
-      "role": "product",
-      "url": "https://www.upwind.io/careers/technical-writer-student-position-c9-77f",
-      "posted_at": "2026-12-30T20:53:25.000Z",
-      "first_seen_at": "2026-12-30T23:37:39.763Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "storenext:1F.A6C",
-      "company_id": "storenext",
-      "title": "תמיכה טכנית",
-      "location": "Petah Tikva",
-      "region": "center",
-      "level": "junior",
-      "role": "it",
-      "url": "https://www.storenext.co.il/comeet-inner/co/%D7%A4%D7%AA%D7%97-%D7%AA%D7%A7%D7%95%D7%95%D7%94/1F.A6C/%D7%AA%D7%9E%D7%99%D7%9B%D7%94-%D7%98%D7%9B%D7%A0%D7%99%D7%AA/all/",
-      "posted_at": "2026-12-30T19:03:20.000Z",
-      "first_seen_at": "2026-11-25T12:53:28.350Z",
-      "min_years": null,
-      "tags": [
-        "no_experience",
-        "remote"
-      ]
-    },
-    {
       "id": "deloitte:A2.77A",
       "company_id": "deloitte",
       "title": "SOX Junior Consultant",
@@ -103,22 +149,6 @@
       "first_seen_at": "2026-12-27T13:14:05.165Z",
       "min_years": null,
       "tags": []
-    },
-    {
-      "id": "insightec:72.775",
-      "company_id": "insightec",
-      "title": "Software QA Engineer",
-      "location": "Kiryat Ono",
-      "region": "center",
-      "level": "junior",
-      "role": "qa",
-      "url": "https://insightec.com/careers/co/israel-kiryat-ono/72.775/software-qa-engineer/all/",
-      "posted_at": "2026-12-30T18:46:52.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": 0,
-      "tags": [
-        "remote"
-      ]
     },
     {
       "id": "deloitte:75.07C",
@@ -155,20 +185,6 @@
       ]
     },
     {
-      "id": "insightec:17.67D",
-      "company_id": "insightec",
-      "title": "SW QA student",
-      "location": "Tirat Carmel",
-      "region": "north",
-      "level": "student",
-      "role": "qa",
-      "url": "https://insightec.com/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
-      "posted_at": "2026-12-30T18:10:40.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
       "id": "moovit:48.47E",
       "company_id": "moovit",
       "title": "Front Desk Receptionist (Temporary Part-Time Position)",
@@ -195,22 +211,6 @@
       "url": "https://www.upwind.io/careers/cloud-monitoring-engineer-student-position-63-053",
       "posted_at": "2026-12-30T16:40:11.000Z",
       "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "deloitte:21.F52",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Financial Sector",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "intern",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/21-f52-en/",
-      "posted_at": "2026-12-30T15:39:37.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": [
         "remote"
