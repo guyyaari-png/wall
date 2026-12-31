@@ -1,6 +1,52 @@
 {
-  "updated_at": "2026-12-31T17:10:53.171Z",
+  "updated_at": "2026-12-31T23:35:56.909Z",
   "jobs": [
+    {
+      "id": "deloitte:DC.65A",
+      "company_id": "deloitte",
+      "title": "Audit intern - Jerusalem Office",
+      "location": "Jerusalem",
+      "region": "jerusalem",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/dc-65a-he/",
+      "posted_at": "2026-12-31T23:35:59.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "deloitte:2A.674",
+      "company_id": "deloitte",
+      "title": "Internal Audit Junior",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "junior",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/2a-674-he/",
+      "posted_at": "2026-12-31T22:29:35.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "insightec:72.775",
+      "company_id": "insightec",
+      "title": "Software QA Engineer",
+      "location": "Kiryat Ono",
+      "region": "center",
+      "level": "junior",
+      "role": "qa",
+      "url": "https://insightec.com/de/careers/co/israel-haifa/72.775/software-qa-engineer/all/",
+      "posted_at": "2026-12-31T22:24:28.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": 0,
+      "tags": [
+        "remote"
+      ]
+    },
     {
       "id": "insightec:17.67D",
       "company_id": "insightec",
@@ -9,8 +55,8 @@
       "region": "north",
       "level": "student",
       "role": "qa",
-      "url": "https://insightec.com/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
-      "posted_at": "2026-12-31T16:58:50.000Z",
+      "url": "https://insightec.com/global/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
+      "posted_at": "2026-12-31T22:02:00.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
@@ -24,12 +70,89 @@
       "level": "intern",
       "role": "finance",
       "url": "https://careers.deloitte.co.il/position/21-f52-en/",
-      "posted_at": "2026-12-31T16:50:00.000Z",
+      "posted_at": "2026-12-31T21:14:41.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": [
         "remote"
       ]
+    },
+    {
+      "id": "upwind:C9.77F",
+      "company_id": "upwind",
+      "title": "Technical Writer (Student Position)",
+      "location": "Ramat Gan",
+      "region": "center",
+      "level": "student",
+      "role": "product",
+      "url": "https://www.upwind.io/careers/technical-writer-student-position-c9-77f",
+      "posted_at": "2026-12-31T21:06:50.000Z",
+      "first_seen_at": "2026-12-30T23:37:39.763Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "globale:9E.576",
+      "company_id": "globale",
+      "title": "Fraud Analyst - Student position",
+      "location": "Petah-Tikva",
+      "region": "center",
+      "level": "student",
+      "role": "data",
+      "url": "https://www.global-e.com/jobs/9e-576",
+      "posted_at": "2026-12-31T20:44:37.000Z",
+      "first_seen_at": "2026-12-23T20:40:54.859Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "upwind:63.053",
+      "company_id": "upwind",
+      "title": "Cloud Monitoring Engineer (Student Position)",
+      "location": "Ramat Gan",
+      "region": "center",
+      "level": "student",
+      "role": "engineering",
+      "url": "https://www.upwind.io/careers/cloud-monitoring-engineer-student-position-63-053",
+      "posted_at": "2026-12-31T19:10:14.000Z",
+      "first_seen_at": "2026-12-01T09:25:02.765Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "storenext:1F.A6C",
+      "company_id": "storenext",
+      "title": "תמיכה טכנית",
+      "location": "Petah Tikva",
+      "region": "center",
+      "level": "junior",
+      "role": "it",
+      "url": "https://www.storenext.co.il/comeet-inner/co/%d7%a4%d7%aa%d7%97-%d7%aa%d7%a7%d7%95%d7%95%d7%94/1F.A6C/%d7%aa%d7%9e%d7%99%d7%9b%d7%94-%d7%98%d7%9b%d7%a0%d7%99%d7%aa/all/",
+      "posted_at": "2026-12-31T19:06:35.000Z",
+      "first_seen_at": "2026-11-25T12:53:28.350Z",
+      "min_years": null,
+      "tags": [
+        "no_experience",
+        "remote"
+      ]
+    },
+    {
+      "id": "deloitte:A2.77A",
+      "company_id": "deloitte",
+      "title": "SOX Junior Consultant",
+      "location": "Haifa",
+      "region": "north",
+      "level": "junior",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/a2-77a-he/",
+      "posted_at": "2026-12-31T17:26:27.000Z",
+      "first_seen_at": "2026-12-27T13:14:05.165Z",
+      "min_years": null,
+      "tags": []
     },
     {
       "id": "deloitte:72.C5F",
@@ -46,69 +169,6 @@
       "tags": []
     },
     {
-      "id": "deloitte:2A.674",
-      "company_id": "deloitte",
-      "title": "Internal Audit Junior",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "junior",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/2a-674-en/",
-      "posted_at": "2026-12-31T16:43:22.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "insightec:72.775",
-      "company_id": "insightec",
-      "title": "Software QA Engineer",
-      "location": "Kiryat Ono",
-      "region": "center",
-      "level": "junior",
-      "role": "qa",
-      "url": "https://insightec.com/careers/co/israel-haifa/72.775/software-qa-engineer/all/",
-      "posted_at": "2026-12-31T16:32:43.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": 0,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "globale:9E.576",
-      "company_id": "globale",
-      "title": "Fraud Analyst - Student position",
-      "location": "Petah-Tikva",
-      "region": "center",
-      "level": "student",
-      "role": "data",
-      "url": "https://www.global-e.com/jobs/9e-576",
-      "posted_at": "2026-12-31T16:19:41.000Z",
-      "first_seen_at": "2026-12-23T20:40:54.859Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "storenext:1F.A6C",
-      "company_id": "storenext",
-      "title": "תמיכה טכנית",
-      "location": "Petah Tikva",
-      "region": "center",
-      "level": "junior",
-      "role": "it",
-      "url": "https://www.storenext.co.il/comeet-inner/co/%D7%A4%D7%AA%D7%97-%D7%AA%D7%A7%D7%95%D7%94/1F.A6C/%D7%AA%D7%9E%D7%99%D7%9B%D7%94-%D7%98%D7%9B%D7%A0%D7%99%D7%AA/all/",
-      "posted_at": "2026-12-31T16:14:49.000Z",
-      "first_seen_at": "2026-11-25T12:53:28.350Z",
-      "min_years": null,
-      "tags": [
-        "no_experience",
-        "remote"
-      ]
-    },
-    {
       "id": "samsung:81.470",
       "company_id": "samsung",
       "title": "Algorithm Student",
@@ -119,34 +179,6 @@
       "url": "https://www.comeet.com/jobs/samsung/D4.005/algorithm-student/81.470",
       "posted_at": "2026-12-31T15:01:24.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "upwind:C9.77F",
-      "company_id": "upwind",
-      "title": "Technical Writer (Student Position)",
-      "location": "Ramat Gan",
-      "region": "center",
-      "level": "student",
-      "role": "product",
-      "url": "https://www.upwind.io/careers/technical-writer-student-position-c9-77f",
-      "posted_at": "2026-12-31T13:19:25.000Z",
-      "first_seen_at": "2026-12-30T23:37:39.763Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "deloitte:A2.77A",
-      "company_id": "deloitte",
-      "title": "SOX Junior Consultant",
-      "location": "Haifa",
-      "region": "north",
-      "level": "junior",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/a2-77a-en/",
-      "posted_at": "2026-12-31T12:34:03.000Z",
-      "first_seen_at": "2026-12-27T13:14:05.165Z",
       "min_years": null,
       "tags": []
     },
@@ -211,22 +243,6 @@
       "first_seen_at": "2026-12-01T09:25:02.765Z",
       "min_years": 1,
       "tags": []
-    },
-    {
-      "id": "deloitte:DC.65A",
-      "company_id": "deloitte",
-      "title": "Audit intern - Jerusalem Office",
-      "location": "Jerusalem",
-      "region": "jerusalem",
-      "level": "intern",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/dc-65a-he/",
-      "posted_at": "2026-12-31T10:10:02.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
     },
     {
       "id": "ness:41396",
@@ -348,22 +364,6 @@
       "min_years": null,
       "tags": [
         "part_time"
-      ]
-    },
-    {
-      "id": "upwind:63.053",
-      "company_id": "upwind",
-      "title": "Cloud Monitoring Engineer (Student Position)",
-      "location": "Ramat Gan",
-      "region": "center",
-      "level": "student",
-      "role": "engineering",
-      "url": "https://www.upwind.io/careers/cloud-monitoring-engineer-student-position-63-053",
-      "posted_at": "2026-12-30T16:40:11.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": null,
-      "tags": [
-        "remote"
       ]
     },
     {
