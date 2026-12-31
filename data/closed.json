@@ -1,60 +1,6 @@
 {
-  "updated_at": "2026-12-31T06:17:59.327Z",
+  "updated_at": "2026-12-31T17:10:53.171Z",
   "jobs": [
-    {
-      "id": "iai:76049233",
-      "company_id": "iai",
-      "title": "סטודנט/ית מראיינ/ת בארגון הביטחון",
-      "closed_at": "2026-12-01T09:25:02.765Z"
-    },
-    {
-      "id": "ness:43708",
-      "company_id": "ness",
-      "title": "בודק/ת תוכנה צוות צל",
-      "closed_at": "2026-12-01T09:25:02.765Z"
-    },
-    {
-      "id": "wix:744000163091929",
-      "company_id": "wix",
-      "title": "Travel Coordinator (Student)",
-      "closed_at": "2026-12-01T09:25:02.765Z"
-    },
-    {
-      "id": "ness:43666",
-      "company_id": "ness",
-      "title": "בודק/ת תוכנה ג'וניור",
-      "closed_at": "2026-12-01T09:25:02.765Z"
-    },
-    {
-      "id": "elbit:21197",
-      "company_id": "elbit",
-      "title": "PMO JUNIOR",
-      "closed_at": "2026-12-01T09:25:02.765Z"
-    },
-    {
-      "id": "ness:43489",
-      "company_id": "ness",
-      "title": "תומכ/ת פנים ארגוני/ת",
-      "closed_at": "2026-12-01T09:25:02.765Z"
-    },
-    {
-      "id": "osem:1453641933",
-      "company_id": "osem",
-      "title": "סטודנט/ית למחלקת האיכות במפעל מטרנה אסם נסטלה",
-      "closed_at": "2026-12-01T09:25:02.765Z"
-    },
-    {
-      "id": "ness:42786",
-      "company_id": "ness",
-      "title": "Data Annotator",
-      "closed_at": "2026-12-01T09:25:02.765Z"
-    },
-    {
-      "id": "elbit:20628",
-      "company_id": "elbit",
-      "title": "Mechanical Engineering Student",
-      "closed_at": "2026-12-01T09:25:02.765Z"
-    },
     {
       "id": "iai:76050135",
       "company_id": "iai",
@@ -708,6 +654,30 @@
       "company_id": "elbit",
       "title": "Junior QA Engineer",
       "closed_at": "2026-12-30T16:59:33.110Z"
+    },
+    {
+      "id": "globale:BC.84D",
+      "company_id": "globale",
+      "title": "NOC Engineer- Student Position",
+      "closed_at": "2026-12-31T17:10:53.171Z"
+    },
+    {
+      "id": "osem:1448882733",
+      "company_id": "osem",
+      "title": "סטודנט/ית למעבדה הכימית של קבוצת אסם נסטלה",
+      "closed_at": "2026-12-31T17:10:53.171Z"
+    },
+    {
+      "id": "elbit:21187",
+      "company_id": "elbit",
+      "title": "Student Planner",
+      "closed_at": "2026-12-31T17:10:53.171Z"
+    },
+    {
+      "id": "elbit:21102",
+      "company_id": "elbit",
+      "title": "Aerodynamics student",
+      "closed_at": "2026-12-31T17:10:53.171Z"
     }
   ]
 }
