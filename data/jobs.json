@@ -1,6 +1,23 @@
 {
-  "updated_at": "2026-12-31T23:35:56.909Z",
+  "updated_at": "2027-01-01T06:51:44.635Z",
   "jobs": [
+    {
+      "id": "upwind:3A.47F",
+      "company_id": "upwind",
+      "title": "Research Analyst",
+      "location": "Ramat Gan",
+      "region": "center",
+      "level": "junior",
+      "role": "data",
+      "url": "https://www.upwind.io/careers/research-analyst-3a-47f",
+      "posted_at": "2027-01-01T06:45:14.000Z",
+      "first_seen_at": "2026-12-29T17:14:59.905Z",
+      "min_years": 1,
+      "tags": [
+        "no_experience",
+        "remote"
+      ]
+    },
     {
       "id": "deloitte:DC.65A",
       "company_id": "deloitte",
@@ -9,11 +26,91 @@
       "region": "jerusalem",
       "level": "intern",
       "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/dc-65a-he/",
-      "posted_at": "2026-12-31T23:35:59.000Z",
+      "url": "https://careers.deloitte.co.il/position/dc-65a-en/",
+      "posted_at": "2027-01-01T06:24:49.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "insightec:17.67D",
+      "company_id": "insightec",
+      "title": "SW QA student",
+      "location": "Tirat Carmel",
+      "region": "north",
+      "level": "student",
+      "role": "qa",
+      "url": "https://insightec.com/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
+      "posted_at": "2027-01-01T05:44:40.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "deloitte:72.751",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Haifa Office",
+      "location": "Haifa",
+      "region": "north",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/72-751-he/",
+      "posted_at": "2027-01-01T04:18:05.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "deloitte:21.F52",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Financial Sector",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/21-f52-he/",
+      "posted_at": "2027-01-01T02:17:52.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "insightec:72.775",
+      "company_id": "insightec",
+      "title": "Software QA Engineer",
+      "location": "Kiryat Ono",
+      "region": "center",
+      "level": "junior",
+      "role": "qa",
+      "url": "https://insightec.com/global/careers/co/israel-haifa/72.775/software-qa-engineer/all/",
+      "posted_at": "2027-01-01T01:54:16.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": 0,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "deloitte:75.07C",
+      "company_id": "deloitte",
+      "title": "Export Audit",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "junior",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/position/75-07c-en/",
+      "posted_at": "2027-01-01T01:07:44.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "flexible_hours",
+        "hybrid",
         "remote"
       ]
     },
@@ -30,52 +127,6 @@
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
-    },
-    {
-      "id": "insightec:72.775",
-      "company_id": "insightec",
-      "title": "Software QA Engineer",
-      "location": "Kiryat Ono",
-      "region": "center",
-      "level": "junior",
-      "role": "qa",
-      "url": "https://insightec.com/de/careers/co/israel-haifa/72.775/software-qa-engineer/all/",
-      "posted_at": "2026-12-31T22:24:28.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": 0,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "insightec:17.67D",
-      "company_id": "insightec",
-      "title": "SW QA student",
-      "location": "Tirat Carmel",
-      "region": "north",
-      "level": "student",
-      "role": "qa",
-      "url": "https://insightec.com/global/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
-      "posted_at": "2026-12-31T22:02:00.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "deloitte:21.F52",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Financial Sector",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "intern",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/21-f52-en/",
-      "posted_at": "2026-12-31T21:14:41.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
     },
     {
       "id": "upwind:C9.77F",
@@ -195,40 +246,6 @@
       "first_seen_at": "2026-12-27T19:45:14.327Z",
       "min_years": null,
       "tags": []
-    },
-    {
-      "id": "deloitte:72.751",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Haifa Office",
-      "location": "Haifa",
-      "region": "north",
-      "level": "intern",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/72-751-he/",
-      "posted_at": "2026-12-31T11:57:44.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "deloitte:75.07C",
-      "company_id": "deloitte",
-      "title": "Export Audit",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "junior",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/75-07c-he/",
-      "posted_at": "2026-12-31T10:37:02.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "flexible_hours",
-        "hybrid",
-        "remote"
-      ]
     },
     {
       "id": "nanox:93.478",
@@ -393,23 +410,6 @@
       "first_seen_at": "2026-11-25T12:53:28.350Z",
       "min_years": null,
       "tags": []
-    },
-    {
-      "id": "upwind:3A.47F",
-      "company_id": "upwind",
-      "title": "Research Analyst",
-      "location": "Ramat Gan",
-      "region": "center",
-      "level": "junior",
-      "role": "data",
-      "url": "https://www.upwind.io/careers/research-analyst-3a-47f",
-      "posted_at": "2026-12-30T08:04:16.000Z",
-      "first_seen_at": "2026-12-29T17:14:59.905Z",
-      "min_years": 1,
-      "tags": [
-        "no_experience",
-        "remote"
-      ]
     },
     {
       "id": "elbit:21390",
