@@ -1,18 +1,6 @@
 {
-  "updated_at": "2027-01-01T06:51:44.635Z",
+  "updated_at": "2027-01-01T17:23:16.546Z",
   "jobs": [
-    {
-      "id": "iai:76050135",
-      "company_id": "iai",
-      "title": "סטודנט/ית לאדמיניסטרציה",
-      "closed_at": "2026-12-02T08:48:15.009Z"
-    },
-    {
-      "id": "elbit:20088",
-      "company_id": "elbit",
-      "title": "פלנר.ית - משרת סטודנט.ית",
-      "closed_at": "2026-12-02T08:48:15.009Z"
-    },
     {
       "id": "riverside:9E.571",
       "company_id": "riverside",
