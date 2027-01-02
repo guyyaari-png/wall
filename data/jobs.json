@@ -1,6 +1,50 @@
 {
-  "updated_at": "2027-01-02T06:08:21.650Z",
+  "updated_at": "2027-01-02T13:41:06.639Z",
   "jobs": [
+    {
+      "id": "deloitte:DC.65A",
+      "company_id": "deloitte",
+      "title": "Audit intern - Jerusalem Office",
+      "location": "Jerusalem",
+      "region": "jerusalem",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/dc-65a-he/",
+      "posted_at": "2027-01-02T12:46:43.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "deloitte:2A.674",
+      "company_id": "deloitte",
+      "title": "Internal Audit Junior",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "junior",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/position/2a-674-en/",
+      "posted_at": "2027-01-02T11:38:48.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "deloitte:72.C5F",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Student Position",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "student",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/position/72-c5f-en/",
+      "posted_at": "2027-01-02T11:33:33.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": []
+    },
     {
       "id": "insightec:17.67D",
       "company_id": "insightec",
@@ -10,10 +54,56 @@
       "level": "student",
       "role": "qa",
       "url": "https://insightec.com/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
-      "posted_at": "2027-01-02T05:42:39.000Z",
+      "posted_at": "2027-01-02T10:02:20.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
+    },
+    {
+      "id": "upwind:37.77D",
+      "company_id": "upwind",
+      "title": "Security Engineer",
+      "location": "Ramat Gan",
+      "region": "center",
+      "level": "junior",
+      "role": "cyber",
+      "url": "https://www.upwind.io/careers/security-engineer-37-77d",
+      "posted_at": "2027-01-02T08:33:51.000Z",
+      "first_seen_at": "2026-12-27T19:45:14.327Z",
+      "min_years": null,
+      "tags": []
+    },
+    {
+      "id": "insightec:72.775",
+      "company_id": "insightec",
+      "title": "Software QA Engineer",
+      "location": "Kiryat Ono",
+      "region": "center",
+      "level": "junior",
+      "role": "qa",
+      "url": "https://insightec.com/global/careers/co/israel-kiryat-ono/72.775/software-qa-engineer/all/",
+      "posted_at": "2027-01-02T08:07:16.000Z",
+      "first_seen_at": "2026-12-23T12:25:26.710Z",
+      "min_years": 0,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "globale:9E.576",
+      "company_id": "globale",
+      "title": "Fraud Analyst - Student position",
+      "location": "Petah-Tikva",
+      "region": "center",
+      "level": "student",
+      "role": "data",
+      "url": "https://www.global-e.com/ko/careers/9e-576/",
+      "posted_at": "2027-01-02T07:48:42.000Z",
+      "first_seen_at": "2026-12-23T20:40:54.859Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
     },
     {
       "id": "moovit:48.47E",
@@ -79,38 +169,6 @@
       "tags": []
     },
     {
-      "id": "deloitte:DC.65A",
-      "company_id": "deloitte",
-      "title": "Audit intern - Jerusalem Office",
-      "location": "Jerusalem",
-      "region": "jerusalem",
-      "level": "intern",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/dc-65a-he/",
-      "posted_at": "2027-01-01T23:37:09.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "insightec:72.775",
-      "company_id": "insightec",
-      "title": "Software QA Engineer",
-      "location": "Kiryat Ono",
-      "region": "center",
-      "level": "junior",
-      "role": "qa",
-      "url": "https://insightec.com/careers/co/israel-haifa/72.775/software-qa-engineer/all/",
-      "posted_at": "2027-01-01T22:43:15.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": 0,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
       "id": "deloitte:72.751",
       "company_id": "deloitte",
       "title": "Audit Intern - Haifa Office",
@@ -125,50 +183,6 @@
       "tags": [
         "remote"
       ]
-    },
-    {
-      "id": "globale:9E.576",
-      "company_id": "globale",
-      "title": "Fraud Analyst - Student position",
-      "location": "Petah-Tikva",
-      "region": "center",
-      "level": "student",
-      "role": "data",
-      "url": "https://www.global-e.com/careers/9e-576/",
-      "posted_at": "2027-01-01T18:09:41.000Z",
-      "first_seen_at": "2026-12-23T20:40:54.859Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "deloitte:72.C5F",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Student Position",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "student",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/72-c5f-he/",
-      "posted_at": "2027-01-01T16:56:23.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "deloitte:2A.674",
-      "company_id": "deloitte",
-      "title": "Internal Audit Junior",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "junior",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/he/position/2a-674-he/",
-      "posted_at": "2027-01-01T13:48:11.000Z",
-      "first_seen_at": "2026-12-23T12:25:26.710Z",
-      "min_years": null,
-      "tags": []
     },
     {
       "id": "deloitte:75.07C",
@@ -260,20 +274,6 @@
       "url": "https://www.comeet.com/jobs/samsung/D4.005/algorithm-student/81.470",
       "posted_at": "2026-12-31T15:01:24.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": []
-    },
-    {
-      "id": "upwind:37.77D",
-      "company_id": "upwind",
-      "title": "Security Engineer",
-      "location": "Ramat Gan",
-      "region": "center",
-      "level": "junior",
-      "role": "cyber",
-      "url": "https://www.upwind.io/careers/security-engineer-37-77d",
-      "posted_at": "2026-12-31T12:31:06.000Z",
-      "first_seen_at": "2026-12-27T19:45:14.327Z",
       "min_years": null,
       "tags": []
     },
