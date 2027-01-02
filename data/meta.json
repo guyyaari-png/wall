@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T13:41:06.639Z",
+  "updated_at": "2027-01-02T19:59:11.401Z",
   "totals": {
     "jobs": 168,
     "student": 100,
@@ -40,28 +40,28 @@
       "error": null,
       "source_type": "ashby",
       "fetched": 160,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "similarweb": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
-      "fetched": 39,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "fetched": 37,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "wix": {
       "count": 1,
       "error": null,
       "source_type": "smartrecruiters",
       "fetched": 35,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "jfrog": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
       "fetched": 96,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "strauss": {
       "count": 1,
@@ -71,20 +71,6 @@
       "stale": true,
       "last_success_at": "2026-12-29T11:11:12.060Z"
     },
-    "walkme": {
-      "count": 0,
-      "error": null,
-      "source_type": "lever",
-      "fetched": 37,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "appsflyer": {
-      "count": 0,
-      "error": null,
-      "source_type": "greenhouse",
-      "fetched": 40,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
     "iai": {
       "count": 18,
       "error": "Reblaze bot challenge (not bypassed)",
@@ -93,67 +79,81 @@
       "stale": true,
       "last_success_at": "2026-12-29T11:11:12.060Z"
     },
+    "elbit": {
+      "count": 41,
+      "error": null,
+      "source_type": "custom",
+      "fetched": 569,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "checkpoint": {
+      "count": 1,
+      "error": null,
+      "source_type": "smartrecruiters",
+      "fetched": 37,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
     "cyberark": {
       "count": 0,
       "error": null,
       "source_type": "link",
       "fetched": 0
     },
-    "elbit": {
-      "count": 41,
+    "appsflyer": {
+      "count": 0,
       "error": null,
-      "source_type": "custom",
-      "fetched": 569,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "source_type": "greenhouse",
+      "fetched": 40,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "checkpoint": {
-      "count": 1,
+    "walkme": {
+      "count": 0,
       "error": null,
-      "source_type": "smartrecruiters",
-      "fetched": 38,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "source_type": "lever",
+      "fetched": 37,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "nice": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
       "fetched": 149,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "taboola": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
       "fetched": 29,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "yotpo": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
       "fetched": 7,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "wiz": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
       "fetched": 80,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "cato": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
       "fetched": 98,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "sentinelone": {
-      "count": 0,
+    "osem": {
+      "count": 1,
       "error": null,
-      "source_type": "greenhouse",
-      "fetched": 160,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "source_type": "custom",
+      "fetched": 52,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "teva": {
       "count": 0,
@@ -173,26 +173,26 @@
       "source_type": "link",
       "fetched": 0
     },
-    "osem": {
-      "count": 1,
-      "error": null,
-      "source_type": "custom",
-      "fetched": 52,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "axonius": {
+    "sentinelone": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
-      "fetched": 19,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "fetched": 160,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "cyera": {
+      "count": 0,
+      "error": null,
+      "source_type": "comeet",
+      "fetched": 245,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "lemonade": {
       "count": 0,
       "error": null,
       "source_type": "ashby",
       "fetched": 58,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "bezeq": {
       "count": 0,
@@ -212,47 +212,47 @@
       "source_type": "link",
       "fetched": 0
     },
+    "axonius": {
+      "count": 0,
+      "error": null,
+      "source_type": "greenhouse",
+      "fetched": 19,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
     "tower": {
       "count": 2,
       "error": null,
       "source_type": "custom",
       "fetched": 16,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "transmit": {
-      "count": 0,
-      "error": null,
-      "source_type": "greenhouse",
-      "fetched": 9,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "honeybook": {
       "count": 0,
       "error": null,
       "source_type": "ashby",
       "fetched": 10,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "cyera": {
-      "count": 0,
-      "error": null,
-      "source_type": "comeet",
-      "fetched": 245,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "orca": {
+    "transmit": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
-      "fetched": 12,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "fetched": 9,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "pentera": {
+      "count": 0,
+      "error": null,
+      "source_type": "comeet",
+      "fetched": 38,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "cloudinary": {
       "count": 0,
       "error": null,
       "source_type": "lever",
       "fetched": 18,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "applied": {
       "count": 0,
@@ -278,12 +278,12 @@
       "source_type": "link",
       "fetched": 0
     },
-    "payoneer": {
+    "orca": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
-      "fetched": 103,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "fetched": 12,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "solaredge": {
       "count": 0,
@@ -291,12 +291,12 @@
       "source_type": "link",
       "fetched": 0
     },
-    "pentera": {
+    "mentee": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
-      "fetched": 38,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "fetched": 14,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "rad": {
       "count": 0,
@@ -310,33 +310,33 @@
       "source_type": "link",
       "fetched": 0
     },
-    "riskified": {
+    "payoneer": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
-      "fetched": 47,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "fetched": 103,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "moonactive": {
       "count": 0,
       "error": null,
       "source_type": "ashby",
       "fetched": 5,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "datarails": {
+    "parallelwireless": {
+      "count": 0,
+      "error": null,
+      "source_type": "lever",
+      "fetched": 54,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "riskified": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
-      "fetched": 9,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "mentee": {
-      "count": 0,
-      "error": null,
-      "source_type": "comeet",
-      "fetched": 14,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "fetched": 47,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "exodigo": {
       "count": 0,
@@ -356,12 +356,12 @@
       "source_type": "link",
       "fetched": 0
     },
-    "parallelwireless": {
+    "datarails": {
       "count": 0,
       "error": null,
-      "source_type": "lever",
-      "fetched": 54,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "source_type": "greenhouse",
+      "fetched": 9,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "qualityai": {
       "count": 0,
@@ -374,14 +374,14 @@
       "error": null,
       "source_type": "greenhouse",
       "fetched": 24,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "via": {
-      "count": 1,
+    "vast": {
+      "count": 4,
       "error": null,
-      "source_type": "greenhouse",
-      "fetched": 192,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "source_type": "comeet",
+      "fetched": 268,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "civil-service": {
       "count": 0,
@@ -406,14 +406,14 @@
       "error": null,
       "source_type": "custom",
       "fetched": 225,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "forter": {
-      "count": 0,
+    "via": {
+      "count": 1,
       "error": null,
       "source_type": "greenhouse",
-      "fetched": 19,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "fetched": 192,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "microsoft": {
       "count": 0,
@@ -426,266 +426,266 @@
       "error": null,
       "source_type": "lever",
       "fetched": 38,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "wedev": {
-      "count": 0,
-      "error": null,
-      "source_type": "greenhouse",
-      "fetched": 0,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "amazon": {
-      "count": 15,
-      "error": null,
-      "source_type": "custom",
-      "fetched": 133,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "gong": {
-      "count": 0,
-      "error": null,
-      "source_type": "greenhouse",
-      "fetched": 63,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "vast": {
-      "count": 4,
-      "error": null,
-      "source_type": "comeet",
-      "fetched": 268,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "drsrada": {
       "count": 1,
       "error": null,
       "source_type": "comeet",
       "fetched": 65,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "semperis": {
-      "count": 0,
-      "error": null,
-      "source_type": "ashby",
-      "fetched": 17,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "safebreach": {
+    "forter": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
-      "fetched": 12,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "fetched": 19,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "armis": {
-      "count": 0,
+    "amazon": {
+      "count": 15,
       "error": null,
-      "source_type": "smartrecruiters",
-      "fetched": 2,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "source_type": "custom",
+      "fetched": 133,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "supercom": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 1,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "wedev": {
+      "count": 0,
+      "error": null,
+      "source_type": "greenhouse",
+      "fetched": 0,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "semperis": {
+      "count": 0,
+      "error": null,
+      "source_type": "ashby",
+      "fetched": 17,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "gong": {
+      "count": 0,
+      "error": null,
+      "source_type": "greenhouse",
+      "fetched": 63,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "armis": {
+      "count": 0,
+      "error": null,
+      "source_type": "smartrecruiters",
+      "fetched": 2,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "storenext": {
       "count": 1,
       "error": null,
       "source_type": "comeet",
       "fetched": 5,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "safebreach": {
+      "count": 0,
+      "error": null,
+      "source_type": "greenhouse",
+      "fetched": 12,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "bluevine": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
       "fetched": 3,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "sisense": {
       "count": 0,
       "error": null,
       "source_type": "ashby",
       "fetched": 3,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "kaltura": {
       "count": 0,
       "error": null,
       "source_type": "smartrecruiters",
       "fetched": 3,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "zscaler": {
-      "count": 0,
-      "error": null,
-      "source_type": "greenhouse",
-      "fetched": 304,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "apple": {
-      "count": 16,
-      "error": null,
-      "source_type": "custom",
-      "fetched": 154,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "cymulate": {
-      "count": 0,
-      "error": null,
-      "source_type": "greenhouse",
-      "fetched": 7,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "coralogix": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 55,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "apiiro": {
+    "zscaler": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
-      "fetched": 5,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "nexar": {
-      "count": 1,
-      "error": null,
-      "source_type": "smartrecruiters",
-      "fetched": 2,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "redis": {
-      "count": 0,
-      "error": null,
-      "source_type": "ashby",
-      "fetched": 27,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "fetched": 304,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "moovit": {
       "count": 1,
       "error": null,
       "source_type": "comeet",
       "fetched": 2,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "saltsecurity": {
-      "count": 1,
+    "cymulate": {
+      "count": 0,
       "error": null,
       "source_type": "greenhouse",
-      "fetched": 10,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "fetched": 7,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "finout": {
+    "apiiro": {
+      "count": 0,
+      "error": null,
+      "source_type": "greenhouse",
+      "fetched": 5,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "nexar": {
+      "count": 1,
+      "error": null,
+      "source_type": "smartrecruiters",
+      "fetched": 2,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "redis": {
       "count": 0,
       "error": null,
       "source_type": "ashby",
-      "fetched": 13,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "tokensecurity": {
-      "count": 0,
-      "error": null,
-      "source_type": "greenhouse",
-      "fetched": 3,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "eleos": {
-      "count": 0,
-      "error": null,
-      "source_type": "greenhouse",
-      "fetched": 14,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "fetched": 27,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "upwind": {
       "count": 5,
       "error": null,
       "source_type": "comeet",
       "fetched": 98,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "electreon": {
+    "saltsecurity": {
       "count": 1,
       "error": null,
       "source_type": "greenhouse",
-      "fetched": 2,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "fetched": 10,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "finout": {
+      "count": 0,
+      "error": null,
+      "source_type": "ashby",
+      "fetched": 13,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "silverfort": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 28,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "tokensecurity": {
+      "count": 0,
+      "error": null,
+      "source_type": "greenhouse",
+      "fetched": 3,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "apple": {
+      "count": 16,
+      "error": null,
+      "source_type": "custom",
+      "fetched": 154,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "eleos": {
+      "count": 0,
+      "error": null,
+      "source_type": "greenhouse",
+      "fetched": 14,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "nanox": {
       "count": 1,
       "error": null,
       "source_type": "comeet",
       "fetched": 2,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "electreon": {
+      "count": 1,
+      "error": null,
+      "source_type": "greenhouse",
+      "fetched": 2,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "riverside": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 27,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "cognyte": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 27,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "aqua": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 5,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "legit": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 0,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "checkmarx": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 12,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "wiliot": {
       "count": 1,
       "error": null,
       "source_type": "comeet",
       "fetched": 11,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "retym": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 31,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "insightec": {
       "count": 2,
       "error": null,
       "source_type": "comeet",
       "fetched": 29,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "allot": {
       "count": 0,
@@ -710,7 +710,7 @@
       "error": null,
       "source_type": "comeet",
       "fetched": 10,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "netafim": {
       "count": 0,
@@ -771,35 +771,35 @@
       "error": null,
       "source_type": "comeet",
       "fetched": 4,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "ceragon": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 24,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "papaya": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 9,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "percepto": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 3,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "taranis": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 0,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "beer-sheva-municipality": {
       "count": 0,
@@ -814,105 +814,105 @@
       "error": null,
       "source_type": "comeet",
       "fetched": 39,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "xsight": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 33,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "globale": {
       "count": 1,
       "error": null,
       "source_type": "comeet",
       "fetched": 35,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "deloitte": {
       "count": 7,
       "error": null,
       "source_type": "comeet",
       "fetched": 72,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "abra": {
       "count": 1,
       "error": null,
       "source_type": "comeet",
       "fetched": 39,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "samsung": {
       "count": 1,
       "error": null,
       "source_type": "comeet",
       "fetched": 9,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "aitech": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 11,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "infinidat": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 32,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "quantummachines": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 98,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "augury": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
       "fetched": 8,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "connecteam": {
-      "count": 0,
-      "error": null,
-      "source_type": "greenhouse",
-      "fetched": 81,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "nexxen": {
-      "count": 0,
-      "error": null,
-      "source_type": "ashby",
-      "fetched": 29,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "liveu": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 8,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "nexxen": {
+      "count": 0,
+      "error": null,
+      "source_type": "ashby",
+      "fetched": 29,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "connecteam": {
+      "count": 0,
+      "error": null,
+      "source_type": "greenhouse",
+      "fetched": 81,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "enlight": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 50,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "migdal": {
+    "landa": {
       "count": 0,
       "error": null,
-      "source_type": "html",
-      "fetched": 25,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "source_type": "comeet",
+      "fetched": 6,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "shapir": {
       "count": 7,
@@ -922,31 +922,23 @@
       "stale": true,
       "last_success_at": "2026-12-29T11:11:12.060Z"
     },
-    "landa": {
-      "count": 0,
+    "eitanmedical": {
+      "count": 2,
       "error": null,
       "source_type": "comeet",
-      "fetched": 6,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "fetched": 12,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "hadassah": {
-      "count": 4,
-      "error": "Cloudflare bot challenge on robots.txt (not bypassed)",
-      "source_type": "html",
-      "fetched": 0,
-      "stale": true,
-      "last_success_at": "2026-12-29T11:11:12.060Z"
-    },
-    "pelephone": {
+    "migdal": {
       "count": 0,
       "error": null,
       "source_type": "html",
       "fetched": 25,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "weizmann-institute": {
-      "count": 5,
-      "error": "network error: fetch failed",
+    "hadassah": {
+      "count": 4,
+      "error": "Cloudflare bot challenge on robots.txt (not bypassed)",
       "source_type": "html",
       "fetched": 0,
       "stale": true,
@@ -957,63 +949,71 @@
       "error": null,
       "source_type": "html",
       "fetched": 15,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
-    },
-    "eitanmedical": {
-      "count": 2,
-      "error": null,
-      "source_type": "comeet",
-      "fetched": 12,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "tidhar": {
       "count": 3,
       "error": null,
       "source_type": "html",
       "fetched": 20,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "weizmann-institute": {
+      "count": 5,
+      "error": "network error: fetch failed",
+      "source_type": "html",
+      "fetched": 0,
+      "stale": true,
+      "last_success_at": "2026-12-29T11:11:12.060Z"
     },
     "tipa": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 2,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
+    },
+    "pelephone": {
+      "count": 0,
+      "error": null,
+      "source_type": "html",
+      "fetched": 25,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "crossriver": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 16,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "aidoc": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
       "fetched": 44,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "fireblocks": {
       "count": 0,
       "error": null,
       "source_type": "greenhouse",
       "fetched": 38,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "verint": {
       "count": 0,
       "error": null,
       "source_type": "ashby",
       "fetched": 42,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
-    "sodastream": {
+    "bigid": {
       "count": 0,
       "error": null,
-      "source_type": "comeet",
-      "fetched": 11,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "source_type": "greenhouse",
+      "fetched": 13,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "mizrahi": {
       "count": 0,
@@ -1615,33 +1615,33 @@
       "source_type": "link",
       "fetched": 0
     },
-    "bigid": {
+    "sodastream": {
       "count": 0,
       "error": null,
-      "source_type": "greenhouse",
-      "fetched": 13,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "source_type": "comeet",
+      "fetched": 11,
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "keshet": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 16,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "orbit": {
       "count": 1,
       "error": null,
       "source_type": "comeet",
       "fetched": 11,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "mprest": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 9,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "technion-hr": {
       "count": 1,
@@ -1656,14 +1656,14 @@
       "error": null,
       "source_type": "comeet",
       "fetched": 15,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     },
     "magic": {
       "count": 0,
       "error": null,
       "source_type": "comeet",
       "fetched": 47,
-      "last_success_at": "2027-01-02T13:41:06.639Z"
+      "last_success_at": "2027-01-02T19:59:11.401Z"
     }
   }
 }
