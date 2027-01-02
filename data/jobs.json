@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T23:35:49.176Z",
+  "updated_at": "2027-01-02T06:08:21.650Z",
   "jobs": [
     {
       "id": "insightec:17.67D",
@@ -10,10 +10,89 @@
       "level": "student",
       "role": "qa",
       "url": "https://insightec.com/careers/co/israel-haifa/17.67D/sw-qa-student/all/",
-      "posted_at": "2027-01-01T23:18:30.000Z",
+      "posted_at": "2027-01-02T05:42:39.000Z",
       "first_seen_at": "2026-12-23T12:25:26.710Z",
       "min_years": null,
       "tags": []
+    },
+    {
+      "id": "moovit:48.47E",
+      "company_id": "moovit",
+      "title": "Front Desk Receptionist (Temporary Part-Time Position)",
+      "location": "Ness Ziona",
+      "region": "center",
+      "level": "junior",
+      "role": "admin",
+      "url": "https://moovit.com/careers/co/ness-ziona-israel/48.47E/front-desk-receptionist-temporary-part-time-position/",
+      "posted_at": "2027-01-02T03:21:40.000Z",
+      "first_seen_at": "2026-12-01T09:25:02.765Z",
+      "min_years": null,
+      "tags": [
+        "part_time"
+      ]
+    },
+    {
+      "id": "storenext:1F.A6C",
+      "company_id": "storenext",
+      "title": "תמיכה טכנית",
+      "location": "Petah Tikva",
+      "region": "center",
+      "level": "junior",
+      "role": "it",
+      "url": "https://www.storenext.co.il/comeet-inner/co/%d7%a4%d7%aa%d7%97-%d7%aa%d7%a7%d7%95%d7%95%d7%94/1F.A6C/%d7%aa%d7%9e%d7%99%d7%9b%d7%94-%d7%98%d7%9b%d7%a0%d7%99%d7%aa/all/",
+      "posted_at": "2027-01-02T01:39:01.000Z",
+      "first_seen_at": "2026-11-25T12:53:28.350Z",
+      "min_years": null,
+      "tags": [
+        "no_experience",
+        "remote"
+      ]
+    },
+    {
+      "id": "deloitte:21.F52",
+      "company_id": "deloitte",
+      "title": "Audit Intern - Financial Sector",
+      "location": "Tel Aviv",
+      "region": "center",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/21-f52-he/",
+      "posted_at": "2027-01-02T01:14:33.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "nanox:93.478",
+      "company_id": "nanox",
+      "title": "Assistant Controller",
+      "location": "Petah Tikva",
+      "region": "center",
+      "level": "junior",
+      "role": "finance",
+      "url": "https://www.nanox.vision/careers/co/nanox-vision-israel/93.478/assistant-controller/all/",
+      "posted_at": "2027-01-01T23:46:10.000Z",
+      "first_seen_at": "2026-12-01T09:25:02.765Z",
+      "min_years": 1,
+      "tags": []
+    },
+    {
+      "id": "deloitte:DC.65A",
+      "company_id": "deloitte",
+      "title": "Audit intern - Jerusalem Office",
+      "location": "Jerusalem",
+      "region": "jerusalem",
+      "level": "intern",
+      "role": "finance",
+      "url": "https://careers.deloitte.co.il/he/position/dc-65a-he/",
+      "posted_at": "2027-01-01T23:37:09.000Z",
+      "first_seen_at": "2026-12-08T11:43:36.459Z",
+      "min_years": null,
+      "tags": [
+        "remote"
+      ]
     },
     {
       "id": "insightec:72.775",
@@ -32,23 +111,6 @@
       ]
     },
     {
-      "id": "storenext:1F.A6C",
-      "company_id": "storenext",
-      "title": "תמיכה טכנית",
-      "location": "Petah Tikva",
-      "region": "center",
-      "level": "junior",
-      "role": "it",
-      "url": "https://www.storenext.co.il/comeet-inner/co/%d7%a4%d7%aa%d7%97-%d7%aa%d7%a7%d7%95%d7%95%d7%94/1F.A6C/%d7%aa%d7%9e%d7%99%d7%9b%d7%94-%d7%98%d7%9b%d7%a0%d7%99%d7%aa/all/",
-      "posted_at": "2027-01-01T21:14:59.000Z",
-      "first_seen_at": "2026-11-25T12:53:28.350Z",
-      "min_years": null,
-      "tags": [
-        "no_experience",
-        "remote"
-      ]
-    },
-    {
       "id": "deloitte:72.751",
       "company_id": "deloitte",
       "title": "Audit Intern - Haifa Office",
@@ -58,52 +120,6 @@
       "role": "finance",
       "url": "https://careers.deloitte.co.il/position/72-751-en/",
       "posted_at": "2027-01-01T20:11:59.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "deloitte:DC.65A",
-      "company_id": "deloitte",
-      "title": "Audit intern - Jerusalem Office",
-      "location": "Jerusalem",
-      "region": "jerusalem",
-      "level": "intern",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/dc-65a-en/",
-      "posted_at": "2027-01-01T20:02:52.000Z",
-      "first_seen_at": "2026-12-08T11:43:36.459Z",
-      "min_years": null,
-      "tags": [
-        "remote"
-      ]
-    },
-    {
-      "id": "nanox:93.478",
-      "company_id": "nanox",
-      "title": "Assistant Controller",
-      "location": "Petah Tikva",
-      "region": "center",
-      "level": "junior",
-      "role": "finance",
-      "url": "https://www.nanox.vision/careers/co/nanox-vision-israel/93.478/assistant-controller/all/?+job+board&gh_src=TELUS+job+board",
-      "posted_at": "2027-01-01T19:56:17.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": 1,
-      "tags": []
-    },
-    {
-      "id": "deloitte:21.F52",
-      "company_id": "deloitte",
-      "title": "Audit Intern - Financial Sector",
-      "location": "Tel Aviv",
-      "region": "center",
-      "level": "intern",
-      "role": "finance",
-      "url": "https://careers.deloitte.co.il/position/21-f52-en/",
-      "posted_at": "2027-01-01T19:24:36.000Z",
       "first_seen_at": "2026-12-08T11:43:36.459Z",
       "min_years": null,
       "tags": [
@@ -365,22 +381,6 @@
       "min_years": null,
       "tags": [
         "no_experience"
-      ]
-    },
-    {
-      "id": "moovit:48.47E",
-      "company_id": "moovit",
-      "title": "Front Desk Receptionist (Temporary Part-Time Position)",
-      "location": "Ness Ziona",
-      "region": "center",
-      "level": "junior",
-      "role": "admin",
-      "url": "https://moovit.com/careers/co/ga/48.47E/front-desk-receptionist-temporary-part-time-position/",
-      "posted_at": "2026-12-30T16:54:02.000Z",
-      "first_seen_at": "2026-12-01T09:25:02.765Z",
-      "min_years": null,
-      "tags": [
-        "part_time"
       ]
     },
     {
